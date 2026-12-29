@@ -7,9 +7,15 @@ the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki
 | Where | Version |
 |---|---|
 | Web page, https://newbroman.github.io/Wiersyzki/ | 1.13.0 |
-| Android | 1.13.0 (code 1), not on Google Play yet |
+| Android | 1.13.0 (code 1), on Internal testing since 29 Dec 2026, 23:31 UTC |
 
-Planned Play id: `uk.newbroman.wierszyki`. It becomes permanent with the first upload.
+Play id, now permanent: `uk.newbroman.wierszyki`. Join link for the internal tester:
+https://play.google.com/apps/internaltest/4700730593311969587 . Until Google has reviewed the app, Play shows it as
+"uk.newbroman.wierszyki (unreviewed)".
+
+The shared release account has three rights for this app, saved by Martin on 29 Dec 2026: edit and delete draft apps,
+release to testing tracks, manage store presence. Going public needs "release to production" as well. Take away "edit and
+delete draft apps" once the app is public.
 
 ## Martin's decisions
 - 29 Dec 2026: add Wierszyki to Google Play, starting on Internal testing.
@@ -49,8 +55,8 @@ In 1.14.0: supporter payments and the 14 languages (being written). Missing: a l
 
 ## Releasing
 1. Raise `versionCode` and `versionName`, `APP_VERSION` in `index.html`, and update `store/whatsnew/whatsnew-en-GB`.
-2. With Martin's yes: Actions > Release > Run workflow, `track` internal. The first upload goes as `status` draft, then
-   "Save and publish" in the Play Console.
+2. With Martin's yes: Actions > Release > Run workflow, `track` internal. The first upload went as `status` draft with
+   "Save and publish" in the Play Console; from now on `status` completed should work on Internal testing.
 
 With 1.14.0: Play takes the supporter products only once a build with billing is on a track. Then run Actions > Supporter
 products (needs Martin's yes), and do the content rating form again with Yes to digital purchases.
