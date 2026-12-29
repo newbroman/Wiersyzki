@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Wierszyki.Base" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+    <!-- Transparent bars up to Android 14. values-v35 leaves the colours out, because Android 15
+         draws every app edge to edge and setting them there is deprecated. -->
+    <style name="Theme.Wierszyki" parent="Theme.Wierszyki.Base">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

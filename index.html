@@ -110,6 +110,9 @@
 <script type="text/babel">
 const { useState, useCallback, useEffect, useMemo, useRef } = React;
 
+// True inside the Android app (tools/app-page), which has no internet and no OpenAI features.
+const IN_APP = typeof window !== "undefined" && !!window.AndroidApp;
+
 // ═══════════════════════════════════════════════════════════════════════════
 // DATA
 // ═══════════════════════════════════════════════════════════════════════════
@@ -3261,7 +3264,7 @@ function startRecognition({ onResult, onError, onStart, onAudio }) {
   let mediaRec = null, audioStream = null;
   const audioChunks = [];
   const stopAudio = () => { try { if (mediaRec && mediaRec.state !== "inactive") mediaRec.stop(); } catch (e) {} };
-  if (onAudio && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+  if (!IN_APP && onAudio && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
     navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
       audioStream = stream;
       if (finished) { stream.getTracks().forEach(t => t.stop()); return; }
@@ -3691,8 +3694,10 @@ function resolveVoice() {
   return all.find(isPolishVoice) || null;
 }
 
+let speakTurn = 0;   // a newer speak() ends the one before it, even between its chunks
 function speak(text) {
   if (!window.speechSynthesis) return;
+  const turn = ++speakTurn;
   window.speechSynthesis.cancel();
 
   // Split into chunks at major punctuation so the synthesizer pauses naturally.
@@ -3731,7 +3736,7 @@ function speak(text) {
   // Speak chunks sequentially with real silent gaps.
   let i = 0;
   const speakNext = () => {
-    if (i >= chunks.length) return;
+    if (turn !== speakTurn || i >= chunks.length) return;
     const chunk = chunks[i++];
     const spoken = cleanForSpeech(chunk);
     if (!spoken) {
@@ -4171,16 +4176,16 @@ function SayingsListScreen({ store, go, back }) {
             return (
               <div key={saying.id} style={s.sayingCard} onClick={() => go({ view:"sayings-detail", id:saying.id })}>
                 <div style={s.sayingTop}>
-                  <div style={{flex:1}}>
+                  <div style={{flex:"1 1 220px",minWidth:0}}>
                     <div style={s.sayingPl}>{saying.pl}</div>
                     <div style={s.sayingEn}>{saying.en}</div>
                   </div>
                   <div style={s.sayingMeta}>
                     {saying.custom && <span style={s.yoursTag}>{t("yours")}</span>}
                     <span style={s.sayingTheme}>{saying.theme}</span>
-                    <button onClick={e => { e.stopPropagation(); speak(saying.pl); }} style={s.sayingSpeak}>🔊</button>
+                    <button onClick={e => { e.stopPropagation(); speak(saying.pl); }} aria-label="Listen" style={s.sayingSpeak}>🔊</button>
                     <button onClick={e => { e.stopPropagation(); toggleBookmark("sayings", saying.id); }}
-                      style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:20}}>{starred?"★":"☆"}</button>
+                      aria-label={starred?"Remove from saved":"Save"} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:20}}>{starred?"★":"☆"}</button>
                     <span style={s.sayingChevron}>›</span>
                   </div>
                 </div>
@@ -4213,9 +4218,9 @@ function SayingsDetailScreen({ id, store, back }) {
               <div style={s.sayingEn}>{saying.en}</div>
             </div>
             <div style={{display:"flex",gap:6,flexShrink:0}}>
-              <button onClick={() => speak(saying.pl)} style={s.sayingSpeak}>🔊</button>
+              <button onClick={() => speak(saying.pl)} aria-label="Listen" style={s.sayingSpeak}>🔊</button>
               <button onClick={() => toggleBookmark("sayings", id)}
-                style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:21}}>{starred?"★":"☆"}</button>
+                aria-label={starred?"Remove from saved":"Save"} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:21}}>{starred?"★":"☆"}</button>
             </div>
           </div>
           <div style={{display:"flex",gap:8,alignItems:"center",margin:"14px 0",flexWrap:"wrap"}}>
@@ -4271,9 +4276,9 @@ function IdiomsListScreen({ store, go, back }) {
             <div style={s.sayingEn}>{idi.en}</div>
           </div>
           <div style={s.sayingMeta}>
-            <button onClick={e => { e.stopPropagation(); speak(idi.pl); }} style={s.sayingSpeak}>🔊</button>
+            <button onClick={e => { e.stopPropagation(); speak(idi.pl); }} aria-label="Listen" style={s.sayingSpeak}>🔊</button>
             <button onClick={e => { e.stopPropagation(); toggleBookmark("idioms", idi.id); }}
-              style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:20}}>{starred?"★":"☆"}</button>
+              aria-label={starred?"Remove from saved":"Save"} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:20}}>{starred?"★":"☆"}</button>
             <span style={s.sayingChevron}>›</span>
           </div>
         </div>
@@ -4331,9 +4336,9 @@ function IdiomDetailScreen({ id, store, back }) {
               <div style={s.sayingEn}><span style={{color:"#8a7a58"}}>{t("idiom.literally")}: </span>{idi.en}</div>
             </div>
             <div style={{display:"flex",gap:6,flexShrink:0}}>
-              <button onClick={() => speak(idi.pl)} style={s.sayingSpeak}>🔊</button>
+              <button onClick={() => speak(idi.pl)} aria-label="Listen" style={s.sayingSpeak}>🔊</button>
               <button onClick={() => toggleBookmark("idioms", id)}
-                style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:21}}>{starred?"★":"☆"}</button>
+                aria-label={starred?"Remove from saved":"Save"} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:21}}>{starred?"★":"☆"}</button>
             </div>
           </div>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,margin:"16px 0 8px"}}>
@@ -4712,15 +4717,15 @@ function RhymesDetailScreen({ id, store, back }) {
                 : <span style={s.unverifiedBadge} title="Source not verified">⚠ Unverified</span>}
             </div>
             <p style={s.rhymeSubtitle}>{rhyme.english_title}</p>
-            {rhyme.verified && rhyme.author && <p style={s.attribution}>{rhyme.author}{rhyme.era ? " · " + rhyme.era : ""}</p>}
-            {rhyme.verified && rhyme.cultural_note && <p style={s.cultureNote}>{rhyme.cultural_note}</p>}
           </div>
           <div style={{display:"flex",gap:8,flexShrink:0,alignItems:"flex-start"}}>
             <button onClick={() => toggleBookmark("rhymes", id)}
-              style={{...s.speakBtn,color:starred?"#f5c842":"#6a5a3a",borderColor:starred?"#7a6020":"#3a2a14",fontSize:21}}>{starred?"★":"☆"}</button>
+              aria-label={starred?"Remove from saved":"Save"} style={{...s.speakBtn,color:starred?"#f5c842":"#6a5a3a",borderColor:starred?"#7a6020":"#3a2a14",fontSize:21}}>{starred?"★":"☆"}</button>
             <button onClick={() => speak(rhyme.lines.map(l => l.pl).join(" "))} style={s.speakBtn}>🔊 Listen</button>
           </div>
         </div>
+        {rhyme.verified && rhyme.author && <p style={{...s.attribution,margin:"0 0 8px"}}>{rhyme.author}{rhyme.era ? " · " + rhyme.era : ""}</p>}
+        {rhyme.verified && rhyme.cultural_note && <p style={{...s.cultureNote,margin:"0 0 14px"}}>{rhyme.cultural_note}</p>}
 
         {rhymeWrong > 0 && (
           <div style={s.wrongAlert}>⚠ You've missed <strong>{rhymeWrong}</strong> question{rhymeWrong!==1?"s":""} from this rhyme in the global quiz. Extra practice recommended!</div>
@@ -4914,7 +4919,15 @@ function HelpModal({ onClose }) {
         <P h={t("help.h2")}>{t("help.b2")}</P>
         <P h={t("help.h3")}>{t("help.b3")}</P>
         <P h={t("help.h4")}>{t("help.b4")}</P>
+        {IN_APP && (
+          <P h={t("about.h")}>
+            <p style={{margin:"0 0 10px"}}>{t("about.b")}</p>
+            <p style={{margin:"0 0 10px"}}><a href="https://newbroman.github.io/Wiersyzki/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.privacy")}</a></p>
+            {window.AndroidApp.fromPlay() && <button style={s.secondaryBtn} onClick={() => window.AndroidApp.openStorePage()}>{t("about.feedback")}</button>}
+          </P>
+        )}
         <button style={NAV.primaryBtn} onClick={onClose}>{t("common.gotit")}</button>
+        {IN_APP && <p style={{textAlign:"center",fontSize:13,color:"#a29780",margin:"14px 0 0"}}>{t("set.version")} {window.AndroidApp.version()}</p>}
       </div>
     </div>
   );
@@ -5195,7 +5208,7 @@ const STRINGS = {
     "welcome.reopen":"You can reopen this anytime from ☰ → Welcome & guide.",
     "welcome.guide":"A quick guide",
     "welcome.layoutT":"Finding your way around",
-    "welcome.layoutB":"Home shows four sections. Tap one for a list, then tap an item to open it. Rhymes open in tabs — Rhyme, Vocab, Grammar, Practice, Quiz. Use ‹ Back (or your phone's back button) to step back a level, or ☰ to jump straight anywhere.",
+    "welcome.layoutB":"Home shows five sections. Tap one for a list, then tap an item to open it. Rhymes open in tabs — Rhyme, Vocab, Grammar, Practice, Quiz. Use ‹ Back (or your phone's back button) to step back a level, or ☰ to jump straight anywhere.",
     "welcome.iconsT":"Buttons & icons",
     "leg.menu":"open the menu — jump between sections, Settings and this guide",
     "leg.help":"open help at any time",
@@ -5303,7 +5316,7 @@ const STRINGS = {
     "welcome.reopen":"Możesz to ponownie otworzyć w każdej chwili przez ☰ → Powitanie i przewodnik.",
     "welcome.guide":"Krótki przewodnik",
     "welcome.layoutT":"Poruszanie się po aplikacji",
-    "welcome.layoutB":"Na ekranie głównym są cztery działy. Dotknij działu, by zobaczyć listę, a potem dotknij pozycji, by ją otworzyć. Wierszyki otwierają się w zakładkach — Wiersz, Słówka, Gramatyka, Ćwicz, Quiz. Użyj ‹ Wstecz (lub przycisku wstecz w telefonie), by cofnąć się o poziom, albo ☰, by przejść wprost gdziekolwiek.",
+    "welcome.layoutB":"Na ekranie głównym jest pięć działów. Dotknij działu, by zobaczyć listę, a potem dotknij pozycji, by ją otworzyć. Wierszyki otwierają się w zakładkach — Wiersz, Słówka, Gramatyka, Ćwicz, Quiz. Użyj ‹ Wstecz (lub przycisku wstecz w telefonie), by cofnąć się o poziom, albo ☰, by przejść wprost gdziekolwiek.",
     "welcome.iconsT":"Przyciski i ikony",
     "leg.menu":"otwórz menu — przeskakuj między działami, Ustawieniami i tym przewodnikiem",
     "leg.help":"otwórz pomoc w dowolnej chwili",
@@ -5378,18 +5391,46 @@ const STRINGS = {
   },
 };
 
+// The same texts where the Android app differs from the web page.
+if (IN_APP) {
+  Object.assign(STRINGS.en, {
+    "help.b3":"Rhymes have a Practice tab, and every saying and joke has a 🎤 section. Tap the mic and your phone's own speech screen opens. Read the Polish aloud, and the app compares what the phone heard, word by word. The phone's speech service may need the internet.",
+    "speak.builtin":"✓ Practice uses your phone's own speech service. It opens when you tap the mic, and may need the internet.",
+    "tour.doneB":"That's the tour. Reopen it anytime from ☰ → Welcome & guide, and change the voice speed in ☰ → Settings.",
+    "voice.intro":"Rhymes are read aloud using your phone's Polish voice.",
+    "voice.found":"Polish voice found. Tap Test to hear it.",
+    "set.backupBlurb":"Your saved items, custom sayings and progress live only on this phone. Export a backup you can keep or move to another device.",
+    "add.manual":"Write the saying and as much of the rest as you like.",
+    "about.h":"About", "about.b":"Wierszyki is by Martin Hollingham. The rhymes are traditional or by Maria Konopnicka (1842–1910). No accounts, adverts or tracking.",
+    "about.privacy":"Privacy policy", "about.feedback":"Send feedback on Google Play",
+  });
+  Object.assign(STRINGS.pl, {
+    "help.b3":"Wierszyki mają zakładkę Ćwicz, a każde przysłowie i kawał ma sekcję 🎤. Dotknij mikrofonu, a otworzy się ekran rozpoznawania mowy telefonu. Przeczytaj polski tekst na głos, a aplikacja porówna słowo po słowie to, co usłyszał telefon. Usługa mowy w telefonie może wymagać internetu.",
+    "speak.builtin":"✓ Ćwiczenie korzysta z usługi mowy w telefonie. Otwiera się ona po dotknięciu mikrofonu i może wymagać internetu.",
+    "tour.doneB":"To koniec przewodnika. Otwórz go ponownie w dowolnej chwili przez ☰ → Powitanie i przewodnik, a szybkość głosu zmienisz w ☰ → Ustawienia.",
+    "voice.intro":"Wierszyki czyta na głos polski głos twojego telefonu.",
+    "voice.found":"Znaleziono polski głos. Dotknij Test, by go usłyszeć.",
+    "set.backupBlurb":"Zapisane pozycje, własne przysłowia i postępy są przechowywane tylko w tym telefonie. Wyeksportuj kopię, którą zachowasz lub przeniesiesz na inne urządzenie.",
+    "add.manual":"Wpisz przysłowie i tyle z pozostałych pól, ile chcesz.",
+    "about.h":"O aplikacji", "about.b":"Autorem aplikacji Wierszyki jest Martin Hollingham. Wierszyki są tradycyjne albo napisała je Maria Konopnicka (1842–1910). Bez kont, reklam i śledzenia.",
+    "about.privacy":"Polityka prywatności", "about.feedback":"Wyślij opinię w Google Play",
+  });
+}
+
 // Ask OpenAI to turn a Polish proverb (or topic) into a structured saying object.
-const APP_VERSION = "1.12.0";
+const APP_VERSION = "1.13.0";
 // Keys included in a backup file (deliberately excludes the OpenAI key).
-const BACKUP_KEYS = ["bookmarks", "history", "wrongLog", "customSayings", "uiLang", "preferWhisper", "ttsVoiceURI", "ttsRate", "showWelcome"];
+const BACKUP_KEYS = ["bookmarks", "history", "wrongLog", "customSayings", "uiLang", "preferWhisper", "ttsVoiceURI", "ttsRate", "showWelcome", "srs", "studyDays"];
 
 function exportBackup() {
   const out = { app: "Wierszyki", version: APP_VERSION, exported: new Date().toISOString(), data: {} };
   BACKUP_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v != null) out.data[k] = v; } catch (e) {} });
+  const name = "wierszyki-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  if (IN_APP) { window.AndroidFiles.saveText(name, JSON.stringify(out, null, 2)); return; }
   const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url; a.download = "wierszyki-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
@@ -5525,15 +5566,15 @@ function SettingsScreen({ back, ai, setAi, uiLang, setUiLang }) {
             <button onClick={() => chooseRate(0.8)} style={{...NAV.langBtn,...(rate>0.65&&rate<0.95?NAV.langBtnOn:{})}}>{t("speed.normal")}</button>
             <button onClick={() => chooseRate(1.0)} style={{...NAV.langBtn,...(rate>=0.95?NAV.langBtnOn:{})}}>{t("speed.fast")}</button>
           </div>
-          <button onClick={() => { const v = !autoEcho; setAutoEchoState(v); setAutoEcho(v); }} style={{...NAV.introToggle,borderTop:"1px solid #2a1e0c",marginTop:14,padding:"14px 2px 4px"}}>
+          {!IN_APP && <button onClick={() => { const v = !autoEcho; setAutoEchoState(v); setAutoEcho(v); }} style={{...NAV.introToggle,borderTop:"1px solid #2a1e0c",marginTop:14,padding:"14px 2px 4px"}}>
             <span style={{...NAV.checkbox,...(autoEcho?NAV.checkboxOn:{})}}>{autoEcho ? "✓" : ""}</span>
             <span style={{flex:1,textAlign:"left"}}>
               <span style={{display:"block",color:"#f0e0b0",fontSize:15}}>{t("set.autoEcho")}</span>
               <span style={{display:"block",color:"#a29780",fontSize:13,marginTop:2,lineHeight:1.4}}>{t("set.autoEchoBlurb")}</span>
             </span>
-          </button>
+          </button>}
         </div>
-        <div style={{...s.card,marginTop:14}}>
+        {!IN_APP && <div style={{...s.card,marginTop:14}}>
           <div style={{fontSize:18,color:"#f5e6a0",fontStyle:"italic",marginBottom:6}}>{t("set.ai")}</div>
           <p style={{fontSize:14,color:"#b8a690",lineHeight:1.55,margin:"0 0 14px"}}>{t("set.aiBlurb")}</p>
           <div style={s.fieldLabel}>{t("set.key")}</div>
@@ -5554,7 +5595,7 @@ function SettingsScreen({ back, ai, setAi, uiLang, setUiLang }) {
             <span>{t("set.prefer")}</span>
           </button>
           <p style={{fontSize:13,color:"#a69c89",lineHeight:1.5,margin:"10px 0 0"}}>{t("set.warn")}</p>
-        </div>
+        </div>}
         <div style={{...s.card,marginTop:14}}>
           <div style={{fontSize:18,color:"#f5e6a0",fontStyle:"italic",marginBottom:6}}>{t("set.backup")}</div>
           <p style={{fontSize:14,color:"#b8a690",lineHeight:1.55,margin:"0 0 14px"}}>{t("set.backupBlurb")}</p>
@@ -5566,7 +5607,7 @@ function SettingsScreen({ back, ai, setAi, uiLang, setUiLang }) {
           {importMsg==="ok" && <p style={{fontSize:14,color:"#a8d08a",margin:"10px 0 0"}}>{t("set.importOk")}</p>}
           {importMsg==="bad" && <p style={{fontSize:14,color:"#dd9a9a",margin:"10px 0 0"}}>{t("set.importBad")}</p>}
         </div>
-        <p style={{textAlign:"center",fontSize:13,color:"#6a5a3a",margin:"18px 0 4px"}}>Wierszyki · {t("set.version")} {APP_VERSION}</p>
+        <p style={{textAlign:"center",fontSize:13,color:"#6a5a3a",margin:"18px 0 4px"}}>Wierszyki · {t("set.version")} {IN_APP ? window.AndroidApp.version() : APP_VERSION}</p>
       </div>
     </div>
   );
@@ -5610,15 +5651,15 @@ function AddSayingScreen({ back, ai, onSave }) {
     <div style={NAV.screen}>
       <NavBar title={t("add.title")} onBack={back}/>
       <div style={NAV.body}>
-        <div style={s.card}>
+        {!IN_APP && <div style={s.card}>
           <div style={s.fieldLabel}>{t("add.input")}</div>
           <textarea value={input} onChange={e => setInput(e.target.value)} placeholder={t("add.inputPh")} style={{...s.textInput,minHeight:54,resize:"vertical",marginTop:4}}/>
           {hasKey
             ? <button onClick={generate} disabled={busy||!input.trim()} style={{...s.startBtn,marginTop:10,opacity:(busy||!input.trim())?0.6:1}}>{busy?t("add.generating"):t("add.generate")}</button>
             : <p style={{fontSize:14,color:"#a69c89",lineHeight:1.5,margin:"10px 0 0"}}>{t("add.needKey")}</p>}
           {err && <p style={{fontSize:14,color:"#dd9a9a",margin:"10px 0 0"}}>{err}</p>}
-        </div>
-        <div style={{...s.card,marginTop:14}}>
+        </div>}
+        <div style={{...s.card,marginTop:IN_APP?0:14}}>
           <p style={{fontSize:14,color:"#b8a690",margin:"0 0 14px"}}>{t("add.manual")}</p>
           {field("pl", t("add.fpl"))}
           {field("en", t("add.fen"))}
@@ -6094,7 +6135,7 @@ const NAV = {
   sectionCard:{display:"flex",alignItems:"center",gap:14,width:"100%",textAlign:"left",background:"rgba(255,240,200,0.03)",border:"1px solid #3a2a14",borderRadius:14,padding:"16px",cursor:"pointer",color:"#e8dcc8",fontFamily:"inherit"},
   sectionLabel:{display:"block",color:"#f5e6a0",fontSize:21,fontStyle:"italic"},
   sectionBlurb:{display:"block",color:"#b8a690",fontSize:15,marginTop:3,lineHeight:1.45},
-  itemCard:{display:"flex",alignItems:"center",gap:12,width:"100%",background:"rgba(255,240,200,0.03)",border:"1px solid #3a2a14",borderRadius:12,padding:"14px",cursor:"pointer",color:"#e8dcc8",fontFamily:"inherit"},
+  itemCard:{display:"flex",alignItems:"center",gap:12,width:"100%",minWidth:0,boxSizing:"border-box",background:"rgba(255,240,200,0.03)",border:"1px solid #3a2a14",borderRadius:12,padding:"14px",cursor:"pointer",color:"#e8dcc8",fontFamily:"inherit"},
   itemTitle:{display:"block",color:"#f0e0b0",fontStyle:"italic",fontSize:19,lineHeight:1.25},
   itemSub:{display:"block",color:"#a29780",fontSize:14,marginTop:3,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"},
   chev:{color:"#a69c89",fontSize:24,flexShrink:0},
@@ -6297,12 +6338,12 @@ const s = {
   sayingsList:{display:"flex",flexDirection:"column",gap:10},
   sayingCard:{background:"rgba(255,240,200,0.03)",border:"1px solid #3a2a14",borderRadius:12,padding:"16px",cursor:"pointer",transition:"border-color 0.15s"},
   sayingCardOpen:{borderColor:"#7a6020",background:"rgba(245,200,66,0.04)"},
-  sayingTop:{display:"flex",gap:12,alignItems:"flex-start"},
+  sayingTop:{display:"flex",flexWrap:"wrap",gap:"6px 12px",alignItems:"flex-start"},
   sayingPl:{fontSize:"clamp(17px,4vw,21px)",fontStyle:"italic",color:"#f0e0b0",lineHeight:1.3,marginBottom:5},
   sayingEn:{fontSize:14,color:"#a29780",lineHeight:1.4},
-  sayingMeta:{display:"flex",alignItems:"center",gap:8,flexShrink:0},
-  sayingTheme:{fontSize:12,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a69c89",background:"rgba(245,200,66,0.08)",border:"1px solid #3a2a14",borderRadius:4,padding:"2px 6px",whiteSpace:"nowrap"},
-  sayingSpeak:{background:"transparent",border:"none",fontSize:18,cursor:"pointer",opacity:0.6,padding:0,lineHeight:1,color:"inherit"},
+  sayingMeta:{display:"flex",alignItems:"center",gap:8,marginLeft:"auto"},
+  sayingTheme:{fontSize:12,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a69c89",background:"rgba(245,200,66,0.08)",border:"1px solid #3a2a14",borderRadius:4,padding:"2px 6px",minWidth:0},
+  sayingSpeak:{background:"transparent",border:"none",fontSize:18,cursor:"pointer",opacity:0.8,padding:0,minWidth:44,minHeight:44,lineHeight:1,color:"inherit"},
   sayingChevron:{fontSize:12,color:"#a29780",userSelect:"none"},
   sayingMeaning:{marginTop:12,paddingTop:12,borderTop:"1px solid #3a2a14",fontSize:15,color:"#c0a878",lineHeight:1.65},
   // Sayings quiz
