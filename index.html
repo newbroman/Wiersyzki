@@ -4697,7 +4697,7 @@ const HOME_SECTIONS = [
   { key:"quiz",    icon:"🌍", label:"Quiz",    blurb:"Test yourself on rhymes, or on sayings, idioms and jokes." },
 ];
 
-function HomeScreen({ onPick, onHelp, onMenu }) {
+function HomeScreen({ onPick, onHelp, onMenu, onSupport }) {
   const { t } = React.useContext(LangContext);
   return (
     <div style={NAV.screen}>
@@ -4726,6 +4726,7 @@ function HomeScreen({ onPick, onHelp, onMenu }) {
             </button>
           ))}
         </div>
+        {CAN_SUPPORT && <p style={{textAlign:"center",margin:"18px 0 0"}}><button style={{...s.secondaryBtn,color:"#f5c842",minHeight:44,maxWidth:"100%"}} onClick={onSupport}>❤️ {t("support.title")}</button></p>}
         <p style={{textAlign:"center",fontSize:13,color:"#a29780",margin:"18px 0 4px"}}>{versionLine(t)}</p>
       </div>
     </div>
@@ -4762,7 +4763,7 @@ function SupportScreen({ back }) {
   );
 }
 
-function HelpModal({ onClose }) {
+function HelpModal({ onClose, onSupport }) {
   const { t } = React.useContext(LangContext);
   const P = ({ h, children }) => (
     <section style={{marginBottom:16}}>
@@ -4786,6 +4787,7 @@ function HelpModal({ onClose }) {
             <p style={{margin:"0 0 10px"}}>{t("about.b")}</p>
             <p style={{margin:"0 0 10px"}}><a href="https://newbroman.github.io/Wiersyzki/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.privacy")}</a>{" · "}<a href="https://newbroman.github.io/Wiersyzki/terms.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.terms")}</a></p>
             {window.AndroidApp.fromPlay() && <button style={s.secondaryBtn} onClick={() => window.AndroidApp.openStorePage()}>{t("about.feedback")}</button>}
+            {CAN_SUPPORT && <p style={{margin:"10px 0 0"}}><button style={{...s.secondaryBtn,color:"#f5c842",minHeight:44,maxWidth:"100%"}} onClick={onSupport}>❤️ {t("support.title")}</button></p>}
           </P>
         )}
         <button style={NAV.primaryBtn} onClick={onClose}>{t("common.gotit")}</button>
@@ -5292,7 +5294,7 @@ if (IN_APP) {
 }
 
 // Ask OpenAI to turn a Polish proverb (or topic) into a structured saying object.
-const APP_VERSION = "1.14.0";
+const APP_VERSION = "1.14.1";
 // Keys included in a backup file (deliberately excludes the OpenAI key).
 const BACKUP_KEYS = ["bookmarks", "history", "wrongLog", "customSayings", "uiLang", "preferWhisper", "ttsVoiceURI", "ttsRate", "showWelcome", "srs", "studyDays"];
 
@@ -5930,7 +5932,7 @@ function App() {
   const v = current.view;
   let screen;
   if (v === "home")
-    screen = <HomeScreen onHelp={() => setShowHelp(true)} onMenu={() => setMenuOpen(true)}
+    screen = <HomeScreen onSupport={() => go({ view:"support" })} onHelp={() => setShowHelp(true)} onMenu={() => setMenuOpen(true)}
       onPick={(k) => {
         if (k === "rhymes") go({ view:"rhymes-list" });
         else if (k === "sayings") go({ view:"sayings-list" });
@@ -5983,7 +5985,7 @@ function App() {
           onShowWelcome={() => { setMenuOpen(false); setIntroOpen(true); }}
         />
       )}
-      {showHelp && <HelpModal onClose={() => setShowHelp(false)}/>}
+      {showHelp && <HelpModal onClose={() => setShowHelp(false)} onSupport={() => { setShowHelp(false); go({ view:"support" }); }}/>}
       {introOpen && (
         <WelcomeScreen
           enabled={welcomeEnabled}
