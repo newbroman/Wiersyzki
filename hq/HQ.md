@@ -6,8 +6,8 @@ the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki
 ## State, 29 Dec 2026
 | Where | Version |
 |---|---|
-| Web page, https://newbroman.github.io/Wiersyzki/ | 1.12.0 |
-| Android, branch `claude/android-app` | 1.13.0 (code 1), not on Google Play yet |
+| Web page, https://newbroman.github.io/Wiersyzki/ | 1.13.0 |
+| Android | 1.13.0 (code 1), not on Google Play yet |
 
 Planned Play id: `uk.newbroman.wierszyki`. It becomes permanent with the first upload.
 
@@ -15,6 +15,7 @@ Planned Play id: `uk.newbroman.wierszyki`. It becomes permanent with the first u
 - 29 Dec 2026: add Wierszyki to Google Play, starting on Internal testing.
 - 29 Dec 2026: leave out the four Tuwim poems in the Play version.
 - 29 Dec 2026: the 14 rhymes marked Unverified "come from you" (Claude), from an earlier version of the app.
+- 29 Dec 2026, 22:51 UTC: yes to merging PR 1, creating the app in Google Play and sending 1.13.0 to Internal testing.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
@@ -53,7 +54,7 @@ Three repository secrets, set by Martin: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE
 A real phone. The page was walked through in a desktop browser at both phones' sizes, with the phone's speech imitated.
 
 ## Open
-- Merging PR 1 also changes the web page: the list after Pszczółka is mended, so Kurka wodna, Słoneczko, Zima and
+- PR 1 also changed the web page: the list after Pszczółka is mended, so Kurka wodna, Słoneczko, Zima and
   Grzybobranie show for the first time, and the six removed rhymes are gone. The Tuwim poems stay on the web page.
 - The eight rhymes written by Claude have not been checked by a native speaker.
 - 15 sayings are marked Unverified in the app. The Polish explanations have not been checked by a native speaker.
