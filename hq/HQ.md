@@ -48,5 +48,8 @@ Three repository secrets, set by Martin: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE
 A real phone. The page was walked through in a desktop browser at both phones' sizes, with the phone's speech imitated.
 
 ## Open
+- Web page, since June: the list entry for Pszczółka Maja is missing its closing brackets, so the eight rhymes after it
+  (Kurka wodna to Karuzela) sit inside its quiz questions and never show. Not mended yet, because mending it would publish
+  eight more rhymes without a source. It waits for Martin's answer on the 14. The Android app is not affected.
 - Martin's answers on the Tuwim poems and the 14 rhymes.
 - 15 sayings are marked Unverified in the app. The Polish explanations have not been checked by a native speaker.
