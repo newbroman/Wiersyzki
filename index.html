@@ -4486,6 +4486,7 @@ function RhymesListScreen({ store, go, back }) {
 }
 
 function RhymesDetailScreen({ id, store, back }) {
+  const { t } = React.useContext(LangContext);
   const { bookmarks, history, wrongLog, toggleBookmark, addHistory, addWrong } = store;
   const rhyme = rhymes.find(r => r.id === id);
   const [tab, setTab] = useState("Rhyme");
