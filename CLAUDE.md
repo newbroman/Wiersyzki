@@ -10,3 +10,5 @@ Read `hq/HQ.md` first: it is the app's record (state, Martin's decisions, open i
 - `IN_APP` in `index.html` marks what differs in the Android app.
 - Nothing goes to Google Play without Martin's yes for that release. Internal testers: the shared list, hollingham.apps only.
 - No passwords, keys or signing details in the repository, a pull request or a chat.
+- Interface texts: English and Polish in `index.html`, the other 12 languages in `languages/*.json`. After changing any text run
+  `node tools/languages.mjs`, which checks every language and writes `languages.js`; the build fails if one is missing.

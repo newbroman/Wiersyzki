@@ -1,7 +1,7 @@
 // Wierszyki service worker.
 // IMPORTANT: bump CACHE_VERSION on every deploy so installed copies fetch the new build.
 const CACHE_VERSION = 'wierszyki-v17';
-const CORE = ['./', './index.html', './manifest.json'];
+const CORE = ['./', './index.html', './languages.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {
   // Do NOT skipWaiting automatically — the app shows a "new version" prompt and

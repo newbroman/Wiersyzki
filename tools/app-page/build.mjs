@@ -6,6 +6,7 @@
 // Run: npm ci --prefix tools/app-page && node tools/app-page/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import babel from '@babel/core';
@@ -52,11 +53,15 @@ fs.copyFileSync(nm('react/umd/react.production.min.js'), path.join(out, 'react.j
 fs.copyFileSync(nm('react-dom/umd/react-dom.production.min.js'), path.join(out, 'react-dom.js'));
 fs.copyFileSync(path.join(here, 'bridge.js'), path.join(out, 'bridge.js'));
 fs.writeFileSync(path.join(out, 'app.js'), code);
+execFileSync(process.execPath, [path.join(root, 'tools/languages.mjs'), 'check'], { stdio: 'inherit' }); // every language complete
+fs.copyFileSync(path.join(root, 'languages.js'), path.join(out, 'languages.js'));
 const font = '@fontsource-variable/playfair-display/';
 fs.copyFileSync(nm(font + 'LICENSE'), path.join(out, 'fonts/OFL.txt'));
-const range = { latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD', 'latin-ext': 'U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113' };
+const range = { latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD', 'latin-ext': 'U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113',
+  cyrillic: 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116',
+  vietnamese: 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB' };
 let faces = '';
-for (const set of ['latin', 'latin-ext']) for (const style of ['normal', 'italic']) {
+for (const set of Object.keys(range)) for (const style of ['normal', 'italic']) {
   const f = `playfair-display-${set}-wght-${style}.woff2`;
   fs.copyFileSync(nm(font + 'files/' + f), path.join(out, 'fonts', f));
   faces += `@font-face{font-family:'Playfair Display';font-style:${style};font-weight:400 900;src:url(fonts/${f}) format('woff2');unicode-range:${range[set]}}\n`;

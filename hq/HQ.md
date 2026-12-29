@@ -65,3 +65,5 @@ A real phone. The page was walked through in a desktop browser at both phones' s
   Grzybobranie show for the first time, and the six removed rhymes are gone. The Tuwim poems stay on the web page.
 - The eight rhymes written by Claude have not been checked by a native speaker.
 - 15 sayings are marked Unverified in the app. The Polish explanations have not been checked by a native speaker.
+- The menus and help in the 12 new languages were translated by Claude and checked by nobody else. The rhymes, sayings,
+  idioms, jokes and grammar notes are still explained in English only (some also in Polish).

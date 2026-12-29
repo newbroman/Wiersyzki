@@ -4,7 +4,7 @@
 name: Android check
 on:
   pull_request:
-    paths: ['android/**', 'index.html', 'tools/**', '.github/workflows/android-check.yml']
+    paths: ['android/**', 'index.html', 'languages/**', 'languages.js', 'tools/**', '.github/workflows/android-check.yml']
 permissions:
   contents: read
 concurrency:
