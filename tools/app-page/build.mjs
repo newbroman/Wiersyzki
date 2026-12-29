@@ -17,8 +17,9 @@ const require = createRequire(import.meta.url);
 const fail = (m) => { console.error('build.mjs: ' + m); process.exit(1); };
 const one = (s, from, to, what) => { if (s.split(from).length !== 2) fail(what + ' not found exactly once'); return s.split(from).join(to); };
 
-// Traditional, or by Maria Konopnicka (died 1910). A new rhyme goes into the app only when it is added here.
-const KEEP = [100, 101, 102, 103, 104, 105];
+// 100 to 105: traditional, or by Maria Konopnicka (died 1910). The rest: written with AI for this app, compared with known
+// poems on 29 Dec 2026 (hq/HQ.md). A new rhyme goes into the app only when it is added here.
+const KEEP = [100, 101, 102, 103, 104, 105, 3, 5, 7, 8, 9, 10, 13, 15];
 
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const m = html.match(/<script type="text\/babel">([\s\S]*?)<\/script>/);

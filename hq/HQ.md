@@ -13,6 +13,8 @@ Planned Play id: `uk.newbroman.wierszyki`. It becomes permanent with the first u
 
 ## Martin's decisions
 - 29 Dec 2026: add Wierszyki to Google Play, starting on Internal testing.
+- 29 Dec 2026: leave out the four Tuwim poems in the Play version.
+- 29 Dec 2026: the 14 rhymes marked Unverified "come from you" (Claude), from an earlier version of the app.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
@@ -22,8 +24,11 @@ our reading, not legal advice.
 |---|---|---|
 | Wlazł kotek na płotek, Stary niedźwiedź mocno śpi, Idzie rak | yes | traditional |
 | Stefek Burczymucha, Zła zima, Pranie | yes | Maria Konopnicka died in 1910 |
-| Zosia Samosia, Słoń Trąbalski, Okulary, Rzeczka | no, asked Martin 29 Dec | Julian Tuwim died in 1953: free in Poland, the EU and the UK since 2024, but probably protected in the USA for 95 years from publication (1930s) |
-| The 14 rhymes marked Unverified | no, asked Martin 29 Dec | no source is given; "Idzie niebo ciemną nocą" shares its title with a poem by Ewa Szelburg-Zarembina (died 1986, protected) |
+| Zosia Samosia, Słoń Trąbalski, Okulary, Rzeczka | no, Martin 29 Dec | Julian Tuwim died in 1953: free in Poland, the EU and the UK since 2024, but probably protected in the USA for 95 years from publication (1930s) |
+| Pada deszcz, Gwiazdeczko mała, Pszczółka, Kurka wodna, Słoneczko, Zima, Grzybobranie | yes | written by Claude; web searches on 29 Dec found no published match, which is not proof. "Pszczółka" was titled "Pszczółka Maja", the name of a well-known cartoon bee |
+| Jedzie pociąg z daleka | yes | the opening two lines are a song credited as traditional (churchofjesuschrist.org songbook, "Słowa i muzyka: tradycyjne"); the last two were written by Claude |
+| Idzie niebo ciemną nocą | no, removed | its first line is the first line of a poem by Ewa Szelburg-Zarembina (died 1986, protected) |
+| Siedzi żabka na liściu, Zajączek, Morze, Wróbelek, Karuzela | no, removed | no published match found, but the Polish has mistakes or reads oddly ("nogi zwisa", "piękło"); they are in the history at 7c13d05 |
 | Two older Unverified versions of Wlazł kotek and Stary niedźwiedź | no | the checked versions are in |
 | Proverbs and idioms | yes | traditional |
 | Jokes | yes | folk jokes; their sources are humour websites, and the wording was not compared with them |
@@ -48,8 +53,7 @@ Three repository secrets, set by Martin: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE
 A real phone. The page was walked through in a desktop browser at both phones' sizes, with the phone's speech imitated.
 
 ## Open
-- Web page, since June: the list entry for Pszczółka Maja is missing its closing brackets, so the eight rhymes after it
-  (Kurka wodna to Karuzela) sit inside its quiz questions and never show. Not mended yet, because mending it would publish
-  eight more rhymes without a source. It waits for Martin's answer on the 14. The Android app is not affected.
-- Martin's answers on the Tuwim poems and the 14 rhymes.
+- Merging PR 1 also changes the web page: the list after Pszczółka is mended, so Kurka wodna, Słoneczko, Zima and
+  Grzybobranie show for the first time, and the six removed rhymes are gone. The Tuwim poems stay on the web page.
+- The eight rhymes written by Claude have not been checked by a native speaker.
 - 15 sayings are marked Unverified in the app. The Polish explanations have not been checked by a native speaker.
