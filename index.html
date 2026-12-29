@@ -4705,6 +4705,37 @@ function HomeScreen({ onPick, onHelp, onMenu }) {
             </button>
           ))}
         </div>
+        <p style={{textAlign:"center",fontSize:13,color:"#a29780",margin:"18px 0 4px"}}>{versionLine(t)}</p>
+      </div>
+    </div>
+  );
+}
+
+const versionLine = (t) => t("set.version") + " " + (IN_APP ? window.AndroidApp.version() : APP_VERSION);
+
+// Supporter payments: only in a copy from Google Play. They unlock nothing. Play sends the levels and their prices.
+const CAN_SUPPORT = IN_APP && !!window.AndroidSupport && window.AndroidApp.fromPlay();
+function SupportScreen({ back }) {
+  const { t } = React.useContext(LangContext);
+  const [state, setState] = useState({ levels:[], said:"" });
+  useEffect(() => {
+    window.__support = setState;
+    window.AndroidSupport.refresh();
+    return () => { window.__support = null; };
+  }, []);
+  return (
+    <div style={NAV.screen}>
+      <NavBar title={t("support.title")} onBack={back}/>
+      <div style={NAV.body}>
+        <div style={s.card}>
+          <p style={{fontSize:17,color:"#d8c8a8",lineHeight:1.6,margin:"0 0 14px"}}>{t("support.b")}</p>
+          <p role="status" style={{fontSize:17,color:"#f5c842",margin:"0 0 10px"}}>{state.said ? t("support." + state.said) : state.levels.length ? "" : t("support.wait")}</p>
+          {state.levels.map(l => (
+            <button key={l.id} style={{...NAV.primaryBtn,marginTop:10}} onClick={() => window.AndroidSupport.buy(l.id)}>{l.name} · {l.price}</button>
+          ))}
+          <p style={{margin:"14px 0 0"}}><a href="https://newbroman.github.io/Wiersyzki/terms.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.terms")}</a></p>
+        </div>
+        <p style={{textAlign:"center",fontSize:13,color:"#a29780",margin:"18px 0 4px"}}>{versionLine(t)}</p>
       </div>
     </div>
   );
@@ -4732,7 +4763,7 @@ function HelpModal({ onClose }) {
         {IN_APP && (
           <P h={t("about.h")}>
             <p style={{margin:"0 0 10px"}}>{t("about.b")}</p>
-            <p style={{margin:"0 0 10px"}}><a href="https://newbroman.github.io/Wiersyzki/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.privacy")}</a></p>
+            <p style={{margin:"0 0 10px"}}><a href="https://newbroman.github.io/Wiersyzki/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.privacy")}</a>{" · "}<a href="https://newbroman.github.io/Wiersyzki/terms.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.terms")}</a></p>
             {window.AndroidApp.fromPlay() && <button style={s.secondaryBtn} onClick={() => window.AndroidApp.openStorePage()}>{t("about.feedback")}</button>}
           </P>
         )}
@@ -4786,6 +4817,7 @@ function MenuDrawer({ t, uiLang, setUiLang, onClose, onNavigate, onSettings, onA
         <Item icon="📊" label={t("menu.progress")} onClick={() => onNavigate({ view:"progress" })}/>
         <Item icon="🔍" label={t("menu.search")} onClick={() => onNavigate({ view:"search" })}/>
         <Item icon="⭐" label={t("menu.mystuff")} onClick={() => onNavigate({ view:"mystuff" })}/>
+        {CAN_SUPPORT && <Item icon="❤️" label={t("support.title")} onClick={() => onNavigate({ view:"support" })}/>}
         <Item icon="✍️" label={t("menu.addSaying")} onClick={onAddSaying}/>
         <div style={{height:1,background:"#3a2a14",margin:"8px 4px"}}/>
         <Item icon="⚙️" label={t("menu.settings")} onClick={onSettings}/>
@@ -4984,6 +5016,7 @@ function WelcomeScreen({ enabled, setEnabled, onClose, ai, setAi }) {
 // ─── INTERFACE STRINGS (en / pl) ────────────────────────────────────────────
 const STRINGS = {
   en: {
+    "support.title":"Support Wierszyki", "support.b":"If Wierszyki helps you, you can support it with a one-off payment through Google Play. It unlocks nothing: everything already works without it.", "support.thanks":"Dziękuję! Thank you for supporting Wierszyki.", "support.pending":"Your payment is waiting for Google Play to confirm it.", "support.failed":"The payment did not go through.", "support.wait":"Asking Google Play for the prices…", "about.terms":"Terms of use",
     "rhyme.origin.ai":"Written with AI for this app.", "rhyme.origin.mixed":"Traditional opening; the last two lines were written with AI for this app.",
     "app.sub":"Polish for Learners",
     "nav.back":"‹ Back",
@@ -5093,6 +5126,7 @@ const STRINGS = {
     "add.save":"Save saying", "add.saved":"Saved!", "yours":"yours",
   },
   pl: {
+    "support.title":"Wesprzyj Wierszyki", "support.b":"Jeśli Wierszyki ci pomagają, możesz wesprzeć aplikację jednorazową wpłatą przez Google Play. Niczego to nie odblokowuje: wszystko działa i bez tego.", "support.thanks":"Dziękuję za wsparcie Wierszyków!", "support.pending":"Płatność czeka na potwierdzenie przez Google Play.", "support.failed":"Płatność nie doszła do skutku.", "support.wait":"Pobieranie cen z Google Play…", "about.terms":"Warunki korzystania",
     "rhyme.origin.ai":"Napisane dla tej aplikacji z pomocą AI.", "rhyme.origin.mixed":"Początek tradycyjny; dwa ostatnie wersy napisane dla tej aplikacji z pomocą AI.",
     "app.sub":"Polski dla uczących się",
     "nav.back":"‹ Wstecz",
@@ -5230,7 +5264,7 @@ if (IN_APP) {
 }
 
 // Ask OpenAI to turn a Polish proverb (or topic) into a structured saying object.
-const APP_VERSION = "1.13.0";
+const APP_VERSION = "1.14.0";
 // Keys included in a backup file (deliberately excludes the OpenAI key).
 const BACKUP_KEYS = ["bookmarks", "history", "wrongLog", "customSayings", "uiLang", "preferWhisper", "ttsVoiceURI", "ttsRate", "showWelcome", "srs", "studyDays"];
 
@@ -5892,6 +5926,7 @@ function App() {
   else if (v === "saying-add")     screen = <AddSayingScreen back={back} ai={ai} onSave={addCustomSaying}/>;
   else if (v === "review")         screen = <ReviewScreen store={store} back={back}/>;
   else if (v === "flashcards")     screen = <FlashcardsScreen store={store} back={back}/>;
+  else if (v === "support")        screen = <SupportScreen back={back}/>;
   else if (v === "progress")       screen = <ProgressScreen store={store} back={back} onReview={() => jump({ view:"review" })}/>;
   else if (v === "search")         screen = <SearchScreen store={store} back={back} navigate={jump}/>;
   else if (v === "mystuff")        screen = <MyStuffScreen store={store} back={back} navigate={jump} onReview={() => jump({ view:"review" })}/>;

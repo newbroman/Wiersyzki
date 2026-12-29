@@ -59,6 +59,12 @@ class MainActivity : AppCompatActivity() {
             sendHeard(heard ?: emptyList())
         }
 
+    private val support by lazy {
+        Support(this, installedFromPlay()) { state ->
+            webView.evaluateJavascript("window.__support && window.__support($state)", null)
+        }
+    }
+
     private val assetLoader by lazy {
         WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -127,6 +133,7 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(FileBridge(), "AndroidFiles")
         webView.addJavascriptInterface(AppBridge(), "AndroidApp")
         webView.addJavascriptInterface(SpeechBridge(), "AndroidSpeech")
+        webView.addJavascriptInterface(SupportBridge(), "AndroidSupport")
 
         // Without a WebChromeClient, file inputs and confirm() do nothing in a WebView
         webView.webChromeClient = object : WebChromeClient() {
@@ -148,7 +155,7 @@ class MainActivity : AppCompatActivity() {
                 view: WebView,
                 request: WebResourceRequest
             ): WebResourceResponse? {
-                // The page gets its own files and nothing else. The app has no internet permission either.
+                // The page gets its own files and nothing else.
                 val own = assetLoader.shouldInterceptRequest(request.url)
                 if (own != null || request.url.scheme !in listOf("http", "https")) return own
                 return WebResourceResponse("text/plain", "utf-8", 403, "Blocked", emptyMap(), null)
@@ -248,6 +255,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    inner class SupportBridge {
+        @JavascriptInterface
+        fun refresh() { runOnUiThread { support.refresh() } }
+
+        @JavascriptInterface
+        fun buy(id: String) { runOnUiThread { support.buy(id) } }
+    }
+
     inner class SpeechBridge {
         @JavascriptInterface
         fun listen() {
@@ -294,6 +309,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         tts?.stop(); tts?.shutdown(); tts = null
+        support.close()
         super.onDestroy()
     }
 
