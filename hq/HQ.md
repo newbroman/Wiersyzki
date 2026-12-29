@@ -6,8 +6,8 @@ the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki
 ## State, 29 Dec 2026
 | Where | Version |
 |---|---|
-| Web page, https://newbroman.github.io/Wiersyzki/ | 1.13.0 |
-| Android | 1.13.0 (code 1), on Internal testing since 29 Dec 2026, 23:31 UTC |
+| Web page, https://newbroman.github.io/Wiersyzki/ | 1.14.0 |
+| Android | 1.14.0 (code 2), on Internal testing since 29 Dec 2026, 23:45 UTC |
 
 Play id, now permanent: `uk.newbroman.wierszyki`. Join link for the internal tester:
 https://play.google.com/apps/internaltest/4700730593311969587 . Until Google has reviewed the app, Play shows it as
@@ -22,6 +22,7 @@ delete draft apps" once the app is public.
 - 29 Dec 2026: leave out the four Tuwim poems in the Play version.
 - 29 Dec 2026: the 14 rhymes marked Unverified "come from you" (Claude), from an earlier version of the app.
 - 29 Dec 2026, 22:51 UTC: yes to merging PR 1, creating the app in Google Play and sending 1.13.0 to Internal testing.
+- 29 Dec 2026, 23:43 UTC: yes to merging 1.14.0, sending it to Internal testing and creating the three supporter payments.
 - 29 Dec 2026, 23:04 UTC: Wierszyki needs supporter pages, version numbers and, if possible, more languages. Working
   reading: in 1.14.0, after 1.13.0 is on Internal testing; levels and prices as in Polski, unlocking nothing.
 
@@ -51,15 +52,15 @@ our reading, not legal advice.
 
 ## Against the Hollingham Apps baseline
 Done: feedback button, bars, Help and About, privacy page, target 36, release from GitHub, no tracking.
-In 1.14.0: supporter payments and the 14 languages (being written). Missing: a light theme, a label on every icon button.
+Since 1.14.0 also supporter payments and menus and help in 14 languages. Missing: a light theme, a label on every icon button.
 
 ## Releasing
 1. Raise `versionCode` and `versionName`, `APP_VERSION` in `index.html`, and update `store/whatsnew/whatsnew-en-GB`.
 2. With Martin's yes: Actions > Release > Run workflow, `track` internal. The first upload went as `status` draft with
    "Save and publish" in the Play Console; from now on `status` completed should work on Internal testing.
 
-With 1.14.0: Play takes the supporter products only once a build with billing is on a track. Then run Actions > Supporter
-products (needs Martin's yes), and do the content rating form again with Yes to digital purchases.
+The supporter payments £1.99, £4.99 and £9.99 are active in Google Play since 29 Dec 2026 (174 countries). When the content
+rating form is filled in, digital purchases are Yes. Store text and pictures: Actions > Store listing.
 
 Three repository secrets, set by Martin: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE_PASS`, `PLAY_SERVICE_ACCOUNT_JSON`.
 
