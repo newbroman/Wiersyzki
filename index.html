@@ -107,7 +107,8 @@
 </head>
 <body>
 <div id="root"></div>
-<script type="text/babel">
+  <script src="languages.js"></script>
+  <script type="text/babel">
 const { useState, useCallback, useEffect, useMemo, useRef } = React;
 
 // True inside the Android app (tools/app-page), which has no internet and no OpenAI features.
@@ -2906,11 +2907,11 @@ function WordTooltip({ data, anchorRect, onDismiss }) {
           <>
             <div style={s.tooltipMeaning}>{data.result.meaning}</div>
             {data.result.related && (
-              <div style={s.tooltipRelated}>from <em>{data.result.related}</em></div>
+              <div style={s.tooltipRelated}>{tx("from")} <em>{data.result.related}</em></div>
             )}
           </>
         ) : (
-          <div style={s.tooltipMeaningDim}>Not in dictionary. Try tapping a nearby key word.</div>
+          <div style={s.tooltipMeaningDim}>{tx("Not in dictionary. Try tapping a nearby key word.")}</div>
         )}
       </div>
     </>
@@ -2930,6 +2931,24 @@ const RECOGNITION_AVAILABLE = !!SpeechRecognitionImpl;
 const AIContext = React.createContext({ openaiKey: "", preferWhisper: false });
 
 // Interface language (English / Polish). t() looks up a UI string for the active language.
+// Texts by their English wording, for what has no key in STRINGS. The other languages are in languages.js; a missing text
+// stays English. {n} and the like are filled in from vars.
+const LANGS = window.WZ_LANGS || {};
+const LANG_NAMES = { en:"English", bg:"Български", cy:"Cymraeg", de:"Deutsch", es:"Español", fr:"Français", it:"Italiano", ja:"日本語", nb:"Norsk bokmål", nn:"Norsk nynorsk", pl:"Polski", "pt-BR":"Português (Brasil)", vi:"Tiếng Việt", "zh-Hans":"简体中文" };
+// The language the phone or browser asks for, if the app has it
+const firstLang = () => {
+  const want = String(navigator.language || "en"), l = want.toLowerCase();
+  if (l.startsWith("zh")) return "zh-Hans";
+  if (l.startsWith("pt")) return "pt-BR";
+  if (l === "no" || l.startsWith("no-")) return "nb";
+  return LANG_NAMES[l.slice(0, 2)] ? l.slice(0, 2) : "en";
+};
+let uiLangNow = "en";
+const tx = (en, vars) => {
+  let v = (LANGS[uiLangNow] && LANGS[uiLangNow]["x:" + en]) || en;
+  if (vars) Object.keys(vars).forEach(k => { v = v.split("{" + k + "}").join(vars[k]); });
+  return v;
+};
 const LangContext = React.createContext({ uiLang: "en", t: (k) => k });
 
 // Whether speech practice can run, and which engine to use.
@@ -3099,12 +3118,12 @@ function startRecognition({ onResult, onError, onStart, onAudio }) {
     if (finished) return;
     finished = true;
     stopAudio();
-    let msg = "Recognition error";
-    if (event.error === "no-speech") msg = "I didn't hear anything — try again.";
-    else if (event.error === "audio-capture") msg = "No microphone detected.";
-    else if (event.error === "not-allowed") msg = "Microphone permission denied. Please allow access in your browser settings.";
-    else if (event.error === "network") msg = "Network error — speech recognition needs an internet connection.";
-    else if (event.error === "language-not-supported") msg = "Polish recognition isn't available on this device.";
+    let msg = tx("Recognition error");
+    if (event.error === "no-speech") msg = tx("I didn't hear anything — try again.");
+    else if (event.error === "audio-capture") msg = tx("No microphone detected.");
+    else if (event.error === "not-allowed") msg = tx("Microphone permission denied. Please allow access in your browser settings.");
+    else if (event.error === "network") msg = tx("Network error — speech recognition needs an internet connection.");
+    else if (event.error === "language-not-supported") msg = tx("Polish recognition isn't available on this device.");
     onError && onError(msg);
   };
   recog.onend = () => {
@@ -3114,14 +3133,14 @@ function startRecognition({ onResult, onError, onStart, onAudio }) {
     if (finalTranscript.trim()) {
       onResult && onResult(finalTranscript.trim());
     } else {
-      onError && onError("No speech detected. Try again.");
+      onError && onError(tx("No speech detected. Try again."));
     }
   };
 
   try {
     recog.start();
   } catch (e) {
-    onError && onError("Could not start the microphone.");
+    onError && onError(tx("Could not start the microphone."));
   }
 
   return {
@@ -3224,7 +3243,7 @@ async function recognizeWhisper({ openaiKey, onResult, onError, onStart, onProce
         }, 100);
       }
     } catch (e) { /* VAD unavailable — manual tap or the 20s cap still stop it */ }
-  } catch (e) { cleanup(); stream.getTracks().forEach(t => t.stop()); onError && onError("Could not start the microphone."); }
+  } catch (e) { cleanup(); stream.getTracks().forEach(t => t.stop()); onError && onError(tx("Could not start the microphone.")); }
   return { stop: () => { cleanup(); safeStop(); } };
 }
 
@@ -3309,8 +3328,8 @@ function MicButton({ expected, onResult, size = "small" }) {
           ...(listening ? s.micBtnActive : {}),
           ...(error ? s.micBtnError : {})
         }}
-        title={listening ? "Tap to stop" : "Tap and read this line aloud"}
-        aria-label={listening ? "Stop recording" : "Start recording"}
+        title={listening ? tx("Tap to stop") : tx("Tap and read this line aloud")}
+        aria-label={listening ? tx("Stop recording") : tx("Start recording")}
       >
         {processing ? "⏳" : listening ? "⏺" : "🎤"}
       </button>
@@ -3332,7 +3351,7 @@ function RecognitionResult({ result, onReset }) {
       <div style={s.recogScoreRow}>
         <span style={{ ...s.recogScore, color: scoreColor }}>{result.score}%</span>
         <span style={s.recogScoreLabel}>
-          {result.exactCount} exact · {result.closeCount} close · {result.total - result.exactCount - result.closeCount} missed
+          {tx("{a} exact · {b} close · {c} missed", { a:result.exactCount, b:result.closeCount, c:result.total - result.exactCount - result.closeCount })}
         </span>
         <button onClick={onReset} style={s.recogResetBtn}>×</button>
       </div>
@@ -3353,7 +3372,7 @@ function RecognitionResult({ result, onReset }) {
       </div>
       {result.heard && (
         <div style={s.recogHeardLine}>
-          <strong>You said:</strong> <em>{result.heard}</em>
+          <strong>{tx("You said:")}</strong> <em>{result.heard}</em>
         </div>
       )}
     </div>
@@ -3384,7 +3403,7 @@ function splitIntoSegments(text) {
 
 // Reusable guided speech practice (same layout as the rhyme Practice tab):
 // part-by-part drilling with prev/next + scores, plus a whole-text mode.
-function GuidedPractice({ segments, intro, segLabel = "Part", wholeLabel = "Whole text" }) {
+function GuidedPractice({ segments, intro, segLabel = tx("Part"), wholeLabel = tx("Whole text") }) {
   const [mode, setMode] = useState("guided");
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState({});
@@ -3417,7 +3436,7 @@ function GuidedPractice({ segments, intro, segLabel = "Part", wholeLabel = "Whol
       {intro && <p style={s.practiceIntro}>{intro}</p>}
 
       <div style={{display:"flex",gap:6,marginBottom:18,borderBottom:"1px solid #3a2a14"}}>
-        <button onClick={() => setMode("guided")} style={{...s.tabBtn,...(mode==="guided"?s.tabBtnActive:{})}}>Part by part</button>
+        <button onClick={() => setMode("guided")} style={{...s.tabBtn,...(mode==="guided"?s.tabBtnActive:{})}}>{tx("Part by part")}</button>
         <button onClick={() => setMode("freeform")} style={{...s.tabBtn,...(mode==="freeform"?s.tabBtnActive:{})}}>{wholeLabel}</button>
       </div>
 
@@ -3427,7 +3446,7 @@ function GuidedPractice({ segments, intro, segLabel = "Part", wholeLabel = "Whol
             <div style={s.practicePolish}>{current.pl}</div>
             {current.en && <div style={s.practiceEnglish}>{current.en}</div>}
             <div style={s.practiceControls}>
-              <button onClick={() => speak(current.pl)} style={s.speakBtn}>🔊 Listen</button>
+              <button onClick={() => speak(current.pl)} style={s.speakBtn}>🔊 {tx("Listen")}</button>
               <MicButton expected={current.pl} onResult={(r) => handleResult(idx, r)} size="large"/>
             </div>
           </div>
@@ -3438,16 +3457,16 @@ function GuidedPractice({ segments, intro, segLabel = "Part", wholeLabel = "Whol
 
           <div style={s.practiceNav}>
             <button onClick={goPrev} disabled={idx === 0}
-              style={{...s.practiceNavBtn,...(idx===0?s.practiceNavBtnDisabled:{})}}>← Prev</button>
-            <span style={s.practiceProgress}>{segLabel} {idx+1} of {segments.length}</span>
+              style={{...s.practiceNavBtn,...(idx===0?s.practiceNavBtnDisabled:{})}}>← {tx("Prev")}</button>
+            <span style={s.practiceProgress}>{segLabel} {tx("{n} of {m}", { n:idx+1, m:segments.length })}</span>
             <button onClick={goNext} disabled={idx === segments.length - 1}
-              style={{...s.practiceNavBtn,...(idx===segments.length-1?s.practiceNavBtnDisabled:{})}}>Next →</button>
+              style={{...s.practiceNavBtn,...(idx===segments.length-1?s.practiceNavBtnDisabled:{})}}>{tx("Next")} →</button>
           </div>
 
           {attemptedCount > 0 && (
             <div style={s.practiceLineScores}>
               <div style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780",marginBottom:8}}>
-                Your scores ({attemptedCount} of {segments.length}, avg {avgScore}%)
+                {tx("Your scores ({n} of {m}, average {p}%)", { n:attemptedCount, m:segments.length, p:avgScore })}
               </div>
               {segments.map((seg, i) => {
                 const r = results[i];
@@ -3473,7 +3492,7 @@ function GuidedPractice({ segments, intro, segLabel = "Part", wholeLabel = "Whol
               {segments.map((seg, i) => <div key={i}>{seg.pl}</div>)}
             </div>
             <div style={s.practiceControls}>
-              <button onClick={() => speak(fullPolish)} style={s.speakBtn}>🔊 Listen to all</button>
+              <button onClick={() => speak(fullPolish)} style={s.speakBtn}>🔊 {tx("Listen to all")}</button>
               <MicButton expected={fullPolish} onResult={setFreeformResult} size="large"/>
             </div>
           </div>
@@ -3643,7 +3662,7 @@ function QuizEngine({ questions, onComplete, rhyme, onWrong }) {
     <div style={s.card}>
       {/* Progress */}
       <div style={s.progressRow}>
-        <span style={s.progressLabel}>Question {qi+1} of {total}</span>
+        <span style={s.progressLabel}>{tx("Question {n} of {m}", { n:qi+1, m:total })}</span>
         {q.rhymeTitle && <span style={s.progressSource}>{q.rhymeEmoji} {q.rhymeTitle}</span>}
         <div style={s.progressTrack}>
           {questions.map((_,i) => (
@@ -3670,7 +3689,7 @@ function QuizEngine({ questions, onComplete, rhyme, onWrong }) {
       {/* Listen to the poem */}
       {lines.length > 0 && (
         <div style={{display:"flex",justifyContent:"center",marginBottom:14}}>
-          <button onClick={() => speak(lines.map(l => l.pl).join(" "))} style={s.toggleBtn}>🔊 Listen to the poem</button>
+          <button onClick={() => speak(lines.map(l => l.pl).join(" "))} style={s.toggleBtn}>🔊 {tx("Listen to the poem")}</button>
         </div>
       )}
       {/* Choices */}
@@ -3686,7 +3705,7 @@ function QuizEngine({ questions, onComplete, rhyme, onWrong }) {
                 q.choices.forEach(c => { const r = compareText(c, heard); if (r.score > bestScore) { bestScore = r.score; best = c; } });
                 if (best) handleChoice(best);
               }} size="large"/>
-              <span style={{fontSize:14,color:"#a29780"}}>or speak your answer</span>
+              <span style={{fontSize:14,color:"#a29780"}}>{tx("or speak your answer")}</span>
             </div>
           )}
         </>
@@ -3698,10 +3717,10 @@ function QuizEngine({ questions, onComplete, rhyme, onWrong }) {
           <div style={{flex:1}}>
             {result==="correct"
               ? <><strong>Dobrze!</strong><br/></>
-              : <><strong>Nie całkiem.</strong> The answer was <em>{q.answer}</em>.<br/></>}
+              : <><strong>Nie całkiem.</strong> {tx("The answer was:")} <em>{q.answer}</em><br/></>}
             <span style={s.resultDetail}>{vocab.find(v=>v.word===q.answer)?.meaning}</span>
           </div>
-          <button onClick={next} style={s.nextBtn}>{qi+1>=total?"See results":"Next →"}</button>
+          <button onClick={next} style={s.nextBtn}>{qi+1>=total?tx("See results"):tx("Next")+" →"}</button>
         </div>
       )}
     </div>
@@ -3750,18 +3769,18 @@ function SayingsQuiz({ onExit }) {
   if (done) return (
     <div style={s.globalIntroCard}>
       <div style={{fontSize:47,marginBottom:8}}>{score===total?"🏆":score>=total*0.7?"⭐":"📚"}</div>
-      <h2 style={s.completionTitle}>{score}/{total} correct</h2>
+      <h2 style={s.completionTitle}>{tx("Correct: {n}/{m}", { n:score, m:total })}</h2>
       <p style={s.completionText}>
-        {score===total?"Doskonale! You know all the sayings!"
-         :score>=total*0.7?"Bardzo dobrze! Keep studying the ones you missed."
-         :"Dobry początek! Read the sayings again and try once more."}
+        {score===total?"Doskonale! "+tx("You know all the sayings!")
+         :score>=total*0.7?"Bardzo dobrze! "+tx("Keep studying the ones you missed.")
+         :"Dobry początek! "+tx("Read the sayings again and try once more.")}
       </p>
       <div style={{...s.scoreBar,maxWidth:240,margin:"0 auto 20px"}}>
         <div style={{...s.scoreBarFill,width:`${(score/total)*100}%`}}/>
       </div>
       <div style={{display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap"}}>
-        <button onClick={()=>{setQi(0);setAnswer(null);setResult(null);setScore(0);setDone(false);}} style={s.startBtn}>Try again</button>
-        <button onClick={onExit} style={s.secondaryBtn}>Back to Sayings</button>
+        <button onClick={()=>{setQi(0);setAnswer(null);setResult(null);setScore(0);setDone(false);}} style={s.startBtn}>{tx("Try again")}</button>
+        <button onClick={onExit} style={s.secondaryBtn}>{tx("Back to Sayings")}</button>
       </div>
     </div>
   );
@@ -3769,7 +3788,7 @@ function SayingsQuiz({ onExit }) {
   return (
     <div style={s.card}>
       <div style={s.progressRow}>
-        <span style={s.progressLabel}>Saying {qi+1} of {total}</span>
+        <span style={s.progressLabel}>{tx("Saying {n} of {m}", { n:qi+1, m:total })}</span>
         <div style={s.progressTrack}>
           {pool.map((_,i)=>(
             <div key={i} style={{...s.progressDot,...(i<qi?s.dotDone:{}),...(i===qi?s.dotCurrent:{})}}/>
@@ -3777,7 +3796,7 @@ function SayingsQuiz({ onExit }) {
         </div>
       </div>
       <div style={s.sayingQuizPrompt}>
-        <div style={{fontSize:13,letterSpacing:"0.1em",textTransform:"uppercase",color:"#a29780",marginBottom:8}}>What does this saying mean?</div>
+        <div style={{fontSize:13,letterSpacing:"0.1em",textTransform:"uppercase",color:"#a29780",marginBottom:8}}>{tx("What does this saying mean?")}</div>
         <div style={s.sayingQuizPl}>{q.pl}</div>
         <button onClick={()=>speak(q.pl)} style={{...s.vocabSpeak,fontSize:19,marginTop:6}}>🔊</button>
       </div>
@@ -3796,7 +3815,7 @@ function SayingsQuiz({ onExit }) {
               ? <><strong>Świetnie!</strong><br/></>
               : <><strong>Nie tym razem.</strong><br/><span style={s.resultDetail}>{correctFull}</span></>}
           </div>
-          <button onClick={next} style={s.nextBtn}>{qi+1>=total?"See results":"Next →"}</button>
+          <button onClick={next} style={s.nextBtn}>{qi+1>=total?tx("See results"):tx("Next")+" →"}</button>
         </div>
       )}
     </div>
@@ -3808,6 +3827,7 @@ function SayingsQuiz({ onExit }) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 function JokeCard({ joke }) {
+  const { uiLang } = React.useContext(LangContext);
   const [revealed, setRevealed] = useState(false);
   const typePill = joke.type === "pun"
     ? {label:"😄 Pun", bg:"rgba(245,200,66,0.08)", color:"#c0a040", border:"#6a5a20"}
@@ -3818,21 +3838,21 @@ function JokeCard({ joke }) {
         <span style={{...s.jokePill,background:typePill.bg,color:typePill.color,borderColor:typePill.border}}>{typePill.label}</span>
         {joke.category && <span style={s.categoryPill}>{JOKE_CAT_LABELS[joke.category] || joke.category}</span>}
         {joke.verified && joke.source_url && <a href={joke.source_url} target="_blank" rel="noopener noreferrer" style={s.verifiedBadge}>✓</a>}
-        <button onClick={()=>speak(joke.setup)} style={s.sayingSpeak} title="Listen to the setup">🔊</button>
+        <button onClick={()=>speak(joke.setup)} style={s.sayingSpeak} title={tx("Listen to the setup")}>🔊</button>
       </div>
       <div style={s.jokeSetup}>{joke.setup}</div>
       {!revealed && (
-        <button onClick={()=>{window.speechSynthesis && window.speechSynthesis.cancel(); setRevealed(true);}} style={s.jokeRevealBtn}>Show punchline ▼</button>
+        <button onClick={()=>{window.speechSynthesis && window.speechSynthesis.cancel(); setRevealed(true);}} style={s.jokeRevealBtn}>{tx("Show punchline")} ▼</button>
       )}
       {revealed && (
         <>
           <div style={s.jokePunchlineRow}>
             <div style={{...s.jokePunchline,flex:1,marginBottom:0}}>{joke.punchline}</div>
-            <button onClick={()=>speak(joke.punchline)} style={s.punchlineSpeak} title="Listen to the punchline">🔊</button>
+            <button onClick={()=>speak(joke.punchline)} style={s.punchlineSpeak} title={tx("Listen to the punchline")}>🔊</button>
           </div>
           <div style={s.jokeDivider}/>
           <div style={s.jokeTranslation}>
-            <div style={s.jokeTransLabel}>🇬🇧 Translation</div>
+            <div style={s.jokeTransLabel}>{uiLang === "en" || uiLang === "pl" ? "🇬🇧 " : ""}{tx("Translation")}</div>
             <div style={s.jokeTransSetup}>{joke.literal_setup}</div>
             <div style={s.jokeTransPunch}>{joke.literal_punchline}</div>
           </div>
@@ -3847,7 +3867,7 @@ function JokeCard({ joke }) {
               ))}
             </div>
           )}
-          <button onClick={()=>{window.speechSynthesis && window.speechSynthesis.cancel(); setRevealed(false);}} style={s.jokeHideBtn}>Hide ▲</button>
+          <button onClick={()=>{window.speechSynthesis && window.speechSynthesis.cancel(); setRevealed(false);}} style={s.jokeHideBtn}>{tx("Hide")} ▲</button>
         </>
       )}
     </div>
@@ -3865,9 +3885,9 @@ function JokesCategoriesScreen({ go, back }) {
   }, []);
   return (
     <div style={NAV.screen}>
-      <NavBar title="Jokes" onBack={back}/>
+      <NavBar title={tx("Jokes")} onBack={back}/>
       <div style={NAV.body}>
-        <p style={NAV.intro}>Polish jokes (kawały) — pick a set.</p>
+        <p style={NAV.intro}>{tx("Polish jokes (kawały) — pick a set.")}</p>
         <div style={NAV.cardGrid}>
           {Object.keys(JOKE_CAT_LABELS).map(cat => {
             const label = JOKE_CAT_LABELS[cat] || cat;
@@ -3877,7 +3897,7 @@ function JokesCategoriesScreen({ go, back }) {
                 <span style={{fontSize:33,lineHeight:1}}>{label.split(" ")[0]}</span>
                 <span style={{textAlign:"left",flex:1}}>
                   <span style={NAV.sectionLabel}>{label.replace(/^\S+\s/,"")}</span>
-                  <span style={NAV.sectionBlurb}>{n} joke{n!==1?"s":""}</span>
+                  <span style={NAV.sectionBlurb}>{tx("Jokes: {n}", { n })}</span>
                 </span>
                 <span style={NAV.chev}>›</span>
               </button>
@@ -3899,19 +3919,19 @@ function JokesListScreen({ category, jokeFilter, setJokeFilter, go, back }) {
       <div style={s.filterBar}>
         {["All","Puns","Stories"].map(f => (
           <button key={f} onClick={() => setJokeFilter(f)}
-            style={{...s.filterBtn,...(jokeFilter===f?{borderColor:"#f5c842",color:"#f5c842",background:"rgba(245,200,66,0.08)"}:{})}}>{f}</button>
+            style={{...s.filterBtn,...(jokeFilter===f?{borderColor:"#f5c842",color:"#f5c842",background:"rgba(245,200,66,0.08)"}:{})}}>{tx(f)}</button>
         ))}
       </div>
       <div style={NAV.body}>
         {displayed.length === 0
-          ? <p style={s.vocabIntro}>No jokes match this filter.</p>
+          ? <p style={s.vocabIntro}>{tx("No jokes match this filter.")}</p>
           : <div style={NAV.list}>
               {displayed.map(joke => (
                 <button key={joke.id} style={NAV.itemCard} onClick={() => go({ view:"joke-detail", id:joke.id })}>
                   <span style={{fontSize:21,flexShrink:0}}>{joke.type === "pun" ? "😄" : "📖"}</span>
                   <span style={{textAlign:"left",flex:1,minWidth:0}}>
                     <span style={NAV.itemTitle}>{joke.setup}</span>
-                    <span style={NAV.itemSub}>{joke.type === "pun" ? "Pun" : "Story"}{joke.verified ? " · ✓ verified" : ""}</span>
+                    <span style={NAV.itemSub}>{joke.type === "pun" ? tx("Pun") : tx("Story")}{joke.verified ? " · ✓ " + tx("verified") : ""}</span>
                   </span>
                   <span style={NAV.chev}>›</span>
                 </button>
@@ -3928,23 +3948,23 @@ function JokeDetailScreen({ id, back }) {
   if (!joke) return null;
   return (
     <div style={NAV.screen}>
-      <NavBar title={JOKE_CAT_LABELS[joke.category] || "Joke"} onBack={back}/>
+      <NavBar title={JOKE_CAT_LABELS[joke.category]} onBack={back}/>
       <div style={NAV.body}>
         <JokeCard joke={joke}/>
         <div style={{marginTop:18}}>
-          <div style={{fontSize:15,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780",marginBottom:10,marginLeft:2}}>🎤 Practise saying it</div>
+          <div style={{fontSize:15,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780",marginBottom:10,marginLeft:2}}>🎤 {tx("Practise saying it")}</div>
           <div style={{display:"flex",flexDirection:"column",gap:16}}>
             <div>
-              <div style={{fontSize:15,color:"#b8a690",fontStyle:"italic",marginBottom:6,marginLeft:2}}>The setup</div>
-              <GuidedPractice segments={splitIntoSegments(joke.setup)} segLabel="Part" wholeLabel="Whole setup"/>
+              <div style={{fontSize:15,color:"#b8a690",fontStyle:"italic",marginBottom:6,marginLeft:2}}>{tx("The setup")}</div>
+              <GuidedPractice segments={splitIntoSegments(joke.setup)} segLabel={tx("Part")} wholeLabel={tx("Whole setup")}/>
             </div>
             {showPunch ? (
               <div>
-                <div style={{fontSize:15,color:"#b8a690",fontStyle:"italic",marginBottom:6,marginLeft:2}}>The punchline</div>
-                <GuidedPractice segments={splitIntoSegments(joke.punchline)} segLabel="Part" wholeLabel="Whole punchline"/>
+                <div style={{fontSize:15,color:"#b8a690",fontStyle:"italic",marginBottom:6,marginLeft:2}}>{tx("The punchline")}</div>
+                <GuidedPractice segments={splitIntoSegments(joke.punchline)} segLabel={tx("Part")} wholeLabel={tx("Whole punchline")}/>
               </div>
             ) : (
-              <button onClick={() => setShowPunch(true)} style={s.secondaryBtn}>Reveal punchline to practise it ▼</button>
+              <button onClick={() => setShowPunch(true)} style={s.secondaryBtn}>{tx("Show the punchline to practise it")} ▼</button>
             )}
           </div>
         </div>
@@ -3991,9 +4011,9 @@ function SayingsListScreen({ store, go, back }) {
                   <div style={s.sayingMeta}>
                     {saying.custom && <span style={s.yoursTag}>{t("yours")}</span>}
                     <span style={s.sayingTheme}>{saying.theme}</span>
-                    <button onClick={e => { e.stopPropagation(); speak(saying.pl); }} aria-label="Listen" style={s.sayingSpeak}>🔊</button>
+                    <button onClick={e => { e.stopPropagation(); speak(saying.pl); }} aria-label={tx("Listen")} style={s.sayingSpeak}>🔊</button>
                     <button onClick={e => { e.stopPropagation(); toggleBookmark("sayings", saying.id); }}
-                      aria-label={starred?"Remove from saved":"Save"} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:20}}>{starred?"★":"☆"}</button>
+                      aria-label={starred?tx("Remove from saved"):tx("Save")} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:20}}>{starred?"★":"☆"}</button>
                     <span style={s.sayingChevron}>›</span>
                   </div>
                 </div>
@@ -4007,6 +4027,7 @@ function SayingsListScreen({ store, go, back }) {
 }
 
 function SayingsDetailScreen({ id, store, back }) {
+  const { t } = React.useContext(LangContext);
   const { bookmarks, toggleBookmark, allSayings, deleteCustomSaying } = store;
   const [lang, setLang] = useState("en");
   const saying = (allSayings || sayings).find(x => x.id === id);
@@ -4017,7 +4038,7 @@ function SayingsDetailScreen({ id, store, back }) {
   const expl = lang === "pl" ? (saying.explanation_pl || saying.explanation) : saying.explanation;
   return (
     <div style={NAV.screen}>
-      <NavBar title={saying.theme || "Saying"} onBack={back}/>
+      <NavBar title={saying.theme ? tx(saying.theme) : t("sec.sayings")} onBack={back}/>
       <div style={NAV.body}>
         <div style={s.card}>
           <div style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"flex-start"}}>
@@ -4026,19 +4047,19 @@ function SayingsDetailScreen({ id, store, back }) {
               <div style={s.sayingEn}>{saying.en}</div>
             </div>
             <div style={{display:"flex",gap:6,flexShrink:0}}>
-              <button onClick={() => speak(saying.pl)} aria-label="Listen" style={s.sayingSpeak}>🔊</button>
+              <button onClick={() => speak(saying.pl)} aria-label={tx("Listen")} style={s.sayingSpeak}>🔊</button>
               <button onClick={() => toggleBookmark("sayings", id)}
-                aria-label={starred?"Remove from saved":"Save"} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:21}}>{starred?"★":"☆"}</button>
+                aria-label={starred?tx("Remove from saved"):tx("Save")} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:21}}>{starred?"★":"☆"}</button>
             </div>
           </div>
           <div style={{display:"flex",gap:8,alignItems:"center",margin:"14px 0",flexWrap:"wrap"}}>
             <span style={s.sayingTheme}>{saying.theme}</span>
             {saying.verified && saying.source_url
-              ? <a href={saying.source_url} target="_blank" rel="noopener noreferrer" style={s.verifiedBadge}>✓ Verified</a>
-              : saying.verified === false ? <span style={s.unverifiedBadge}>⚠ Unverified</span> : null}
+              ? <a href={saying.source_url} target="_blank" rel="noopener noreferrer" style={s.verifiedBadge}>✓ {tx("Verified")}</a>
+              : saying.verified === false ? <span style={s.unverifiedBadge}>⚠ {tx("Unverified")}</span> : null}
           </div>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:8}}>
-            <span style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780"}}>What it means</span>
+            <span style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780"}}>{tx("What it means")}</span>
             {hasPl && (
               <div style={NAV.langToggle}>
                 <button onClick={() => setLang("en")} style={{...NAV.langBtn,...(lang==="en"?NAV.langBtnOn:{})}}>EN</button>
@@ -4051,17 +4072,17 @@ function SayingsDetailScreen({ id, store, back }) {
           </div>
         </div>
         <div style={{marginTop:16}}>
-          <div style={{fontSize:15,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780",marginBottom:10,marginLeft:2}}>🎤 Practise saying it</div>
+          <div style={{fontSize:15,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780",marginBottom:10,marginLeft:2}}>🎤 {tx("Practise saying it")}</div>
           <GuidedPractice
             segments={splitIntoSegments(saying.pl)}
-            intro="Read each part aloud and the app will score how close you are."
-            segLabel="Part"
-            wholeLabel="Whole saying"
+            intro={tx("Read each part aloud and the app will score how close you are.")}
+            segLabel={tx("Part")}
+            wholeLabel={tx("Whole saying")}
           />
         </div>
         {saying.custom && deleteCustomSaying && (
           <button onClick={() => { deleteCustomSaying(id); back(); }}
-            style={{...s.secondaryBtn,marginTop:16,borderColor:"#7a3a3a",color:"#dd9a9a"}}>🗑 Delete</button>
+            style={{...s.secondaryBtn,marginTop:16,borderColor:"#7a3a3a",color:"#dd9a9a"}}>🗑 {t("common.delete")}</button>
         )}
       </div>
     </div>
@@ -4084,9 +4105,9 @@ function IdiomsListScreen({ store, go, back }) {
             <div style={s.sayingEn}>{idi.en}</div>
           </div>
           <div style={s.sayingMeta}>
-            <button onClick={e => { e.stopPropagation(); speak(idi.pl); }} aria-label="Listen" style={s.sayingSpeak}>🔊</button>
+            <button onClick={e => { e.stopPropagation(); speak(idi.pl); }} aria-label={tx("Listen")} style={s.sayingSpeak}>🔊</button>
             <button onClick={e => { e.stopPropagation(); toggleBookmark("idioms", idi.id); }}
-              aria-label={starred?"Remove from saved":"Save"} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:20}}>{starred?"★":"☆"}</button>
+              aria-label={starred?tx("Remove from saved"):tx("Save")} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:20}}>{starred?"★":"☆"}</button>
             <span style={s.sayingChevron}>›</span>
           </div>
         </div>
@@ -4111,7 +4132,7 @@ function IdiomsListScreen({ store, go, back }) {
             <div key={th.key} style={{marginBottom:18}}>
               <div style={{display:"flex",alignItems:"center",gap:8,margin:"4px 2px 10px"}}>
                 <span style={{fontSize:18}}>{th.emoji}</span>
-                <span style={{fontSize:14,letterSpacing:"0.06em",textTransform:"uppercase",color:"#c8b890"}}>{uiLang === "pl" ? th.pl : th.en}</span>
+                <span style={{fontSize:14,letterSpacing:"0.06em",textTransform:"uppercase",color:"#c8b890"}}>{uiLang === "pl" ? th.pl : tx(th.en)}</span>
                 <span style={{flex:1,height:1,background:"#3a2a14"}}/>
                 <span style={{fontSize:13,color:"#7a6a4a"}}>{group.length}</span>
               </div>
@@ -4144,13 +4165,13 @@ function IdiomDetailScreen({ id, store, back }) {
               <div style={s.sayingEn}><span style={{color:"#8a7a58"}}>{t("idiom.literally")}: </span>{idi.en}</div>
             </div>
             <div style={{display:"flex",gap:6,flexShrink:0}}>
-              <button onClick={() => speak(idi.pl)} aria-label="Listen" style={s.sayingSpeak}>🔊</button>
+              <button onClick={() => speak(idi.pl)} aria-label={tx("Listen")} style={s.sayingSpeak}>🔊</button>
               <button onClick={() => toggleBookmark("idioms", id)}
-                aria-label={starred?"Remove from saved":"Save"} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:21}}>{starred?"★":"☆"}</button>
+                aria-label={starred?tx("Remove from saved"):tx("Save")} style={{...s.sayingSpeak,color:starred?"#f5c842":"#6a5a3a",fontSize:21}}>{starred?"★":"☆"}</button>
             </div>
           </div>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,margin:"16px 0 8px"}}>
-            <span style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780"}}>What it means</span>
+            <span style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780"}}>{tx("What it means")}</span>
             <div style={NAV.langToggle}>
               <button onClick={() => setLang("en")} style={{...NAV.langBtn,...(lang==="en"?NAV.langBtnOn:{})}}>EN</button>
               <button onClick={() => setLang("pl")} style={{...NAV.langBtn,...(lang==="pl"?NAV.langBtnOn:{})}}>PL</button>
@@ -4164,9 +4185,9 @@ function IdiomDetailScreen({ id, store, back }) {
           <div style={{fontSize:15,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780",marginBottom:10,marginLeft:2}}>🎤 {t("idiom.practise")}</div>
           <GuidedPractice
             segments={splitIntoSegments(idi.pl)}
-            intro="Read each part aloud and the app will score how close you are."
-            segLabel="Part"
-            wholeLabel="Whole idiom"
+            intro={tx("Read each part aloud and the app will score how close you are.")}
+            segLabel={tx("Part")}
+            wholeLabel={tx("Whole idiom")}
           />
         </div>
       </div>
@@ -4284,7 +4305,7 @@ function QuizPickerScreen({ go, back }) {
 function SayingsQuizScreen({ back }) {
   return (
     <div style={NAV.screen}>
-      <NavBar title="Sayings Quiz" onBack={back}/>
+      <NavBar title={tx("Sayings quiz")} onBack={back}/>
       <div style={NAV.body}>
         <SayingsQuiz onExit={back}/>
       </div>
@@ -4345,25 +4366,24 @@ function GlobalQuizPanel({ isMobile }) {
         {!pool && (
           <div style={s.globalIntroCard}>
             <div style={{fontSize:47,marginBottom:8}}>🌍</div>
-            <h2 style={s.globalIntroTitle}>Global Quiz</h2>
+            <h2 style={s.globalIntroTitle}>{tx("Quiz on all the rhymes")}</h2>
             <p style={s.globalIntroText}>
-              All {rhymes.reduce((n,r)=>n+r.questions.length,0)} questions from {rhymes.length} rhymes, shuffled.
-              Questions you've answered wrongly before appear more often.
+              {tx("Questions: {n}, from {m} rhymes, shuffled. The ones you got wrong before come up more often.", { n:rhymes.reduce((n,r)=>n+r.questions.length,0), m:rhymes.length })}
             </p>
             {totalWrong > 0 && (
               <div style={s.wrongSummary}>
                 <div style={{fontSize:15,color:"#e0a0a0",marginBottom:8}}>
-                  ⚠ You have <strong>{totalWrong}</strong> logged wrong answer{totalWrong!==1?"s":""} — these will appear more often.
+                  ⚠ {tx("Wrong answers so far: {n}. These questions will come up more often.", { n:totalWrong })}
                 </div>
                 <div style={{display:"flex",flexWrap:"wrap",gap:6,justifyContent:"center",marginBottom:8}}>
                   {rhymes.filter(r=>wrongByRhyme[r.id]).map(r=>(
                     <span key={r.id} style={s.wrongBadge}>{r.emoji} {r.title} ×{wrongByRhyme[r.id]}</span>
                   ))}
                 </div>
-                <button onClick={clearLog} style={{...s.secondaryBtn,fontSize:13,padding:"4px 12px"}}>Clear wrong-answer log</button>
+                <button onClick={clearLog} style={{...s.secondaryBtn,fontSize:13,padding:"4px 12px"}}>{tx("Clear wrong-answer log")}</button>
               </div>
             )}
-            <button onClick={start} style={s.startBtn}>Start Quiz</button>
+            <button onClick={start} style={s.startBtn}>{tx("Start Quiz")}</button>
           </div>
         )}
         {pool && !done && (
@@ -4372,16 +4392,16 @@ function GlobalQuizPanel({ isMobile }) {
         {done && (
           <div style={s.globalIntroCard}>
             <div style={{fontSize:47,marginBottom:8}}>{finalScore===finalTotal?"🏆":finalScore>=finalTotal*0.7?"⭐":"📚"}</div>
-            <h2 style={s.completionTitle}>{finalScore}/{finalTotal} correct</h2>
+            <h2 style={s.completionTitle}>{tx("Correct: {n}/{m}", { n:finalScore, m:finalTotal })}</h2>
             <p style={s.completionText}>
-              {finalScore===finalTotal?"Doskonale! Perfect score!"
-               :finalScore>=finalTotal*0.7?"Bardzo dobrze! Great work."
-               :"Dobry początek! Keep practising."}
+              {finalScore===finalTotal?"Doskonale! "+tx("Perfect score!")
+               :finalScore>=finalTotal*0.7?"Bardzo dobrze! "+tx("Great work.")
+               :"Dobry początek! "+tx("Keep practising.")}
             </p>
             <div style={{...s.scoreBar,maxWidth:240,margin:"0 auto 20px"}}>
               <div style={{...s.scoreBarFill,width:`${(finalScore/finalTotal)*100}%`}}/>
             </div>
-            <button onClick={start} style={s.startBtn}>Try again</button>
+            <button onClick={start} style={s.startBtn}>{tx("Try again")}</button>
           </div>
         )}
       </div>
@@ -4401,7 +4421,7 @@ function LineWithMic({ line, vocab, showTranslation, onWordTap }) {
   return (
     <div>
       <div style={s.lineRow}>
-        <button onClick={() => speak(line.pl)} style={s.miniSpeakBtn} title="Listen">🔊</button>
+        <button onClick={() => speak(line.pl)} style={s.miniSpeakBtn} title={tx("Listen")}>🔊</button>
         {rec.available && (
           <MicButton expected={line.pl} onResult={setResult} size="small"/>
         )}
@@ -4425,9 +4445,9 @@ function PracticePanel({ rhyme }) {
   return (
     <GuidedPractice
       segments={rhyme.lines}
-      intro="Practise your pronunciation. Read each line aloud and the app will compare what it heard to the original."
-      segLabel="Line"
-      wholeLabel="Whole rhyme"
+      intro={tx("Practise your pronunciation. Read each line aloud and the app will compare what it heard to the original.")}
+      segLabel={tx("Line")}
+      wholeLabel={tx("Whole rhyme")}
     />
   );
 }
@@ -4438,6 +4458,7 @@ const rhymeTabs = ["Rhyme","Vocab","Grammar","Practice","Quiz"];
 // RHYMES — list → detail (detail keeps all five tabs incl. voice Practice)
 // ═══════════════════════════════════════════════════════════════════════════
 function RhymesListScreen({ store, go, back }) {
+  const { t } = React.useContext(LangContext);
   const { bookmarks, rhymeFilter, setRhymeFilter } = store;
   const bookmarkedIds = bookmarks.rhymes || [];
   const displayed = useMemo(() => {
@@ -4448,23 +4469,23 @@ function RhymesListScreen({ store, go, back }) {
   }, [rhymeFilter, bookmarkedIds]);
   return (
     <div style={NAV.screen}>
-      <NavBar title="Rhymes" onBack={back}/>
+      <NavBar title={tx("Rhymes")} onBack={back}/>
       <div style={s.filterBar}>
         {["All","Easy","Medium","Hard"].map(d => (
           <button key={d} onClick={() => setRhymeFilter(f => ({...f, diff:d}))}
             style={{...s.filterBtn,...(rhymeFilter.diff===d?{
               background:d==="All"?"rgba(245,200,66,0.12)":DIFF_BG[d],
               borderColor:d==="All"?"#f5c842":DIFF_COLORS[d],
-              color:d==="All"?"#f5c842":DIFF_COLORS[d]}:{})}}>{d}</button>
+              color:d==="All"?"#f5c842":DIFF_COLORS[d]}:{})}}>{tx(d)}</button>
         ))}
         <button onClick={() => setRhymeFilter(f => ({...f, saved:!f.saved}))}
           style={{...s.filterBtn,...(rhymeFilter.saved?{borderColor:"#f5c842",color:"#f5c842"}:{})}}>
-          {rhymeFilter.saved ? "★ Saved" : "☆ Saved"}
+          {rhymeFilter.saved ? "★" : "☆"} {t("mystuff.saved")}
         </button>
       </div>
       <div style={NAV.body}>
         {displayed.length === 0
-          ? <p style={s.vocabIntro}>No rhymes match this filter.</p>
+          ? <p style={s.vocabIntro}>{tx("No rhymes match this filter.")}</p>
           : <div style={NAV.list}>
               {displayed.map(r => (
                 <button key={r.id} style={NAV.itemCard} onClick={() => go({ view:"rhymes-detail", id:r.id })}>
@@ -4474,7 +4495,7 @@ function RhymesListScreen({ store, go, back }) {
                     <span style={NAV.itemSub}>{r.english_title}</span>
                   </span>
                   <span style={{display:"flex",alignItems:"center",gap:6,flexShrink:0}}>
-                    <span style={{...s.diffPill,color:DIFF_COLORS[r.difficulty],borderColor:DIFF_COLORS[r.difficulty]}}>{r.difficulty}</span>
+                    <span style={{...s.diffPill,color:DIFF_COLORS[r.difficulty],borderColor:DIFF_COLORS[r.difficulty]}}>{tx(r.difficulty)}</span>
                     {bookmarkedIds.includes(r.id) && <span style={{fontSize:13,color:"#f5c842"}}>★</span>}
                   </span>
                 </button>
@@ -4520,17 +4541,17 @@ function RhymesDetailScreen({ id, store, back }) {
           <div style={{flex:1,minWidth:0}}>
             <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
               <h2 style={s.rhymeTitle}>{rhyme.emoji} {rhyme.title}</h2>
-              <span style={{...s.diffPill,fontSize:13,color:DIFF_COLORS[rhyme.difficulty],borderColor:DIFF_COLORS[rhyme.difficulty]}}>{rhyme.difficulty}</span>
+              <span style={{...s.diffPill,fontSize:13,color:DIFF_COLORS[rhyme.difficulty],borderColor:DIFF_COLORS[rhyme.difficulty]}}>{tx(rhyme.difficulty)}</span>
               {rhyme.verified
-                ? <a href={rhyme.source_url} target="_blank" rel="noopener noreferrer" style={s.verifiedBadge} title={"Verified Polish source: " + rhyme.source_url}>✓ Verified</a>
-                : rhyme.origin ? null : <span style={s.unverifiedBadge} title="Source not verified">⚠ Unverified</span>}
+                ? <a href={rhyme.source_url} target="_blank" rel="noopener noreferrer" style={s.verifiedBadge} title={"Verified Polish source: " + rhyme.source_url}>✓ {tx("Verified")}</a>
+                : rhyme.origin ? null : <span style={s.unverifiedBadge} title="Source not verified">⚠ {tx("Unverified")}</span>}
             </div>
             <p style={s.rhymeSubtitle}>{rhyme.english_title}</p>
           </div>
           <div style={{display:"flex",gap:8,flexShrink:0,alignItems:"flex-start"}}>
             <button onClick={() => toggleBookmark("rhymes", id)}
-              aria-label={starred?"Remove from saved":"Save"} style={{...s.speakBtn,color:starred?"#f5c842":"#6a5a3a",borderColor:starred?"#7a6020":"#3a2a14",fontSize:21}}>{starred?"★":"☆"}</button>
-            <button onClick={() => speak(rhyme.lines.map(l => l.pl).join(" "))} style={s.speakBtn}>🔊 Listen</button>
+              aria-label={starred?tx("Remove from saved"):tx("Save")} style={{...s.speakBtn,color:starred?"#f5c842":"#6a5a3a",borderColor:starred?"#7a6020":"#3a2a14",fontSize:21}}>{starred?"★":"☆"}</button>
+            <button onClick={() => speak(rhyme.lines.map(l => l.pl).join(" "))} style={s.speakBtn}>🔊 {tx("Listen")}</button>
           </div>
         </div>
         {rhyme.verified && rhyme.author && <p style={{...s.attribution,margin:"0 0 8px"}}>{rhyme.author}{rhyme.era ? " · " + rhyme.era : ""}</p>}
@@ -4538,21 +4559,21 @@ function RhymesDetailScreen({ id, store, back }) {
         {rhyme.verified && rhyme.cultural_note && <p style={{...s.cultureNote,margin:"0 0 14px"}}>{rhyme.cultural_note}</p>}
 
         {rhymeWrong > 0 && (
-          <div style={s.wrongAlert}>⚠ You've missed <strong>{rhymeWrong}</strong> question{rhymeWrong!==1?"s":""} from this rhyme in the global quiz. Extra practice recommended!</div>
+          <div style={s.wrongAlert}>⚠ {tx("Questions about this rhyme you got wrong in the rhyme quiz: {n}. A little more practice will help.", { n:rhymeWrong })}</div>
         )}
 
         <div style={s.tabs}>
-          {rhymeTabs.map(t => (
-            <button key={t} onClick={() => { setTab(t); retryQuiz(); }}
-              style={{...s.tabBtn,...(tab===t?s.tabBtnActive:{})}}>{t}</button>
+          {rhymeTabs.map(k => (
+            <button key={k} onClick={() => { setTab(k); retryQuiz(); }}
+              style={{...s.tabBtn,...(tab===k?s.tabBtnActive:{})}}>{tx(k)}</button>
           ))}
         </div>
 
         {tab === "Rhyme" && (
           <div style={s.card}>
             <div style={{display:"flex",gap:8,marginBottom:18,flexWrap:"wrap"}}>
-              <button onClick={() => setShowTranslation(v => !v)} style={s.toggleBtn}>{showTranslation?"Hide":"Show"} translation</button>
-              <button onClick={() => speak(rhyme.lines.map(l => l.pl).join(" "))} style={{...s.toggleBtn,flex:"none"}}>🔊 Listen</button>
+              <button onClick={() => setShowTranslation(v => !v)} style={s.toggleBtn}>{showTranslation?tx("Hide translation"):tx("Show translation")}</button>
+              <button onClick={() => speak(rhyme.lines.map(l => l.pl).join(" "))} style={{...s.toggleBtn,flex:"none"}}>🔊 {tx("Listen")}</button>
             </div>
             <AutoplayPanel lines={rhyme.lines}/>
             <div style={s.linesContainer}>
@@ -4565,7 +4586,7 @@ function RhymesDetailScreen({ id, store, back }) {
 
         {tab === "Vocab" && (
           <div style={s.card}>
-            <p style={s.vocabIntro}>Key words from <em>{rhyme.title}</em></p>
+            <p style={s.vocabIntro}>{tx("Key words from")} <em>{rhyme.title}</em></p>
             <div style={s.vocabGrid}>
               {rhyme.vocab.map((v, i) => (
                 <div key={i} style={s.vocabCard}>
@@ -4579,7 +4600,7 @@ function RhymesDetailScreen({ id, store, back }) {
 
         {tab === "Grammar" && (
           <div style={s.card}>
-            <p style={s.vocabIntro}>Grammar notes for <em>{rhyme.title}</em></p>
+            <p style={s.vocabIntro}>{tx("Grammar notes for")} <em>{rhyme.title}</em></p>
             <div style={{display:"flex",flexDirection:"column",gap:14}}>
               {rhyme.grammar.map((g, i) => (
                 <div key={i} style={s.grammarCard}><div style={s.grammarPoint}>{g.point}</div><div style={s.grammarNote}>{g.note}</div></div>
@@ -4597,12 +4618,12 @@ function RhymesDetailScreen({ id, store, back }) {
           <div style={s.card}>
             <div style={{textAlign:"center",padding:"16px 0 8px"}}>
               <div style={{fontSize:47,marginBottom:8}}>{quizScore===quizTotal?"🏆":quizScore>=quizTotal*0.6?"⭐":"📚"}</div>
-              <h3 style={s.completionTitle}>{quizScore}/{quizTotal} correct</h3>
-              <p style={s.completionText}>{quizScore===quizTotal?"Doskonale! You aced this rhyme.":quizScore>=quizTotal*0.6?"Dobrze! Try again to get them all.":"Dobry początek! Read the rhyme again then retry."}</p>
+              <h3 style={s.completionTitle}>{tx("Correct: {n}/{m}", { n:quizScore, m:quizTotal })}</h3>
+              <p style={s.completionText}>{quizScore===quizTotal?"Doskonale! "+tx("Every answer was right."):quizScore>=quizTotal*0.6?"Dobrze! "+tx("Try again to get them all."):"Dobry początek! "+tx("Read the rhyme again, then retry.")}</p>
               <div style={{...s.scoreBar,maxWidth:200,margin:"0 auto 8px"}}><div style={{...s.scoreBarFill,width:`${(quizScore/quizTotal)*100}%`}}/></div>
               {rhymeHistory.length > 0 && (
                 <div style={s.historyBox}>
-                  <div style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a69c89",marginBottom:8}}>Past attempts</div>
+                  <div style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a69c89",marginBottom:8}}>{tx("Past attempts")}</div>
                   {rhymeHistory.map((h, i) => (
                     <div key={i} style={s.historyRow}>
                       <span style={{color:"#a29780",fontSize:13}}>{new Date(h.date).toLocaleDateString()}</span>
@@ -4613,8 +4634,8 @@ function RhymesDetailScreen({ id, store, back }) {
                 </div>
               )}
               <div style={{display:"flex",gap:10,justifyContent:"center",marginTop:16,flexWrap:"wrap"}}>
-                <button onClick={retryQuiz} style={s.startBtn}>Try again</button>
-                <button onClick={() => setTab("Rhyme")} style={s.secondaryBtn}>Read rhyme</button>
+                <button onClick={retryQuiz} style={s.startBtn}>{tx("Try again")}</button>
+                <button onClick={() => setTab("Rhyme")} style={s.secondaryBtn}>{tx("Read rhyme")}</button>
               </div>
             </div>
           </div>
@@ -4660,10 +4681,10 @@ function NavBar({ title, onBack }) {
   const { t } = React.useContext(LangContext);
   return (
     <div style={NAV.bar}>
-      <button style={NAV.backBtn} onClick={onBack} aria-label="Back">{t("nav.back")}</button>
+      <button style={NAV.backBtn} onClick={onBack} aria-label={tx("Back")}>{t("nav.back")}</button>
       <span style={NAV.title}>{title}</span>
-      <button style={NAV.helpSmall} onClick={openHelp} aria-label="Help">?</button>
-      <button style={NAV.menuBtn} onClick={openMenu} aria-label="Menu">☰</button>
+      <button style={NAV.helpSmall} onClick={openHelp} aria-label={tx("Help")}>?</button>
+      <button style={NAV.menuBtn} onClick={openMenu} aria-label={tx("Menu")}>☰</button>
     </div>
   );
 }
@@ -4687,8 +4708,8 @@ function HomeScreen({ onPick, onHelp, onMenu }) {
             <h1 style={s.headerTitle}>Wierszyki</h1>
             <p style={s.headerSub}>{t("app.sub")}</p>
           </div>
-          <button style={NAV.help} onClick={onHelp} aria-label="Help">?</button>
-          <button style={NAV.help} onClick={onMenu} aria-label="Menu">☰</button>
+          <button style={NAV.help} onClick={onHelp} aria-label={tx("Help")}>?</button>
+          <button style={NAV.help} onClick={onMenu} aria-label={tx("Menu")}>☰</button>
         </div>
       </header>
       <div style={NAV.body}>
@@ -4705,6 +4726,37 @@ function HomeScreen({ onPick, onHelp, onMenu }) {
             </button>
           ))}
         </div>
+        <p style={{textAlign:"center",fontSize:13,color:"#a29780",margin:"18px 0 4px"}}>{versionLine(t)}</p>
+      </div>
+    </div>
+  );
+}
+
+const versionLine = (t) => t("set.version") + " " + (IN_APP ? window.AndroidApp.version() : APP_VERSION);
+
+// Supporter payments: only in a copy from Google Play. They unlock nothing. Play sends the levels and their prices.
+const CAN_SUPPORT = IN_APP && !!window.AndroidSupport && window.AndroidApp.fromPlay();
+function SupportScreen({ back }) {
+  const { t } = React.useContext(LangContext);
+  const [state, setState] = useState({ levels:[], said:"" });
+  useEffect(() => {
+    window.__support = setState;
+    window.AndroidSupport.refresh();
+    return () => { window.__support = null; };
+  }, []);
+  return (
+    <div style={NAV.screen}>
+      <NavBar title={t("support.title")} onBack={back}/>
+      <div style={NAV.body}>
+        <div style={s.card}>
+          <p style={{fontSize:17,color:"#d8c8a8",lineHeight:1.6,margin:"0 0 14px"}}>{t("support.b")}</p>
+          <p role="status" style={{fontSize:17,color:"#f5c842",margin:"0 0 10px"}}>{state.said ? t("support." + state.said) : state.levels.length ? "" : t("support.wait")}</p>
+          {state.levels.map(l => (
+            <button key={l.id} style={{...NAV.primaryBtn,marginTop:10}} onClick={() => window.AndroidSupport.buy(l.id)}>{l.name} · {l.price}</button>
+          ))}
+          <p style={{margin:"14px 0 0"}}><a href="https://newbroman.github.io/Wiersyzki/terms.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.terms")}</a></p>
+        </div>
+        <p style={{textAlign:"center",fontSize:13,color:"#a29780",margin:"18px 0 4px"}}>{versionLine(t)}</p>
       </div>
     </div>
   );
@@ -4732,7 +4784,7 @@ function HelpModal({ onClose }) {
         {IN_APP && (
           <P h={t("about.h")}>
             <p style={{margin:"0 0 10px"}}>{t("about.b")}</p>
-            <p style={{margin:"0 0 10px"}}><a href="https://newbroman.github.io/Wiersyzki/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.privacy")}</a></p>
+            <p style={{margin:"0 0 10px"}}><a href="https://newbroman.github.io/Wiersyzki/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.privacy")}</a>{" · "}<a href="https://newbroman.github.io/Wiersyzki/terms.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.terms")}</a></p>
             {window.AndroidApp.fromPlay() && <button style={s.secondaryBtn} onClick={() => window.AndroidApp.openStorePage()}>{t("about.feedback")}</button>}
           </P>
         )}
@@ -4744,11 +4796,21 @@ function HelpModal({ onClose }) {
 }
 
 function QuizScreen({ isMobile, onBack }) {
+  const { t } = React.useContext(LangContext);
   return (
     <div style={NAV.screen}>
-      <NavBar title="Global Quiz" onBack={onBack}/>
+      <NavBar title={t("qp.rhymes")} onBack={onBack}/>
       <div style={NAV.body}><GlobalQuizPanel isMobile={isMobile}/></div>
     </div>
+  );
+}
+
+function LangPicker({ uiLang, setUiLang }) {
+  return (
+    <select value={uiLang} onChange={e => setUiLang(e.target.value)} aria-label={tx("Language")}
+      style={{fontFamily:"inherit",fontSize:16,minHeight:44,maxWidth:"100%",padding:"6px 10px",color:"#f5c842",background:"#2a1e10",border:"1px solid #5a4420",borderRadius:8}}>
+      {Object.keys(LANG_NAMES).map(l => <option key={l} value={l} lang={l}>{LANG_NAMES[l]}</option>)}
+    </select>
   );
 }
 
@@ -4765,14 +4827,11 @@ function MenuDrawer({ t, uiLang, setUiLang, onClose, onNavigate, onSettings, onA
       <div style={NAV.menuPanel} onClick={e => e.stopPropagation()}>
         <div style={NAV.menuHeader}>
           <span style={{fontSize:21,color:"#f5c842",fontStyle:"italic"}}>{t("menu.title")}</span>
-          <button style={NAV.helpSmall} onClick={onClose} aria-label="Close menu">✕</button>
+          <button style={NAV.helpSmall} onClick={onClose} aria-label={tx("Close menu")}>✕</button>
         </div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,padding:"4px 8px 12px"}}>
           <span style={{fontSize:13,letterSpacing:"0.06em",textTransform:"uppercase",color:"#a29780"}}>{t("lang.label")}</span>
-          <div style={NAV.langToggle}>
-            <button onClick={() => setUiLang("en")} style={{...NAV.langBtn,...(uiLang==="en"?NAV.langBtnOn:{})}}>EN</button>
-            <button onClick={() => setUiLang("pl")} style={{...NAV.langBtn,...(uiLang==="pl"?NAV.langBtnOn:{})}}>PL</button>
-          </div>
+          <LangPicker uiLang={uiLang} setUiLang={setUiLang}/>
         </div>
         <Item icon="🏠" label={t("menu.home")} onClick={() => onNavigate({ view:"home" })}/>
         <Item icon="📖" label={t("sec.rhymes")} onClick={() => onNavigate({ view:"rhymes-list" })}/>
@@ -4786,6 +4845,7 @@ function MenuDrawer({ t, uiLang, setUiLang, onClose, onNavigate, onSettings, onA
         <Item icon="📊" label={t("menu.progress")} onClick={() => onNavigate({ view:"progress" })}/>
         <Item icon="🔍" label={t("menu.search")} onClick={() => onNavigate({ view:"search" })}/>
         <Item icon="⭐" label={t("menu.mystuff")} onClick={() => onNavigate({ view:"mystuff" })}/>
+        {CAN_SUPPORT && <Item icon="❤️" label={t("support.title")} onClick={() => onNavigate({ view:"support" })}/>}
         <Item icon="✍️" label={t("menu.addSaying")} onClick={onAddSaying}/>
         <div style={{height:1,background:"#3a2a14",margin:"8px 4px"}}/>
         <Item icon="⚙️" label={t("menu.settings")} onClick={onSettings}/>
@@ -4984,6 +5044,7 @@ function WelcomeScreen({ enabled, setEnabled, onClose, ai, setAi }) {
 // ─── INTERFACE STRINGS (en / pl) ────────────────────────────────────────────
 const STRINGS = {
   en: {
+    "support.title":"Support Wierszyki", "support.b":"If Wierszyki helps you, you can support it with a one-off payment through Google Play. It unlocks nothing: everything already works without it.", "support.thanks":"Dziękuję! Thank you for supporting Wierszyki.", "support.pending":"Your payment is waiting for Google Play to confirm it.", "support.failed":"The payment did not go through.", "support.wait":"Asking Google Play for the prices…", "about.terms":"Terms of use",
     "rhyme.origin.ai":"Written with AI for this app.", "rhyme.origin.mixed":"Traditional opening; the last two lines were written with AI for this app.",
     "app.sub":"Polish for Learners",
     "nav.back":"‹ Back",
@@ -5093,6 +5154,7 @@ const STRINGS = {
     "add.save":"Save saying", "add.saved":"Saved!", "yours":"yours",
   },
   pl: {
+    "support.title":"Wesprzyj Wierszyki", "support.b":"Jeśli Wierszyki ci pomagają, możesz wesprzeć aplikację jednorazową wpłatą przez Google Play. Niczego to nie odblokowuje: wszystko działa i bez tego.", "support.thanks":"Dziękuję za wsparcie Wierszyków!", "support.pending":"Płatność czeka na potwierdzenie przez Google Play.", "support.failed":"Płatność nie doszła do skutku.", "support.wait":"Pobieranie cen z Google Play…", "about.terms":"Warunki korzystania",
     "rhyme.origin.ai":"Napisane dla tej aplikacji z pomocą AI.", "rhyme.origin.mixed":"Początek tradycyjny; dwa ostatnie wersy napisane dla tej aplikacji z pomocą AI.",
     "app.sub":"Polski dla uczących się",
     "nav.back":"‹ Wstecz",
@@ -5230,7 +5292,7 @@ if (IN_APP) {
 }
 
 // Ask OpenAI to turn a Polish proverb (or topic) into a structured saying object.
-const APP_VERSION = "1.13.0";
+const APP_VERSION = "1.14.0";
 // Keys included in a backup file (deliberately excludes the OpenAI key).
 const BACKUP_KEYS = ["bookmarks", "history", "wrongLog", "customSayings", "uiLang", "preferWhisper", "ttsVoiceURI", "ttsRate", "showWelcome", "srs", "studyDays"];
 
@@ -5365,10 +5427,7 @@ function SettingsScreen({ back, ai, setAi, uiLang, setUiLang }) {
       <div style={NAV.body}>
         <div style={s.card}>
           <div style={s.fieldLabel}>{t("set.uiLang")}</div>
-          <div style={{...NAV.langToggle,marginTop:4}}>
-            <button onClick={() => setUiLang("en")} style={{...NAV.langBtn,...(uiLang==="en"?NAV.langBtnOn:{})}}>English</button>
-            <button onClick={() => setUiLang("pl")} style={{...NAV.langBtn,...(uiLang==="pl"?NAV.langBtnOn:{})}}>Polski</button>
-          </div>
+          <LangPicker uiLang={uiLang} setUiLang={setUiLang}/>
         </div>
         <div style={{...s.card,marginTop:14}}>
           <VoiceSetupStep compact/>
@@ -5443,7 +5502,7 @@ function AddSayingScreen({ back, ai, onSave }) {
         pl:obj.pl||input.trim(), en:obj.en||"", theme:obj.theme||"", meaning:obj.meaning||"",
         explanation:obj.explanation||"", meaning_pl:obj.meaning_pl||"", explanation_pl:obj.explanation_pl||"",
       });
-    } catch (e) { setErr((e && e.message) || "Generation failed."); }
+    } catch (e) { setErr((e && e.message) || tx("Generation failed.")); }
     setBusy(false);
   };
   const save = () => {
@@ -5818,7 +5877,7 @@ function App() {
   const [jokeFilter, setJokeFilter] = useState("All");
 
   // Interface language, OpenAI settings, custom sayings, settings screen.
-  const [uiLang, setUiLangState] = useState(() => LS.get("uiLang", "en"));
+  const [uiLang, setUiLangState] = useState(() => { const l = LS.get("uiLang", null); return LANG_NAMES[l] ? l : firstLang(); });
   const [ai, setAiState] = useState(() => ({ openaiKey: LS.get("openaiKey", ""), preferWhisper: LS.get("preferWhisper", false) }));
   const [customSayings, setCustomSayings] = useState(() => LS.get("customSayings", []));
   const [srs, setSrs] = useState(() => LS.get("srs", {}));
@@ -5830,7 +5889,12 @@ function App() {
   }, []);
   const setUiLang = useCallback((v) => { setUiLangState(v); LS.set("uiLang", v); }, []);
   const setAi = useCallback((next) => { setAiState(next); LS.set("openaiKey", next.openaiKey || ""); LS.set("preferWhisper", !!next.preferWhisper); }, []);
-  const t = useCallback((k) => (STRINGS[uiLang] && STRINGS[uiLang][k]) || STRINGS.en[k] || k, [uiLang]);
+  uiLangNow = uiLang;
+  useEffect(() => { document.documentElement.lang = uiLang; }, [uiLang]);
+  const t = useCallback((k) => {
+    const L = LANGS[uiLang] || {};
+    return (IN_APP && L["app:" + k]) || (STRINGS[uiLang] && STRINGS[uiLang][k]) || L[k] || STRINGS.en[k] || k;
+  }, [uiLang]);
   const addCustomSaying = useCallback((sy) => { setCustomSayings(prev => { const u = [sy, ...prev]; LS.set("customSayings", u); return u; }); }, []);
   const deleteCustomSaying = useCallback((id) => { setCustomSayings(prev => { const u = prev.filter(x => x.id !== id); LS.set("customSayings", u); return u; }); }, []);
 
@@ -5892,6 +5956,7 @@ function App() {
   else if (v === "saying-add")     screen = <AddSayingScreen back={back} ai={ai} onSave={addCustomSaying}/>;
   else if (v === "review")         screen = <ReviewScreen store={store} back={back}/>;
   else if (v === "flashcards")     screen = <FlashcardsScreen store={store} back={back}/>;
+  else if (v === "support")        screen = <SupportScreen back={back}/>;
   else if (v === "progress")       screen = <ProgressScreen store={store} back={back} onReview={() => jump({ view:"review" })}/>;
   else if (v === "search")         screen = <SearchScreen store={store} back={back} navigate={jump}/>;
   else if (v === "mystuff")        screen = <MyStuffScreen store={store} back={back} navigate={jump} onReview={() => jump({ view:"review" })}/>;

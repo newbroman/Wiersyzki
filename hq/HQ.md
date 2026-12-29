@@ -22,6 +22,8 @@ delete draft apps" once the app is public.
 - 29 Dec 2026: leave out the four Tuwim poems in the Play version.
 - 29 Dec 2026: the 14 rhymes marked Unverified "come from you" (Claude), from an earlier version of the app.
 - 29 Dec 2026, 22:51 UTC: yes to merging PR 1, creating the app in Google Play and sending 1.13.0 to Internal testing.
+- 29 Dec 2026, 23:04 UTC: Wierszyki needs supporter pages, version numbers and, if possible, more languages. Working
+  reading: in 1.14.0, after 1.13.0 is on Internal testing; levels and prices as in Polski, unlocking nothing.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
@@ -41,18 +43,23 @@ our reading, not legal advice.
 | Jokes | yes | folk jokes; their sources are humour websites, and the wording was not compared with them |
 
 ## How the Android app differs from the web page
-- No OpenAI: no key, no Whisper, no "Generate with AI". No internet permission at all.
+- No OpenAI: no key, no Whisper, no "Generate with AI". From 1.14.0 Google's payment library adds the internet permission;
+  the app itself still loads nothing from the internet.
+- The supporter page (☰ menu) shows only in a copy from Google Play.
 - The microphone opens the phone's own speech screen. "Hear your attempt" is not there, because the app gets words, not sound.
 - Help has an About part with the privacy policy, a feedback button (Play copies only) and the version.
 
 ## Against the Hollingham Apps baseline
 Done: feedback button, bars, Help and About, privacy page, target 36, release from GitHub, no tracking.
-Missing: supporter payments, 14 languages (it has English and Polish), a light theme, a label on every icon button.
+In 1.14.0: supporter payments and the 14 languages (being written). Missing: a light theme, a label on every icon button.
 
 ## Releasing
 1. Raise `versionCode` and `versionName`, `APP_VERSION` in `index.html`, and update `store/whatsnew/whatsnew-en-GB`.
 2. With Martin's yes: Actions > Release > Run workflow, `track` internal. The first upload went as `status` draft with
    "Save and publish" in the Play Console; from now on `status` completed should work on Internal testing.
+
+With 1.14.0: Play takes the supporter products only once a build with billing is on a track. Then run Actions > Supporter
+products (needs Martin's yes), and do the content rating form again with Yes to digital purchases.
 
 Three repository secrets, set by Martin: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE_PASS`, `PLAY_SERVICE_ACCOUNT_JSON`.
 
@@ -64,3 +71,5 @@ A real phone. The page was walked through in a desktop browser at both phones' s
   Grzybobranie show for the first time, and the six removed rhymes are gone. The Tuwim poems stay on the web page.
 - The eight rhymes written by Claude have not been checked by a native speaker.
 - 15 sayings are marked Unverified in the app. The Polish explanations have not been checked by a native speaker.
+- The menus and help in the 12 new languages were translated by Claude and checked by nobody else. The rhymes, sayings,
+  idioms, jokes and grammar notes are still explained in English only (some also in Polish).

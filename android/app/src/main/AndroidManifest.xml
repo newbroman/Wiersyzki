@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No permissions: everything the app shows is inside it, and the phone's own speech service does the listening. -->
+    <!-- None of its own: everything the app shows is inside it, and the phone's own speech service does the listening.
+         Google Play's payment library adds the internet, network state and billing permissions, for the supporter payments. -->
 
     <!-- Lets the app find the phone's text-to-speech engine (Android 11 and later) -->
     <queries>
