@@ -1,0 +1,8 @@
+<!-- The W of the web app's icon, small enough for every icon shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="768" android:viewportHeight="768">
+    <group android:translateX="128" android:translateY="128">
+        <path android:pathData="M90 150H190V167H168L208 296L254 150H294L340 299L382 167H357V150H422V167H401L340 362H303L255 208L207 362H170L110 167H90Z" android:fillColor="#FFFFFF" />
+    </group>
+</vector>

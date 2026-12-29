@@ -1,0 +1,7 @@
+# GitHub Pages publishes every file not listed here.
+exclude:
+  - hq
+  - store
+  - android
+  - tools
+  - CLAUDE.md

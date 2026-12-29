@@ -1,0 +1,13 @@
+{
+  "name": "wierszyki-app-page",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.0",
+    "@fontsource-variable/playfair-display": "5.2.8",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  }
+}

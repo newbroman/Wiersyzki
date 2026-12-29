@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+# Signing keys and their passwords never belong in this repo
+*.keystore
+*.jks
+*.p12

@@ -1,0 +1,54 @@
+# Checks that the page for the app builds and passes its tests, and that the Android app compiles.
+# It publishes nothing. On a branch of this repository it also checks that the signing key opens and Google accepts the
+# Play key; it prints only the result.
+name: Android check
+on:
+  pull_request:
+    paths: ['android/**', 'index.html', 'tools/**', '.github/workflows/android-check.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the page that goes inside the app
+        run: npm ci --prefix tools/app-page && node tools/app-page/build.mjs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - run: ./gradlew :app:assembleDebug :app:bundleRelease --no-daemon
+        working-directory: android
+      - name: Check the signing key and the Play key
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          KS_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.UPLOAD_KEYSTORE_PASS }}
+          PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          for n in KS_B64 KS_PASS PLAY_KEY; do [ -n "${!n}" ] || { echo "::error::the secret for $n is not set"; exit 1; }; done
+          umask 077
+          ks="$RUNNER_TEMP/upload.keystore"; aab="$RUNNER_TEMP/check.aab"
+          trap 'rm -f "$ks" "$aab"' EXIT
+          printf '%s' "$KS_B64" | base64 -d > "$ks"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$aab"
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$ks" -storepass:env KS_PASS "$aab" upload >/dev/null \
+            || { echo "::error::the signing key does not open or sign"; exit 1; }
+          jarsigner -verify "$aab" | grep -q 'jar verified' && echo "Signing key: works"
+          pip install --quiet google-auth requests
+          python3 - <<'PY'
+          import json, os
+          from google.auth.transport.requests import Request
+          from google.oauth2 import service_account
+          service_account.Credentials.from_service_account_info(json.loads(os.environ["PLAY_KEY"]),
+              scopes=["https://www.googleapis.com/auth/androidpublisher"]).refresh(Request())
+          print("Play key: Google accepts it")
+          PY

@@ -4,7 +4,7 @@ A Polish-for-learners progressive web app of traditional nursery rhymes, proverb
 
 **Live app:** https://newbroman.github.io/Wiersyzki/
 
-Current version: 1.12.0 (`APP_VERSION` in `index.html`). Note that the repository name is spelled `Wiersyzki`; the app is called Wierszyki.
+Current version: 1.13.0 (`APP_VERSION` in `index.html`). Note that the repository name is spelled `Wiersyzki`; the app is called Wierszyki.
 
 ## Features
 
@@ -59,6 +59,11 @@ The first load needs a network connection: React, ReactDOM and Babel standalone 
 | `sw.js` | Service worker: offline caching and the update prompt |
 | `manifest.json` | PWA manifest (name, icons, theme, shortcuts) |
 | `favicon.ico`, `icons/` | Icons |
+| `privacy.html` | Privacy policy, for the web page and the Android app |
+| `android/` | The Android app, which shows the same page |
+| `tools/app-page/` | Builds the page that goes inside the Android app |
+| `store/` | Google Play text and pictures |
+| `hq/` | The project's record |
 
 ## Development
 
@@ -71,7 +76,18 @@ python3 -m http.server 8000
 
 In DevTools, enable Application > Service Workers > "Update on reload" so you always see the latest build.
 
-Release workflow: bump `CACHE_VERSION` in `sw.js` (currently `wierszyki-v9`) on every deploy. If the name is unchanged, installed copies keep serving the old build; changing it triggers the in-app update prompt. Also update `APP_VERSION` in `index.html`.
+Release workflow: bump `CACHE_VERSION` in `sw.js` (currently `wierszyki-v16`) on every deploy. If the name is unchanged, installed copies keep serving the old build; changing it triggers the in-app update prompt. Also update `APP_VERSION` in `index.html`.
+
+### Android app
+
+The app shows the same page, with a few differences: only the rhymes listed in `tools/app-page/build.mjs`, no OpenAI features, and React and the font included, so it needs no internet permission. Listening uses the phone's own speech service.
+
+```bash
+npm ci --prefix tools/app-page && node tools/app-page/build.mjs   # writes android/app/src/main/assets/
+cd android && ./gradlew assembleDebug
+```
+
+`APP_VERSION` in `index.html` and `versionName` in `android/app/build.gradle.kts` must match. Releases run from Actions > Release.
 
 ## Notes
 
