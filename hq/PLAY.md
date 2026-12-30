@@ -1,6 +1,6 @@
 # Wierszyki on Google Play: the first public release
 
-**Submitted 30 Dec 2026, 22:36 UTC: 2.0.2 (code 6), 177 countries and rest of world.** Steps 1 to 5 below are done; step 6 waits until the app is public. Martin declared the answers below on a card at 22:03 UTC that day, with the yes to
+**Submitted 30 Dec 2026, 22:36 UTC: 2.0.2 (code 6), 177 countries and rest of world.** Public the same evening (seen 22:55 UTC). Steps 1 to 5 below are done; step 6 is next. Martin declared the answers below on a card at 22:03 UTC that day, with the yes to
 production. Martin accepts any terms in person. In the Console that day: all 11 forms empty, no category, no production countries.
 
 ## Order
