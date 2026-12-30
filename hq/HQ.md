@@ -7,7 +7,7 @@ the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki
 | Where | Version |
 |---|---|
 | Web page, https://newbroman.github.io/Wiersyzki/ | 1.14.1 |
-| Android, native Kotlin | 2.0.1 (code 5), sent to Internal testing 30 Dec 2026; 2.0 (code 4) before it |
+| Android, native Kotlin | 2.0.2 (code 6), sent to Internal testing 30 Dec 2026; 2.0.1 (code 5) before it |
 
 Play id, now permanent: `uk.newbroman.wierszyki`. Join link for the internal tester:
 https://play.google.com/apps/internaltest/4700730593311969587 . Until Google has reviewed the app, Play shows it as
@@ -39,6 +39,7 @@ delete draft apps" once the app is public.
 - 30 Dec 2026, 07:41 UTC: yes to sending 2.0.1 to Internal testing.
 - 30 Dec 2026, 07:54 UTC: the speaking practice "works well", but the first two exercises were the same as earlier that
   morning. They changed once a day; from 2.0.2 every round goes on to the next line and saying.
+- 30 Dec 2026, 08:12 UTC: yes to sending 2.0.2 to Internal testing.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
