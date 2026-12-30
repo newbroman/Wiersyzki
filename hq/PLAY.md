@@ -1,6 +1,6 @@
 # Wierszyki on Google Play: the first public release
 
-Prepared 30 Dec 2026 for 2.0.2 (code 6). Martin declared the answers below on a card at 22:03 UTC that day, with the yes to
+**Submitted 30 Dec 2026, 22:36 UTC: 2.0.2 (code 6), 177 countries and rest of world.** Steps 1 to 5 below are done; step 6 waits until the app is public. Martin declared the answers below on a card at 22:03 UTC that day, with the yes to
 production. Martin accepts any terms in person. In the Console that day: all 11 forms empty, no category, no production countries.
 
 ## Order
@@ -17,7 +17,7 @@ production. Martin accepts any terms in person. In the Console that day: all 11 
 | Privacy policy | https://newbroman.github.io/Wiersyzki/privacy.html | |
 | Ads | No | There are none |
 | Sign in details | Everything is available without special access | No accounts |
-| Content rating | hollingham.apps@gmail.com, "All other app types". Yes to educational product and to buying digital goods; No to chance-based purchases. Yes to alcohol references if asked | Supporter payments. Two jokes and a saying mention drinking |
+| Content rating | hollingham.apps@gmail.com, "All other app types". Rating-relevant content Yes: violence only referred to (realistic setting, no blood), alcohol only referred to, rarely. No to fear, sex, gambling, offensive language, crude humour, sharing, online content, age-restricted sales, location, rewards, browser. Yes to digital goods (none by chance) and to educational product | Jokes 113, 115, 118, 120 and one saying. Result: PEGI 3, Everyone, USK 6. Martin ticked IARC's terms |
 | Target audience | 13 to 15, 16 to 17, 18 and over; not aimed at children | Under 13 brings in the Families policy |
 | Data safety | Voice or sound recordings: collected, not shared, not ephemeral, optional, app functionality, encrypted in transit. No accounts | The phone's own speech service may send the sound to its maker. As declared for Polski |
 | Advertising ID | No | Not used |
