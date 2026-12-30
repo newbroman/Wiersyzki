@@ -99,6 +99,7 @@
     /* Every control can be hit with a finger (44 px) and shows where the keyboard is */
     button,select,input:not([type=file]),summary{min-height:44px}
     button{min-width:44px}
+  .tap{position:relative} .tap::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}
     :focus-visible{outline:2px solid #f5c842;outline-offset:2px}
     @keyframes pulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(207, 80, 80, 0.5); }
@@ -710,39 +711,6 @@ const rhymes = [
     ],
   },
   {
-    id:1, verified:false, emoji:"🐱", difficulty:"Easy",
-    title:"Wlazł kotek na płotek",
-    english_title:"The Kitten Climbed the Fence",
-    lines:[
-      {pl:"Wlazł kotek na płotek",en:"A kitten climbed the fence"},
-      {pl:"i mruga,",en:"and blinked,"},
-      {pl:"ładna to piosenka,",en:"what a pretty little song,"},
-      {pl:"niedługa.",en:"and it's not long."},
-      {pl:"Raz, dwa, trzy,",en:"One, two, three,"},
-      {pl:"wlazł kotek na płotek",en:"the kitten climbed the fence"},
-      {pl:"i mruga!",en:"and blinked!"},
-    ],
-    vocab:[
-      {word:"kotek",meaning:"kitten (diminutive of kot)"},
-      {word:"płotek",meaning:"little fence (diminutive of płot)"},
-      {word:"mruga",meaning:"blinks, winks"},
-      {word:"ładna",meaning:"pretty, nice"},
-      {word:"piosenka",meaning:"song"},
-      {word:"niedługa",meaning:"not long, short"},
-    ],
-    grammar:[
-      {point:"Diminutives",note:"Polish loves diminutives — suffixes that make words smaller and cuter. 'Kot' (cat) → 'kotek' (little cat/kitten). 'Płot' (fence) → 'płotek' (little fence). The suffix '-ek' is one of the most common masculine diminutive endings."},
-      {point:"Verb position",note:"'Wlazł' (climbed/crept) opens the sentence — Polish word order is flexible. The verb doesn't have to come second as in English. Here the verb leads for rhythmic effect."},
-      {point:"Negation with 'nie'",note:"'Niedługa' = 'nie' (not) + 'długa' (long, feminine form). Polish often fuses 'nie' directly onto adjectives. The feminine ending '-a' on 'długa' agrees with 'piosenka' (song), which is a feminine noun."},
-    ],
-    questions:[
-      {lineIndex:0,hint:"_____ kotek na płotek",answer:"Wlazł",choices:["Wlazł","Skoczył","Biegł","Siedział"]},
-      {lineIndex:2,hint:"ładna to _____,",answer:"piosenka",choices:["piosenka","zagadka","historia","bajka"]},
-      {lineIndex:1,hint:"i _____,",answer:"mruga",choices:["mruga","śpiewa","płacze","skacze"]},
-      {lineIndex:3,hint:"_____.",answer:"niedługa",choices:["niedługa","wesoła","krótka","prosta"]},
-    ],
-  },
-  {
     id:3, verified:false, origin:"mixed", emoji:"🚂", difficulty:"Easy",
     title:"Jedzie pociąg z daleka",
     english_title:"The Train Comes from Afar",
@@ -771,39 +739,6 @@ const rhymes = [
       {lineIndex:0,hint:"Jedzie _____ z daleka,",answer:"pociąg",choices:["pociąg","autobus","tramwaj","statek"]},
       {lineIndex:2,hint:"konduktor _____: wsiadać!",answer:"woła",choices:["woła","krzyczy","śpiewa","mówi"]},
       {lineIndex:3,hint:"Kto chce _____ – ten musi wsiadać.",answer:"jechać",choices:["jechać","wsiąść","pojechać","wrócić"]},
-    ],
-  },
-  {
-    id:4, verified:false, emoji:"🐻", difficulty:"Medium",
-    title:"Stary niedźwiedź mocno śpi",
-    english_title:"The Old Bear Sleeps Soundly",
-    lines:[
-      {pl:"Stary niedźwiedź mocno śpi,",en:"The old bear sleeps soundly,"},
-      {pl:"stary niedźwiedź mocno śpi,",en:"the old bear sleeps soundly,"},
-      {pl:"my się go boimy,",en:"we are afraid of him,"},
-      {pl:"na palcach chodzimy,",en:"we walk on tiptoe,"},
-      {pl:"jak się niedźwiedź zbudzi,",en:"when the bear wakes up,"},
-      {pl:"to nas wszystkich zje!",en:"he will eat us all!"},
-    ],
-    vocab:[
-      {word:"niedźwiedź",meaning:"bear"},
-      {word:"mocno",meaning:"soundly, strongly"},
-      {word:"śpi",meaning:"sleeps"},
-      {word:"boimy się",meaning:"we are afraid"},
-      {word:"palcach",meaning:"toes / fingers (palec)"},
-      {word:"zbudzi",meaning:"wakes up"},
-      {word:"zje",meaning:"will eat"},
-    ],
-    grammar:[
-      {point:"Reflexive verb: 'boimy się'",note:"'Bać się' (to be afraid) is a reflexive verb — it always takes the reflexive particle 'się'. 'My się go boimy' = we are afraid of him. 'Go' is the genitive of 'on' (he). Fear verbs in Polish take the genitive: 'boję się psa' (I'm afraid of the dog)."},
-      {point:"Locative case: 'na palcach'",note:"'Palcach' is the locative plural of 'palec' (finger/toe). 'Na palcach' = on tiptoe (literally 'on fingers/toes'). The preposition 'na' meaning 'on' triggers the locative case."},
-      {point:"Perfective future: 'zbudzi się' / 'zje'",note:"'Zbudzi' (will wake up) and 'zje' (will eat) are perfective future forms — they describe a completed future action. Polish has two aspects: imperfective (ongoing) and perfective (completed). The prefix 'z-' often marks perfective aspect."},
-    ],
-    questions:[
-      {lineIndex:3,hint:"na _____ chodzimy,",answer:"palcach",choices:["palcach","nogach","rękach","krokach"]},
-      {lineIndex:0,hint:"Stary niedźwiedź mocno _____,",answer:"śpi",choices:["śpi","je","ryczy","chodzi"]},
-      {lineIndex:5,hint:"to nas wszystkich _____!",answer:"zje",choices:["zje","znajdzie","dopadnie","przestraszy"]},
-      {lineIndex:4,hint:"jak się niedźwiedź _____,",answer:"zbudzi",choices:["zbudzi","obudzi","wstanie","ruszy"]},
     ],
   },
   {
@@ -1046,11 +981,6 @@ const sayings = [
     theme:"Hindsight",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'.",
-      "Things prosper when the owner personally keeps an eye on them. Rooted in manorial farm life: livestock thrives when the master himself supervises rather than leaving everything to hired hands. Used to argue that personal oversight beats hands-off delegation. Closest English: 'the master's eye makes the horse fat' / 'if you want a thing done well, do it yourself'."
-    ],
   },
   {
     id:101, verified:true,
@@ -1061,11 +991,6 @@ const sayings = [
     theme:"Hospitality",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'.",
-      "Things prosper when the owner personally keeps an eye on them. Rooted in manorial farm life: livestock thrives when the master himself supervises rather than leaving everything to hired hands. Used to argue that personal oversight beats hands-off delegation. Closest English: 'the master's eye makes the horse fat' / 'if you want a thing done well, do it yourself'."
-    ],
   },
   {
     id:102, verified:true,
@@ -1076,11 +1001,6 @@ const sayings = [
     theme:"Truth",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "Things prosper when the owner personally keeps an eye on them. Rooted in manorial farm life: livestock thrives when the master himself supervises rather than leaving everything to hired hands. Used to argue that personal oversight beats hands-off delegation. Closest English: 'the master's eye makes the horse fat' / 'if you want a thing done well, do it yourself'."
-    ],
   },
   {
     id:103, verified:true,
@@ -1091,11 +1011,6 @@ const sayings = [
     theme:"Diligence / Oversight",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:104, verified:true,
@@ -1106,11 +1021,6 @@ const sayings = [
     theme:"Custom",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:105, verified:true,
@@ -1121,11 +1031,6 @@ const sayings = [
     theme:"Patriotism / Appreciation",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:106, verified:true,
@@ -1136,11 +1041,6 @@ const sayings = [
     theme:"Cooperation",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:107, verified:true,
@@ -1151,11 +1051,6 @@ const sayings = [
     theme:"Work / Reward",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:108, verified:true,
@@ -1166,11 +1061,6 @@ const sayings = [
     theme:"Equality / Dignity",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:109, verified:true,
@@ -1181,11 +1071,6 @@ const sayings = [
     theme:"Patience",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:110, verified:true,
@@ -1196,11 +1081,6 @@ const sayings = [
     theme:"Friendship / Nations",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:111, verified:true,
@@ -1211,11 +1091,6 @@ const sayings = [
     theme:"Fate",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"polish_form_of_shared",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:112, verified:true,
@@ -1226,11 +1101,6 @@ const sayings = [
     theme:"Faith / Human nature",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:113, verified:true,
@@ -1241,11 +1111,6 @@ const sayings = [
     theme:"Hospitality",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:114, verified:true,
@@ -1256,11 +1121,6 @@ const sayings = [
     theme:"Property / Autonomy",
     source_url:"https://wsjp.pl/haslo/podglad/48134/wolnoc-tomku-w-swoim-domku",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:115, verified:true,
@@ -1271,11 +1131,6 @@ const sayings = [
     theme:"Privilege / Double standards",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:116, verified:true,
@@ -1286,11 +1141,6 @@ const sayings = [
     theme:"Self-interest",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:117, verified:true,
@@ -1301,11 +1151,6 @@ const sayings = [
     theme:"Relief / Good riddance",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:118, verified:true,
@@ -1316,11 +1161,6 @@ const sayings = [
     theme:"Self-inflicted trouble",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"distinctly_polish",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:119, verified:true,
@@ -1331,11 +1171,6 @@ const sayings = [
     theme:"Desperation",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"polish_form_of_shared",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:120, verified:true,
@@ -1346,11 +1181,6 @@ const sayings = [
     theme:"Caution",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"polish_form_of_shared",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:121, verified:true,
@@ -1361,11 +1191,6 @@ const sayings = [
     theme:"Karma",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"polish_form_of_shared",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:122, verified:true,
@@ -1376,11 +1201,6 @@ const sayings = [
     theme:"Family / Heredity",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"polish_form_of_shared",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:123, verified:true,
@@ -1391,11 +1211,6 @@ const sayings = [
     theme:"Loyalty / Complicity",
     source_url:"https://pl.wikiquote.org/wiki/Przys%C5%82owia_polskie",
     origin_class:"polish_form_of_shared",
-    wrongChoices:[
-      "People only work out how to avoid a misfortune once it has already happened. Wry national self-criticism about learning the hard way and failing to act preventively, often quoted reproachfully after an avoidable disaster. Jan Kochanowski sharpened it in his 16th-c. 'Pieśń o spustoszeniu Podola' ('że i przed szkodą, i po szkodzie głupi'). Closest English: 'wise after the event' / 'hindsight is 20/20'.",
-      "A guest should be welcomed and honoured as though God himself had entered. Encapsulates the celebrated Polish ethos of 'gościnność' (hospitality): a visitor brings blessing and must be fed and treated generously, however modest the household. Said warmly when welcoming people or to justify going all-out for guests. No exact English equivalent; 'the guest is sacred' captures the spirit.",
-      "A hidden truth or secret will eventually reveal itself. A sharp awl can't stay hidden in a sack for long — it pokes through. Said when someone's concealed intentions, lies or true nature are bound to surface. Closest English: 'the truth will out' / 'it'll all come out in the wash'."
-    ],
   },
   {
     id:2, verified:false,
@@ -1404,11 +1219,6 @@ const sayings = [
     meaning:"Rushing leads to poor results. Take your time.",
     explanation:"'Nagle' means suddenly or hastily. The devil is blamed for anything botched through impatience — a vivid way of saying slow down.",meaning_pl:"Pośpiech prowadzi do złych efektów. Nie spiesz się.",explanation_pl:"„Nagle” znaczy raptownie, w pośpiechu. O wszystko, co spartaczone z niecierpliwości, obwinia się diabła — to obrazowy sposób, by powiedzieć: zwolnij.",
     theme:"Patience",
-    wrongChoices:[
-      "You reap what you sow — consequences follow actions directly.",
-      "Don't judge a book by its cover.",
-      "Too many cooks spoil the broth.",
-    ],
   },
   {
     id:3, verified:false,
@@ -1417,24 +1227,6 @@ const sayings = [
     meaning:"Every cloud has a silver lining.",
     explanation:"An optimistic proverb urging patience after misfortune. The double negative ('nie ma… co by nie') is standard Polish grammar, not a mistake.",meaning_pl:"Nie ma tego złego, co by na dobre nie wyszło (każda chmura ma srebrną podszewkę).",explanation_pl:"Optymistyczne przysłowie zachęcające do cierpliwości po niepowodzeniu. Podwójne przeczenie („nie ma… co by nie”) to poprawna polska gramatyka, nie błąd.",
     theme:"Optimism",
-    wrongChoices:[
-      "Without effort there is no reward — hard work is always necessary.",
-      "Whoever digs a pit for another falls into it himself.",
-      "Appearances deceive — what glitters is not always gold.",
-    ],
-  },
-  {
-    id:5, verified:false,
-    pl:"Kto pod kim dołki kopie, sam w nie wpada.",
-    en:"Whoever digs a pit for another falls into it himself.",
-    meaning:"Plotting against others tends to backfire on the plotter.",
-    explanation:"'Dołki kopie' means 'digs little pits'. The image is vivid: traps set for enemies catch the trapper. The Polish equivalent of 'what goes around comes around'.",meaning_pl:"Knucie przeciw innym zwykle obraca się przeciw knującemu.",explanation_pl:"„Dołki kopie” znaczy „kopie małe doły”. Obraz jest wyrazisty: pułapki zastawione na wrogów łapią samego zastawiającego. Polski odpowiednik 'what goes around comes around'.",
-    theme:"Karma",
-    wrongChoices:[
-      "You only grow wise after suffering a loss yourself.",
-      "A sparrow in the hand is worth more than a pigeon on the roof.",
-      "Too many decision-makers lead to chaos and inaction.",
-    ],
   },
   {
     id:6, verified:false,
@@ -1443,11 +1235,6 @@ const sayings = [
     meaning:"Appearances can be deceptive — things are not always as good as they look.",
     explanation:"'Świeci się' means shines or glitters. Shared across many European languages, this proverb warns against being dazzled by surface appearances.",meaning_pl:"Pozory mylą — nie wszystko jest tak dobre, na jakie wygląda.",explanation_pl:"„Świeci się” znaczy błyszczy, lśni. Obecne w wielu językach Europy, ostrzega przed daniem się olśnić powierzchownością.",
     theme:"Appearances",
-    wrongChoices:[
-      "Rushing a job hands the result to the devil.",
-      "The wise person learns only after suffering a loss.",
-      "You praise the foreign while ignoring what you have at home.",
-    ],
   },
   {
     id:7, verified:false,
@@ -1456,11 +1243,6 @@ const sayings = [
     meaning:"You live with the consequences of your own choices and actions.",
     explanation:"'Pościelesz' = you make (the bed); 'wyśpisz się' = you will sleep. A domestic image that says: the quality of your preparation determines the quality of your rest — and your life.",meaning_pl:"Żyjesz z konsekwencjami własnych wyborów i czynów.",explanation_pl:"„Pościelesz” = posłać (łóżko); „wyśpisz się” = wyspać się. Domowy obraz, który mówi: jakość przygotowania decyduje o jakości odpoczynku — i życia.",
     theme:"Consequences",
-    wrongChoices:[
-      "Without work there is no reward — effort must precede gain.",
-      "Bad luck always turns to good if you wait long enough.",
-      "Foreigners' ways always seem better than your own.",
-    ],
   },
   {
     id:8, verified:false,
@@ -1469,11 +1251,6 @@ const sayings = [
     meaning:"A certain small gain is worth more than a large but uncertain one.",
     explanation:"'Wróbel' = sparrow; 'garść' = handful/fist; 'gołąb' = pigeon; 'dach' = roof. Poland's version of 'a bird in the hand is worth two in the bush' — with characteristically Polish birds.",meaning_pl:"Pewny mały zysk jest wart więcej niż duży, lecz niepewny.",explanation_pl:"„Wróbel” = sparrow; „garść” = handful; „gołąb” = pigeon; „dach” = roof. Polska wersja 'a bird in the hand is worth two in the bush' — z charakterystycznie polskimi ptakami.",
     theme:"Practicality",
-    wrongChoices:[
-      "Whoever plots against others ends up trapped by their own scheme.",
-      "Not everything that shines is valuable — appearances mislead.",
-      "You only become wise after you have already made the mistake.",
-    ],
   },
   {
     id:11, verified:false,
@@ -1482,11 +1259,6 @@ const sayings = [
     meaning:"Doing something late is still better than not doing it at all.",
     explanation:"One of the most universal proverbs. 'Wcale' is a strong Polish negation meaning 'at all'. Used to encourage someone who has delayed starting something.",meaning_pl:"Zrobić coś późno to wciąż lepiej niż nie zrobić wcale.",explanation_pl:"Jedno z najbardziej uniwersalnych przysłów. „Wcale” to mocne polskie przeczenie. Używane, by zachęcić kogoś, kto zwlekał z rozpoczęciem.",
     theme:"Perseverance",
-    wrongChoices:[
-      "Too many cooks in the kitchen means nothing gets cooked.",
-      "Plotting against others tends to catch the plotter instead.",
-      "A Pole only becomes wise after the damage is done.",
-    ],
   },
   {
     id:12, verified:false,
@@ -1495,11 +1267,6 @@ const sayings = [
     meaning:"Quiet, calm people can be the most determined and dangerous.",
     explanation:"'Cicha' = quiet/still; 'woda' = water; 'brzegi rwie' = tears at the banks. Like a slow river that erodes its banks, quiet people can achieve — or cause — more than loud ones.",meaning_pl:"Ciche, spokojne osoby bywają najbardziej zdeterminowane i groźne.",explanation_pl:"„Cicha” = quiet; „woda” = water; „brzegi rwie” = rwie brzegi. Jak powolna rzeka, która podmywa brzegi, tak ciche osoby mogą osiągnąć — lub wywołać — więcej niż głośne.",
     theme:"Character",
-    wrongChoices:[
-      "Better to act late than to never act at all.",
-      "Hard work is always rewarded — laziness is not.",
-      "What glitters on the surface may not be gold underneath.",
-    ],
   },
   {
     id:13, verified:false,
@@ -1508,11 +1275,6 @@ const sayings = [
     meaning:"Let your work speak for itself — self-praise means little.",
     explanation:"'Rzemieślnik' = craftsman, artisan; 'dzieło' = work, creation. A caution against boasting. The quality of what you produce is the only honest advertisement.",meaning_pl:"Niech twoja praca mówi sama za siebie — samochwalstwo niewiele znaczy.",explanation_pl:"„Rzemieślnik” = craftsman; „dzieło” = work/creation. Przestroga przed przechwałkami. Jakość tego, co tworzysz, to jedyna uczciwa reklama.",
     theme:"Humility",
-    wrongChoices:[
-      "Still waters run deep — the quiet ones achieve the most.",
-      "Whoever digs a pit for another ends up in it himself.",
-      "Foreigners' ways always seem more attractive than your own.",
-    ],
   },
   {
     id:14, verified:false,
@@ -1521,11 +1283,6 @@ const sayings = [
     meaning:"The more you have, the more you want — desire grows as it is satisfied.",
     explanation:"'Apetyt rośnie' = appetite grows; 'w miarę jedzenia' = as one eats. Originally about food, now used broadly about greed, ambition, or any growing desire. Similar to 'the more you get, the more you want'.",meaning_pl:"Im więcej masz, tym więcej chcesz — pragnienie rośnie, gdy je się zaspokaja.",explanation_pl:"„Apetyt rośnie” = appetite grows; „w miarę jedzenia” = w trakcie jedzenia. Pierwotnie o jedzeniu, dziś szeroko o chciwości, ambicji czy każdym rosnącym pragnieniu.",
     theme:"Desire",
-    wrongChoices:[
-      "Better late than never — even a delayed action beats inaction.",
-      "It is the work itself, not the boasting, that earns respect.",
-      "A calm exterior often conceals the greatest inner force.",
-    ],
   },
   {
     id:15, verified:false,
@@ -1534,11 +1291,6 @@ const sayings = [
     meaning:"Early risers are rewarded — hard work and early starts bring success.",
     explanation:"'Rano wstaje' = rises early; 'Pan Bóg daje' = God gives/grants. Poland's equivalent of 'the early bird catches the worm', but invoking God as the giver of rewards to the industrious.",meaning_pl:"Ranne ptaszki są nagradzane — pracowitość i wczesny start przynoszą sukces.",explanation_pl:"„Rano wstaje” = wcześnie wstaje; „Pan Bóg daje” = Bóg daje. Polski odpowiednik 'the early bird catches the worm', ale z Bogiem jako tym, który wynagradza pracowitych.",
     theme:"Diligence",
-    wrongChoices:[
-      "Appetite only grows bigger the more it is satisfied.",
-      "It is not the craftsman but his finished work that speaks.",
-      "Still water slowly and silently tears apart the riverbanks.",
-    ],
   },
 ];
 
@@ -1981,126 +1733,6 @@ const jokes = [
       {word:"zboże",meaning:"grain"}
     ],
   },
-  {
-    id:1, verified:false,
-    type:"pun",
-    setup:"Dlaczego ryba nie lubi komputera?",
-    punchline:"Bo boi się internetu! (sieci)",
-    literal_setup:"Why doesn't the fish like computers?",
-    literal_punchline:"Because it's afraid of the internet! (net/network)",
-    explanation:"This is a pun on 'sieć' which means both 'net' (a fishing net) and 'network/internet'. The fish fears the net — which could be a fishing net or the internet. Classic Polish wordplay.",
-    vocab:[{word:"ryba",meaning:"fish"},{word:"sieć",meaning:"net / network / internet"},{word:"bać się",meaning:"to be afraid of"},{word:"internet",meaning:"internet"}],
-  },
-  {
-    id:2, verified:false,
-    type:"narrative",
-    setup:"Przychodzi baba do lekarza i mówi: Panie doktorze, mój mąż myśli, że jest lodówką.",
-    punchline:"Lekarz odpowiada: To niegroźne. A ona: Ale on śpi z otwartymi ustami i przez całą noc świeci mi w twarz!",
-    literal_setup:"A woman comes to the doctor and says: Doctor, my husband thinks he's a refrigerator.",
-    literal_punchline:"The doctor replies: That's not serious. And she says: But he sleeps with his mouth open and shines a light in my face all night!",
-    explanation:"The joke plays on the classic image of a fridge light switching on when the door opens. The husband 'thinks he's a fridge' so the light shines out of his open mouth. 'Przychodzi baba do lekarza' is a classic Polish joke-opener formula.",
-    vocab:[{word:"lekarz",meaning:"doctor"},{word:"lodówka",meaning:"refrigerator, fridge"},{word:"świeci",meaning:"shines, gives light"},{word:"niegroźne",meaning:"not dangerous, harmless"}],
-  },
-  {
-    id:3, verified:false,
-    type:"pun",
-    setup:"Dlaczego matematycy lubią parki?",
-    punchline:"Bo jest tam dużo drzew-nowych! (drewnianych / drzew nowych)",
-    literal_setup:"Why do mathematicians like parks?",
-    literal_punchline:"Because there are lots of new trees there! (wooden / new trees)",
-    explanation:"A pun on 'drewniany' (wooden) sounding like 'drzewo nowe' (new tree). Also a nod to the word 'drzewo' containing 'trzy' (three — a number). Stretched wordplay typical of Polish groaner puns.",
-    vocab:[{word:"matematyk",meaning:"mathematician"},{word:"park",meaning:"park"},{word:"drzewo",meaning:"tree"},{word:"drewniany",meaning:"wooden"}],
-  },
-  {
-    id:4, verified:false,
-    type:"narrative",
-    setup:"Nauczyciel pyta ucznia: Jasiu, ile to jest dwa plus dwa?",
-    punchline:"Jasiu odpowiada: Cztery. Nauczyciel: Bardzo dobrze! A Jasiu na to: Bardzo dobrze? Albo jest cztery, albo nie jest!",
-    literal_setup:"The teacher asks the pupil: Little Jasiu, what is two plus two?",
-    literal_punchline:"Jasiu answers: Four. Teacher: Very good! And Jasiu replies: Very good? Either it's four or it isn't!",
-    explanation:"'Jasiu' is the diminutive of 'Jan' (John) — the archetypal Polish schoolboy name in jokes, like 'Little Johnny' in English. The joke mocks the idea of praising an objective fact. Jasiu's logic is impeccable.",
-    vocab:[{word:"nauczyciel",meaning:"teacher"},{word:"uczeń",meaning:"pupil, student"},{word:"Jasiu",meaning:"little Jan / Johnny (diminutive)"}],
-  },
-  {
-    id:5, verified:false,
-    type:"pun",
-    setup:"Co mówi dach do ściany?",
-    punchline:"Spotkamy się na rogu!",
-    literal_setup:"What does the roof say to the wall?",
-    literal_punchline:"We'll meet at the corner!",
-    explanation:"'Róg' in Polish means both 'corner' (of a building or street) and 'horn' (of an animal). A building's roof meets the wall at a corner — and they could equally 'meet on the horn'. Simple, clean, satisfying.",
-    vocab:[{word:"dach",meaning:"roof"},{word:"ściana",meaning:"wall"},{word:"róg",meaning:"corner / horn"},{word:"spotkamy się",meaning:"we will meet"}],
-  },
-  {
-    id:6, verified:false,
-    type:"narrative",
-    setup:"Mama mówi do syna: Idź umyj ręce przed obiadem! Syn: Ale mamo, ja nie jestem głodny.",
-    punchline:"Mama: Nieważne, czy jesteś głodny. Idź umyć ręce! Syn: To po co mam myć ręce, skoro nie będę jeść?",
-    literal_setup:"Mum says to her son: Go wash your hands before dinner! Son: But Mum, I'm not hungry.",
-    literal_punchline:"Mum: It doesn't matter if you're hungry. Go wash your hands! Son: Then why should I wash my hands if I'm not going to eat?",
-    explanation:"A classic example of a child's impeccable but infuriating logic. The son's reasoning is technically correct. 'Nieważne' (doesn't matter) is a very common Polish parent phrase. The joke is recognisable across cultures.",
-    vocab:[{word:"umyć ręce",meaning:"to wash one's hands"},{word:"obiad",meaning:"dinner, main meal"},{word:"głodny",meaning:"hungry"},{word:"nieważne",meaning:"doesn't matter, unimportant"}],
-  },
-  {
-    id:7, verified:false,
-    type:"pun",
-    setup:"Dlaczego szkielet nie poszedł na imprezę?",
-    punchline:"Bo nie miał ciała na to!",
-    literal_setup:"Why didn't the skeleton go to the party?",
-    literal_punchline:"Because it had no body for it! / Because it didn't feel like it!",
-    explanation:"A pun on 'nie miał ciała na to' — literally 'had no body for it' (a skeleton has no flesh/body) and idiomatically 'didn't feel up to it / had no heart for it'. 'Ciało' means body/flesh.",
-    vocab:[{word:"szkielet",meaning:"skeleton"},{word:"impreza",meaning:"party"},{word:"ciało",meaning:"body, flesh"},{word:"nie mieć ciała na coś",meaning:"not to feel up to something (idiom)"}],
-  },
-  {
-    id:8, verified:false,
-    type:"narrative",
-    setup:"Przychodzi Jasiu do szkoły z papugą na ramieniu. Nauczyciel pyta: Skąd masz tę papugę?",
-    punchline:"Papuga odpowiada: Wygrałem go w loterii! Ptaków jest w Polsce pełno!",
-    literal_setup:"Little Jasiu comes to school with a parrot on his shoulder. The teacher asks: Where did you get that parrot?",
-    literal_punchline:"The parrot answers: I won him in a lottery! There are plenty of birds in Poland!",
-    explanation:"The joke subverts expectations — we expect Jasiu to answer, but the parrot speaks for itself. 'Pełno ptaków' (plenty of birds) is a phrase the parrot uses to boast. The reversal of who speaks is the core surprise.",
-    vocab:[{word:"papuga",meaning:"parrot"},{word:"ramię",meaning:"shoulder, arm"},{word:"wygram",meaning:"I win"},{word:"loteria",meaning:"lottery"}],
-  },
-  {
-    id:9, verified:false,
-    type:"pun",
-    setup:"Co mówi jeden ocean do drugiego?",
-    punchline:"Nic. Tylko pomachał.",
-    literal_setup:"What does one ocean say to another?",
-    literal_punchline:"Nothing. It just waved.",
-    explanation:"'Pomachał' means 'waved (goodbye)' but an ocean also produces waves ('fale'). This is actually a Polish version of the English ocean/wave joke — it translates perfectly because 'machać' (to wave a hand) works alongside the concept of waves.",
-    vocab:[{word:"ocean",meaning:"ocean"},{word:"pomachał",meaning:"waved (with hand)"},{word:"fala",meaning:"wave (of water)"},{word:"nic",meaning:"nothing"}],
-  },
-  {
-    id:10, verified:false,
-    type:"narrative",
-    setup:"Lekarz mówi do pacjenta: Ma pan tylko trzy minuty życia. Pacjent: To proszę zagotować mi jajko na twardo!",
-    punchline:"Lekarz: Ale po co? Pacjent: Bo nigdy nie ugotowało się porządnie w trzy minuty!",
-    literal_setup:"The doctor says to the patient: You have only three minutes to live. The patient says: Then please hard-boil me an egg!",
-    literal_punchline:"Doctor: But why? Patient: Because it never properly boiled in three minutes!",
-    explanation:"Dark humour with a domestic twist. The patient's dying wish is to complain about a badly boiled egg. 'Jajko na twardo' = hard-boiled egg. 'Ugotowało się' = it cooked/boiled (reflexive). The absurdity lies in the mundaneness of the final concern.",
-    vocab:[{word:"pacjent",meaning:"patient"},{word:"jajko na twardo",meaning:"hard-boiled egg"},{word:"zagotować",meaning:"to boil"},{word:"porządnie",meaning:"properly, decently"}],
-  },
-  {
-    id:11, verified:false,
-    type:"pun",
-    setup:"Dlaczego żaby są takie szczęśliwe?",
-    punchline:"Bo jedzą co im ślina przyniesie!",
-    literal_setup:"Why are frogs so happy?",
-    literal_punchline:"Because they eat whatever their saliva brings!",
-    explanation:"A pun on the Polish idiom 'jeść co ślina przyniesie' which means 'to eat whatever comes your way / to eat randomly'. But frogs literally eat with their tongues — so their saliva (sticky tongue) really does bring them food. The idiom becomes literal.",
-    vocab:[{word:"żaba",meaning:"frog"},{word:"szczęśliwy",meaning:"happy"},{word:"ślina",meaning:"saliva, spit"},{word:"jeść co ślina przyniesie",meaning:"to eat whatever comes (idiom)"}],
-  },
-  {
-    id:12, verified:false,
-    type:"narrative",
-    setup:"Tata pyta syna: Synku, dlaczego dostałeś jedynkę z matematyki?",
-    punchline:"Syn odpowiada: Nauczyciel zapytał, ile to jest siedem razy osiem, a ja powiedziałem pięćdziesiąt cztery. Tata: Ale to jest pięćdziesiąt sześć! Syn: No widzisz — o dwa się pomyliłem, a dostałem jedynkę!",
-    literal_setup:"Dad asks his son: Son, why did you get a one (fail) in maths?",
-    literal_punchline:"Son answers: The teacher asked what seven times eight was, and I said fifty-four. Dad: But that's fifty-six! Son: See — I was only off by two, and I got a one!",
-    explanation:"In Poland, school grades run from 1 (lowest/fail) to 6 (highest). Getting a 1 (jedynka) is the worst possible grade. The son's complaint — only off by two! — is the core absurdity. '7×8=56' is also a classic mistake.",
-    vocab:[{word:"jedynka",meaning:"grade 1 (fail) in Polish school system"},{word:"matematyka",meaning:"mathematics"},{word:"pomylić się",meaning:"to make a mistake, to be wrong"},{word:"nauczyciel",meaning:"teacher"}],
-  },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -2167,7 +1799,7 @@ const idioms = [
     meaning:"To be stingy; reluctant to spend money.",
     explanation:"As if a snake guards the wallet so the hand never reaches in. Closest English: 'to be tight-fisted'.",
     meaning_pl:"Być skąpym; niechętnie wydawać pieniądze.",
-    explanation_pl:"Jakby węża pilnował portfela, więc ręka nigdy do niego nie sięga. Najbliższe angielskie: 'to be tight-fisted'." },
+    explanation_pl:"Jakby wąż pilnował portfela, więc ręka nigdy do niego nie sięga. Najbliższe angielskie: 'to be tight-fisted'." },
   { id:"i13", theme:"life", pl:"Trzymać kciuki.", en:"To hold one's thumbs.",
     meaning:"To wish someone luck.",
     explanation:"Where English speakers cross their fingers, Poles squeeze their thumbs inside a fist. Closest English: 'to keep one's fingers crossed'.",
@@ -2296,7 +1928,7 @@ const MINI_DICT = {
   "kto": "who",
   "co": "what",
   "gdzie": "where",
-  "kiedy": "when",
+  
   "jak": "how / as / when (colloquial)",
   "dlaczego": "why",
   "ile": "how much/how many",
@@ -2363,7 +1995,7 @@ const MINI_DICT = {
   "źle": "badly / wrong",
   "tak": "yes / so",
   "nie": "no / not",
-  "może": "maybe / can",
+  
   "chyba": "perhaps / I think",
   "nawet": "even",
   "jeśli": "if",
@@ -2372,8 +2004,8 @@ const MINI_DICT = {
   "zanim": "before (conjunction)",
   "aż": "until",
   "raz": "once / one time",
-  "dwa": "two",
-  "trzy": "three",
+  
+  
   "razem": "together",
   "sam": "alone / by oneself",
   "wszystko": "everything",
@@ -2392,8 +2024,8 @@ const MINI_DICT = {
   "będą": "will be (plural)",
   "ma": "has",
   "mają": "they have",
-  "miał": "had (masc.)",
-  "miała": "had (fem.)",
+  
+  
   "chce": "wants",
   "chcę": "I want",
   "chcesz": "you want",
@@ -2409,7 +2041,7 @@ const MINI_DICT = {
   "powiedział": "said (masc.)",
   "powiedziała": "said (fem.)",
   "idzie": "goes / walks",
-  "szedł": "went (masc.)",
+  
   "biegnie": "runs",
   "leci": "flies",
   "płynie": "flows / swims",
@@ -2460,7 +2092,7 @@ const MINI_DICT = {
   // Common nouns
   "dom": "house / home",
   "domu": "house (genitive/locative)",
-  "domek": "little house",
+  
   "dziecko": "child",
   "dzieci": "children",
   "mama": "mum",
@@ -3093,6 +2725,8 @@ function startRecognition({ onResult, onError, onStart, onAudio }) {
   try {
     recog.start();
   } catch (e) {
+    finished = true;
+    stopAudio();
     onError && onError(tx("Could not start the microphone."));
   }
 
@@ -3213,6 +2847,7 @@ function MicButton({ expected, onResult, size = "small" }) {
   const { t } = React.useContext(LangContext);
 
   useEffect(() => () => { if (audioUrl) URL.revokeObjectURL(audioUrl); }, [audioUrl]);
+  useEffect(() => () => { if (ctrlRef.current) ctrlRef.current.stop(); }, []);   // leaving the page ends the listening
 
   const handleHeard = (heard) => {
     setListening(false); setProcessing(false); setSecs(0);
@@ -3286,6 +2921,9 @@ function MicButton({ expected, onResult, size = "small" }) {
       >
         {processing ? "⏳" : listening ? "⏺" : "🎤"}
       </button>
+      {listening && !rec.whisper && (
+        <button onClick={stop} style={s.listeningBar} role="status">🎤 {tx("Listening… Tap here when you have finished.")}</button>
+      )}
       {listening && rec.whisper && <span style={{ fontSize: 13, color: "#cf8a8a", fontVariantNumeric: "tabular-nums" }}>{mmss}</span>}
       {audioUrl && !listening && !processing && (
         <button onClick={playBack} style={s.replayBtn} title={t("mic.hear")} aria-label={t("mic.hear")}>🔉 {t("mic.hear")}</button>
@@ -3475,9 +3113,31 @@ function resolveVoice() {
 }
 
 let speakTurn = 0;   // a newer speak() ends the one before it, even between its chunks
+let nowSaying = "";  // what speak() is reading, so that a change of speed can start it again
+// 0.8 is the normal speed for a learner: the buttons show the others as parts of it
+const SPEEDS = [[0.4, "½×", 50], [0.6, "¾×", 75], [0.8, "1×", 100], [1.0, "1¼×", 125]];
+function SpeedButtons({ all, sample }) {
+  const { t } = React.useContext(LangContext);
+  const [rate, setRate] = useState(TTS_RATE);
+  const pick = (r) => {
+    setRate(r); setTtsRate(r);
+    if (sample) speak(sample);
+    else if (nowSaying && window.speechSynthesis && window.speechSynthesis.speaking) speak(nowSaying);
+  };
+  const near = SPEEDS.reduce((a, b) => Math.abs(b[0] - rate) < Math.abs(a[0] - rate) ? b : a);
+  return (
+    <div style={NAV.langToggle} role="group" aria-label={t("set.speed")}>
+      {SPEEDS.filter(x => all || x[0] < 1 || x === near).map(x => (
+        <button key={x[1]} onClick={() => pick(x[0])} aria-pressed={x === near} aria-label={t("set.speed") + " " + x[2] + "%"}
+          style={{...NAV.langBtn,fontSize:16,minWidth:56,...(x === near ? NAV.langBtnOn : {})}}>{x[1]}</button>
+      ))}
+    </div>
+  );
+}
 function speak(text) {
   if (!window.speechSynthesis) return;
   const turn = ++speakTurn;
+  nowSaying = text;
   window.speechSynthesis.cancel();
 
   // Split into chunks at major punctuation so the synthesizer pauses naturally.
@@ -3516,7 +3176,8 @@ function speak(text) {
   // Speak chunks sequentially with real silent gaps.
   let i = 0;
   const speakNext = () => {
-    if (turn !== speakTurn || i >= chunks.length) return;
+    if (turn !== speakTurn) return;
+    if (i >= chunks.length) { nowSaying = ""; return; }
     const chunk = chunks[i++];
     const spoken = cleanForSpeech(chunk);
     if (!spoken) {
@@ -3531,9 +3192,8 @@ function speak(text) {
     u.rate = TTS_RATE;
     u.pitch = 1.0;
     u.onend = () => {
-      if (i < chunks.length) {
-        setTimeout(speakNext, pauseFor(chunk));
-      }
+      if (i < chunks.length) setTimeout(speakNext, pauseFor(chunk));
+      else if (turn === speakTurn) nowSaying = "";
     };
     u.onerror = () => {
       if (i < chunks.length) setTimeout(speakNext, 200);
@@ -3597,6 +3257,7 @@ function QuizEngine({ questions, onComplete, rhyme, onWrong }) {
   const total = questions.length;
   const lines = q.lines || rhyme?.lines || [];
   const vocab = q.vocab || rhyme?.vocab || [];
+  const choices = useMemo(() => shuffle(q.choices), [q]);
 
   const handleChoice = (choice) => {
     if (result) return;
@@ -3608,8 +3269,7 @@ function QuizEngine({ questions, onComplete, rhyme, onWrong }) {
   };
 
   const next = () => {
-    const newScore = score + (result === "correct" ? 1 : 0);
-    if (qi+1 >= total) { onComplete(newScore, total); return; }
+    if (qi+1 >= total) { onComplete(score, total); return; }
     setQi(i => i+1); setAnswer(null); setResult(null);
   };
 
@@ -3651,7 +3311,7 @@ function QuizEngine({ questions, onComplete, rhyme, onWrong }) {
       {!result && (
         <>
           <div style={s.choicesGrid}>
-            {q.choices.map(c => <button key={c} onClick={()=>handleChoice(c)} style={s.choiceBtn}>{c}</button>)}
+            {choices.map(c => <button key={c} onClick={()=>handleChoice(c)} style={s.choiceBtn}>{c}</button>)}
           </div>
           {rec.available && (
             <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,marginTop:16}}>
@@ -3686,8 +3346,8 @@ function QuizEngine({ questions, onComplete, rhyme, onWrong }) {
 // SAYINGS QUIZ
 // ═══════════════════════════════════════════════════════════════════════════
 
-function SayingsQuiz({ onExit }) {
-  const pool = useMemo(() => shuffle(sayings), []);
+function SayingsQuiz({ store, onExit }) {
+  const pool = useMemo(() => shuffle((store.allSayings || sayings).filter(x => x.meaning)), []);
   const [qi, setQi] = useState(0);
   const [answer, setAnswer] = useState(null);
   const [result, setResult] = useState(null);
@@ -3697,27 +3357,21 @@ function SayingsQuiz({ onExit }) {
   const q = pool[qi];
   const total = pool.length;
 
-  // Build 4 choices: correct meaning+explanation + 3 wrong ones shuffled
+  // The right meaning and the meanings of three other sayings
   const choices = useMemo(() => {
-    const correct = q.meaning + " " + q.explanation;
-    const wrongs = q.wrongChoices.map((m,i) => {
-      // Find the actual wrong saying's explanation if available
-      return m;
-    });
-    return shuffle([correct, ...wrongs.slice(0,3)]);
-  }, [qi]);
-
-  const correctFull = q.meaning + " " + q.explanation;
+    const others = [...new Set(shuffle(pool.filter(x => x !== q)).map(x => x.meaning))].filter(m => m !== q.meaning);
+    return shuffle([q.meaning, ...others.slice(0,3)]);
+  }, [q]);
 
   const handleChoice = (choice) => {
     if (result) return;
-    const ok = choice === correctFull;
+    const ok = choice === q.meaning;
     setAnswer(choice); setResult(ok?"correct":"wrong");
     if (ok) setScore(s=>s+1);
   };
 
   const next = () => {
-    if (qi+1>=total) { setDone(true); return; }
+    if (qi+1>=total) { store.addHistory({ date:new Date().toISOString(), quiz:"sayings", score, total }); setDone(true); return; }
     setQi(i=>i+1); setAnswer(null); setResult(null);
   };
 
@@ -3767,8 +3421,9 @@ function SayingsQuiz({ onExit }) {
           <span style={s.resultIcon}>{result==="correct"?"✓":"✗"}</span>
           <div style={{flex:1}}>
             {result==="correct"
-              ? <><strong>Świetnie!</strong><br/></>
-              : <><strong>Nie tym razem.</strong><br/><span style={s.resultDetail}>{correctFull}</span></>}
+              ? <strong>Świetnie!</strong>
+              : <strong>Nie tym razem.</strong>}<br/>
+            <span style={s.resultDetail}>{q.meaning}{q.explanation ? " " + q.explanation : ""}</span>
           </div>
           <button onClick={next} style={s.nextBtn}>{qi+1>=total?tx("See results"):tx("Next")+" →"}</button>
         </div>
@@ -3792,7 +3447,7 @@ function JokeCard({ joke }) {
       <div style={s.jokeTop}>
         <span style={{...s.jokePill,background:typePill.bg,color:typePill.color,borderColor:typePill.border}}>{typePill.label}</span>
         {joke.category && <span style={s.categoryPill}>{JOKE_CAT_LABELS[joke.category] || joke.category}</span>}
-        {joke.verified && joke.source_url && <a href={joke.source_url} target="_blank" rel="noopener noreferrer" style={s.verifiedBadge}>✓</a>}
+        {joke.verified && joke.source_url && <a href={joke.source_url} target="_blank" rel="noopener noreferrer" className="tap" style={s.verifiedBadge}>✓</a>}
         <button onClick={()=>speak(joke.setup)} style={s.sayingSpeak} title={tx("Listen to the setup")} aria-label={tx("Listen")}>🔊</button>
       </div>
       <div style={s.jokeSetup}>{joke.setup}</div>
@@ -3903,7 +3558,7 @@ function JokeDetailScreen({ id, back }) {
   if (!joke) return null;
   return (
     <div style={NAV.screen}>
-      <NavBar title={JOKE_CAT_LABELS[joke.category]} onBack={back}/>
+      <NavBar speed title={JOKE_CAT_LABELS[joke.category]} onBack={back}/>
       <div style={NAV.body}>
         <JokeCard joke={joke}/>
         <div style={{marginTop:18}}>
@@ -3943,7 +3598,7 @@ function SayingsListScreen({ store, go, back }) {
   const displayed = sayingsSaved ? list.filter(x => bookmarkedIds.includes(x.id)) : list;
   return (
     <div style={NAV.screen}>
-      <NavBar title={t("sec.sayings")} onBack={back}/>
+      <NavBar speed title={t("sec.sayings")} onBack={back}/>
       <div style={NAV.body}>
         <div style={{display:"flex",gap:8,marginBottom:14,flexWrap:"wrap"}}>
           <button onClick={() => go({ view:"sayings-quiz" })} style={s.startBtn}>🎯 {t("sec.quiz")}</button>
@@ -3965,7 +3620,7 @@ function SayingsListScreen({ store, go, back }) {
                   </div>
                   <div style={s.sayingMeta}>
                     {saying.custom && <span style={s.yoursTag}>{t("yours")}</span>}
-                    <span style={s.sayingTheme}>{saying.theme}</span>
+                    <span style={s.sayingTheme}>{tx(saying.theme)}</span>
                     <button onClick={e => { e.stopPropagation(); speak(saying.pl); }} aria-label={tx("Listen")} style={s.sayingSpeak}>🔊</button>
                     <button onClick={e => { e.stopPropagation(); toggleBookmark("sayings", saying.id); }}
                       aria-label={starred?tx("Remove from saved"):tx("Save")} style={{...s.sayingSpeak,color:starred?"#f5c842":"#a29780",fontSize:20}}>{starred?"★":"☆"}</button>
@@ -3993,7 +3648,7 @@ function SayingsDetailScreen({ id, store, back }) {
   const expl = lang === "pl" ? (saying.explanation_pl || saying.explanation) : saying.explanation;
   return (
     <div style={NAV.screen}>
-      <NavBar title={saying.theme ? tx(saying.theme) : t("sec.sayings")} onBack={back}/>
+      <NavBar speed title={saying.theme ? tx(saying.theme) : t("sec.sayings")} onBack={back}/>
       <div style={NAV.body}>
         <div style={s.card}>
           <div style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"flex-start"}}>
@@ -4008,9 +3663,9 @@ function SayingsDetailScreen({ id, store, back }) {
             </div>
           </div>
           <div style={{display:"flex",gap:8,alignItems:"center",margin:"14px 0",flexWrap:"wrap"}}>
-            <span style={s.sayingTheme}>{saying.theme}</span>
+            <span style={s.sayingTheme}>{tx(saying.theme)}</span>
             {saying.verified && saying.source_url
-              ? <a href={saying.source_url} target="_blank" rel="noopener noreferrer" style={s.verifiedBadge}>✓ {tx("Verified")}</a>
+              ? <a href={saying.source_url} target="_blank" rel="noopener noreferrer" className="tap" style={s.verifiedBadge}>✓ {tx("Verified")}</a>
               : saying.verified === false ? <span style={s.unverifiedBadge}>⚠ {tx("Unverified")}</span> : null}
           </div>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:8}}>
@@ -4071,7 +3726,7 @@ function IdiomsListScreen({ store, go, back }) {
   };
   return (
     <div style={NAV.screen}>
-      <NavBar title={t("sec.idioms")} onBack={back}/>
+      <NavBar speed title={t("sec.idioms")} onBack={back}/>
       <div style={NAV.body}>
         <div style={{display:"flex",gap:8,marginBottom:14,flexWrap:"wrap"}}>
           <button onClick={() => go({ view:"idioms-quiz" })} style={s.startBtn}>🌍 {t("iq.title")}</button>
@@ -4111,7 +3766,7 @@ function IdiomDetailScreen({ id, store, back }) {
   const expl = lang === "pl" ? (idi.explanation_pl || idi.explanation) : idi.explanation;
   return (
     <div style={NAV.screen}>
-      <NavBar title={t("sec.idioms")} onBack={back}/>
+      <NavBar speed title={t("sec.idioms")} onBack={back}/>
       <div style={NAV.body}>
         <div style={s.card}>
           <div style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"flex-start"}}>
@@ -4175,7 +3830,10 @@ function MixedQuizScreen({ store, back, initCats }) {
   const toggle = (k) => rebuild({ ...cats, [k]: !cats[k] });
   const restart = () => { setQs(buildMixedQuiz(store.allSayings, cats)); setQi(0); setPicked(null); setScore(0); };
   const choose = (opt) => { if (picked) return; setPicked(opt); if (opt === qs[qi].correct) setScore(x => x + 1); };
-  const next = () => { setPicked(null); setQi(i => i + 1); };
+  const next = () => {
+    if (qi + 1 >= qs.length) store.addHistory({ date: new Date().toISOString(), quiz: "mixed", score, total: qs.length });
+    setPicked(null); setQi(i => i + 1);
+  };
   const kindLabel = (k) => k === "saying" ? t("sec.sayings") : k === "idiom" ? t("sec.idioms") : t("sec.jokes");
   const Chip = ({ k, label }) => (
     <button onClick={() => toggle(k)} style={{ ...NAV.langBtn, ...(cats[k] ? NAV.langBtnOn : {}), flex: "none", padding: "7px 14px" }}>{label}</button>
@@ -4227,7 +3885,7 @@ function MixedQuizScreen({ store, back, initCats }) {
   }
   return (
     <div style={NAV.screen}>
-      <NavBar title={t("mq.title")} onBack={back} />
+      <NavBar speed title={t("mq.title")} onBack={back} />
       <div style={NAV.body}>
         {cats_row}
         {body}
@@ -4257,12 +3915,12 @@ function QuizPickerScreen({ go, back }) {
     </div>
   );
 }
-function SayingsQuizScreen({ back }) {
+function SayingsQuizScreen({ store, back }) {
   return (
     <div style={NAV.screen}>
-      <NavBar title={tx("Sayings quiz")} onBack={back}/>
+      <NavBar speed title={tx("Sayings quiz")} onBack={back}/>
       <div style={NAV.body}>
-        <SayingsQuiz onExit={back}/>
+        <SayingsQuiz store={store} onExit={back}/>
       </div>
     </div>
   );
@@ -4272,8 +3930,8 @@ function SayingsQuizScreen({ back }) {
 // GLOBAL QUIZ PANEL
 // ═══════════════════════════════════════════════════════════════════════════
 
-function GlobalQuizPanel({ isMobile }) {
-  const [wrongLog, setWrongLog] = useState(()=>LS.get("wrongLog",{}));
+function GlobalQuizPanel({ store, isMobile }) {
+  const { wrongLog, addWrong, clearWrong, addHistory } = store;
   const [pool, setPool] = useState(null);
   const [done, setDone] = useState(false);
   const [finalScore, setFinalScore] = useState(0);
@@ -4281,28 +3939,11 @@ function GlobalQuizPanel({ isMobile }) {
 
   const totalWrong = Object.values(wrongLog).reduce((a,b)=>a+b,0);
 
-  const start = () => {
-    const wl = LS.get("wrongLog",{});
-    setWrongLog(wl);
-    setPool(buildGlobalPool(wl));
-    setDone(false);
-  };
-
-  const handleWrong = (qKey) => {
-    setWrongLog(prev => {
-      const updated = {...prev, [qKey]:(prev[qKey]||0)+1};
-      LS.set("wrongLog", updated);
-      return updated;
-    });
-  };
+  const start = () => { setPool(buildGlobalPool(wrongLog)); setDone(false); };
 
   const handleComplete = (score, total) => {
     setFinalScore(score); setFinalTotal(total); setDone(true);
-  };
-
-  const clearLog = () => {
-    LS.set("wrongLog",{});
-    setWrongLog({});
+    addHistory({ date:new Date().toISOString(), quiz:"all", score, total });
   };
 
   // Show which rhymes have wrong answers
@@ -4335,14 +3976,14 @@ function GlobalQuizPanel({ isMobile }) {
                     <span key={r.id} style={s.wrongBadge}>{r.emoji} {r.title} ×{wrongByRhyme[r.id]}</span>
                   ))}
                 </div>
-                <button onClick={clearLog} style={{...s.secondaryBtn,fontSize:13,padding:"4px 12px"}}>{tx("Clear wrong-answer log")}</button>
+                <button onClick={clearWrong} style={{...s.secondaryBtn,fontSize:13,padding:"4px 12px"}}>{tx("Clear wrong-answer log")}</button>
               </div>
             )}
             <button onClick={start} style={s.startBtn}>{tx("Start Quiz")}</button>
           </div>
         )}
         {pool && !done && (
-          <QuizEngine questions={pool} onComplete={handleComplete} onWrong={handleWrong}/>
+          <QuizEngine questions={pool} onComplete={handleComplete} onWrong={addWrong}/>
         )}
         {done && (
           <div style={s.globalIntroCard}>
@@ -4490,7 +4131,7 @@ function RhymesDetailScreen({ id, store, back }) {
 
   return (
     <div style={NAV.screen}>
-      <NavBar title={rhyme.title} onBack={back}/>
+      <NavBar speed title={rhyme.title} onBack={back}/>
       <div style={NAV.body}>
         <div style={s.rhymeHeader}>
           <div style={{flex:1,minWidth:0}}>
@@ -4498,7 +4139,7 @@ function RhymesDetailScreen({ id, store, back }) {
               <h2 style={s.rhymeTitle}>{rhyme.emoji} {rhyme.title}</h2>
               <span style={{...s.diffPill,fontSize:13,color:DIFF_COLORS[rhyme.difficulty],borderColor:DIFF_COLORS[rhyme.difficulty]}}>{tx(rhyme.difficulty)}</span>
               {rhyme.verified
-                ? <a href={rhyme.source_url} target="_blank" rel="noopener noreferrer" style={s.verifiedBadge} title={"Verified Polish source: " + rhyme.source_url}>✓ {tx("Verified")}</a>
+                ? <a href={rhyme.source_url} target="_blank" rel="noopener noreferrer" className="tap" style={s.verifiedBadge} title={"Verified Polish source: " + rhyme.source_url}>✓ {tx("Verified")}</a>
                 : rhyme.origin ? null : <span style={s.unverifiedBadge} title="Source not verified">⚠ {tx("Unverified")}</span>}
             </div>
             <p style={s.rhymeSubtitle}>{rhyme.english_title}</p>
@@ -4630,16 +4271,20 @@ function useNavStack(initial) {
   return { current: stack[stack.length - 1], depth: stack.length, go, back, jump };
 }
 
-function NavBar({ title, onBack }) {
+function NavBar({ title, onBack, speed }) {
   const openHelp = React.useContext(HelpContext);
   const openMenu = React.useContext(MenuContext);
   const { t } = React.useContext(LangContext);
+  useEffect(() => () => { nowSaying = ""; }, []);
   return (
-    <div style={NAV.bar}>
-      <button style={NAV.backBtn} onClick={onBack} aria-label={tx("Back")}>{t("nav.back")}</button>
-      <h1 style={NAV.title}>{title}</h1>
-      <button style={NAV.helpSmall} onClick={openHelp} aria-label={tx("Help")}>?</button>
-      <button style={NAV.menuBtn} onClick={openMenu} aria-label={tx("Menu")}>☰</button>
+    <div style={NAV.barWrap}>
+      <div style={NAV.bar}>
+        <button style={NAV.backBtn} onClick={onBack} aria-label={tx("Back")}>{t("nav.back")}</button>
+        <h1 style={NAV.title}>{title}</h1>
+        <button style={NAV.helpSmall} onClick={openHelp} aria-label={tx("Help")}>?</button>
+        <button style={NAV.menuBtn} onClick={openMenu} aria-label={tx("Menu")}>☰</button>
+      </div>
+      {speed && <div style={NAV.speedRow}><span>🔊 {t("set.speed")}</span><SpeedButtons/></div>}
     </div>
   );
 }
@@ -4710,7 +4355,7 @@ function SupportScreen({ back }) {
           {state.levels.map(l => (
             <button key={l.id} style={{...NAV.primaryBtn,marginTop:10}} onClick={() => window.AndroidSupport.buy(l.id)}>{l.name} · {l.price}</button>
           ))}
-          <p style={{margin:"14px 0 0"}}><a href="https://newbroman.github.io/Wiersyzki/terms.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.terms")}</a></p>
+          <p style={{margin:"14px 0 0"}}><a href="https://newbroman.github.io/Wiersyzki/terms.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"12px 0"}}>{t("about.terms")}</a></p>
         </div>
         <p style={{textAlign:"center",fontSize:13,color:"#a29780",margin:"18px 0 4px"}}>{versionLine(t)}</p>
       </div>
@@ -4740,7 +4385,7 @@ function HelpModal({ onClose, onSupport }) {
         {IN_APP && (
           <P h={t("about.h")}>
             <p style={{margin:"0 0 10px"}}>{t("about.b")}</p>
-            <p style={{margin:"0 0 10px"}}><a href="https://newbroman.github.io/Wiersyzki/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.privacy")}</a>{" · "}<a href="https://newbroman.github.io/Wiersyzki/terms.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"10px 0"}}>{t("about.terms")}</a></p>
+            <p style={{margin:"0 0 10px"}}><a href="https://newbroman.github.io/Wiersyzki/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"12px 0"}}>{t("about.privacy")}</a>{" · "}<a href="https://newbroman.github.io/Wiersyzki/terms.html" target="_blank" rel="noopener noreferrer" style={{color:"#f5c842",display:"inline-block",padding:"12px 0"}}>{t("about.terms")}</a></p>
             {window.AndroidApp.fromPlay() && <button style={s.secondaryBtn} onClick={() => window.AndroidApp.openStorePage()}>{t("about.feedback")}</button>}
             {CAN_SUPPORT && <p style={{margin:"10px 0 0"}}><button style={{...s.secondaryBtn,color:"#f5c842",minHeight:44,maxWidth:"100%"}} onClick={onSupport}>❤️ {t("support.title")}</button></p>}
           </P>
@@ -4752,12 +4397,12 @@ function HelpModal({ onClose, onSupport }) {
   );
 }
 
-function QuizScreen({ isMobile, onBack }) {
+function QuizScreen({ store, isMobile, onBack }) {
   const { t } = React.useContext(LangContext);
   return (
     <div style={NAV.screen}>
-      <NavBar title={t("qp.rhymes")} onBack={onBack}/>
-      <div style={NAV.body}><GlobalQuizPanel isMobile={isMobile}/></div>
+      <NavBar speed title={t("qp.rhymes")} onBack={onBack}/>
+      <div style={NAV.body}><GlobalQuizPanel store={store} isMobile={isMobile}/></div>
     </div>
   );
 }
@@ -5074,7 +4719,7 @@ const STRINGS = {
     "set.key":"OpenAI API key", "set.keyPh":"sk-…",
     "set.prefer":"Always use OpenAI for speech (instead of the browser engine)",
     "set.warn":"⚠ Anyone who can use this browser profile can read the key. Use a personal key, not a shared one.",
-    "set.speed":"Audio speed", "speed.slow":"Slow", "speed.normal":"Normal", "speed.fast":"Faster",
+    "set.speed":"Audio speed",
     "set.autoEcho":"Play my attempt back automatically", "set.autoEchoBlurb":"After you speak, hear your own recording, then the native version, without tapping.",
     "set.testKey":"Test key", "set.testing":"Testing…", "set.keyOk":"✓ Key works", "set.keyBad":"✗ Key rejected", "set.keyErr":"✗ Couldn't reach OpenAI",
     "set.backup":"Backup & restore",
@@ -5184,7 +4829,7 @@ const STRINGS = {
     "set.key":"Klucz API OpenAI", "set.keyPh":"sk-…",
     "set.prefer":"Zawsze używaj OpenAI do mowy (zamiast silnika przeglądarki)",
     "set.warn":"⚠ Każdy, kto ma dostęp do tego profilu przeglądarki, może odczytać klucz. Użyj klucza osobistego, nie współdzielonego.",
-    "set.speed":"Prędkość dźwięku", "speed.slow":"Wolno", "speed.normal":"Normalnie", "speed.fast":"Szybciej",
+    "set.speed":"Prędkość dźwięku",
     "set.autoEcho":"Automatycznie odtwarzaj moją próbę", "set.autoEchoBlurb":"Po tym, jak powiesz, usłysz swoje nagranie, a potem wersję natywną — bez dotykania.",
     "set.testKey":"Testuj klucz", "set.testing":"Testowanie…", "set.keyOk":"✓ Klucz działa", "set.keyBad":"✗ Klucz odrzucony", "set.keyErr":"✗ Nie można połączyć z OpenAI",
     "set.backup":"Kopia zapasowa i przywracanie",
@@ -5225,8 +4870,8 @@ const STRINGS = {
 // The same texts where the Android app differs from the web page.
 if (IN_APP) {
   Object.assign(STRINGS.en, {
-    "help.b3":"Rhymes have a Practice tab, and every saying and joke has a 🎤 section. Tap the mic and your phone's own speech screen opens. Read the Polish aloud, and the app compares what the phone heard, word by word. The phone's speech service may need the internet.",
-    "speak.builtin":"✓ Practice uses your phone's own speech service. It opens when you tap the mic, and may need the internet.",
+    "help.b3":"Rhymes have a Practice tab, and every saying and joke has a 🎤 section. Tap the mic and read the Polish aloud: the app compares what the phone heard, word by word. The first time, the phone asks if the app may use the microphone. The phone's speech service does the listening and may need the internet.",
+    "speak.builtin":"✓ Practice uses your phone's own speech service, which may need the internet. The first time you tap the mic, the phone asks if the app may use it.",
     "tour.doneB":"That's the tour. Reopen it anytime from ☰ → Welcome & guide, and change the voice speed in ☰ → Settings.",
     "voice.intro":"Rhymes are read aloud using your phone's Polish voice.",
     "voice.found":"Polish voice found. Tap Test to hear it.",
@@ -5236,8 +4881,8 @@ if (IN_APP) {
     "about.privacy":"Privacy policy", "about.feedback":"Send feedback on Google Play",
   });
   Object.assign(STRINGS.pl, {
-    "help.b3":"Wierszyki mają zakładkę Ćwicz, a każde przysłowie i kawał ma sekcję 🎤. Dotknij mikrofonu, a otworzy się ekran rozpoznawania mowy telefonu. Przeczytaj polski tekst na głos, a aplikacja porówna słowo po słowie to, co usłyszał telefon. Usługa mowy w telefonie może wymagać internetu.",
-    "speak.builtin":"✓ Ćwiczenie korzysta z usługi mowy w telefonie. Otwiera się ona po dotknięciu mikrofonu i może wymagać internetu.",
+    "help.b3":"Wierszyki mają zakładkę Ćwicz, a każde przysłowie i kawał ma sekcję 🎤. Dotknij mikrofonu i przeczytaj polski tekst na głos, a aplikacja porówna słowo po słowie to, co usłyszał telefon. Za pierwszym razem telefon zapyta, czy aplikacja może używać mikrofonu. Słucha usługa mowy w telefonie, która może wymagać internetu.",
+    "speak.builtin":"✓ Ćwiczenie korzysta z usługi mowy w telefonie, która może wymagać internetu. Gdy pierwszy raz dotkniesz mikrofonu, telefon zapyta, czy aplikacja może go używać.",
     "tour.doneB":"To koniec przewodnika. Otwórz go ponownie w dowolnej chwili przez ☰ → Powitanie i przewodnik, a szybkość głosu zmienisz w ☰ → Ustawienia.",
     "voice.intro":"Wierszyki czyta na głos polski głos twojego telefonu.",
     "voice.found":"Znaleziono polski głos. Dotknij Test, by go usłyszeć.",
@@ -5251,7 +4896,7 @@ if (IN_APP) {
 // Ask OpenAI to turn a Polish proverb (or topic) into a structured saying object.
 const APP_VERSION = "1.14.1";
 // Keys included in a backup file (deliberately excludes the OpenAI key).
-const BACKUP_KEYS = ["bookmarks", "history", "wrongLog", "customSayings", "uiLang", "preferWhisper", "ttsVoiceURI", "ttsRate", "showWelcome", "srs", "studyDays"];
+const BACKUP_KEYS = ["bookmarks", "history", "wrongLog", "customSayings", "uiLang", "preferWhisper", "ttsVoiceURI", "ttsRate", "showWelcome", "srs", "studyDays", "autoEcho"];
 
 function exportBackup() {
   const out = { app: "Wierszyki", version: APP_VERSION, exported: new Date().toISOString(), data: {} };
@@ -5295,10 +4940,10 @@ function buildCardPool(allSayings) {
     if (v && v.word) cards.push({ key: "v:" + r.id + ":" + i, pl: v.word, en: v.meaning || "", source: r.title, srcType: "vocab", rhymeId: r.id });
   }));
   (allSayings || sayings).forEach(sy => {
-    cards.push({ key: "s:" + sy.id, pl: sy.pl, en: sy.en || sy.meaning || "", source: sy.theme || "", srcType: "saying", sayingId: sy.id });
+    cards.push({ key: "s:" + sy.id, pl: sy.pl, en: sy.en || sy.meaning || "", source: sy.theme ? tx(sy.theme) : "", srcType: "saying", sayingId: sy.id });
   });
   idioms.forEach(idi => {
-    cards.push({ key: "i:" + idi.id, pl: idi.pl, en: idi.meaning || idi.en || "", source: "idiom", srcType: "idiom", idiomId: idi.id });
+    cards.push({ key: "i:" + idi.id, pl: idi.pl, en: idi.meaning || idi.en || "", source: "", srcType: "idiom", idiomId: idi.id });
   });
   return cards;
 }
@@ -5363,14 +5008,12 @@ function SettingsScreen({ back, ai, setAi, uiLang, setUiLang }) {
   const [key, setKeyLocal] = useState(ai.openaiKey || "");
   const [prefer, setPrefer] = useState(!!ai.preferWhisper);
   const [show, setShow] = useState(false);
-  const [rate, setRate] = useState(TTS_RATE);
   const [autoEcho, setAutoEchoState] = useState(AUTO_ECHO);
   const [keyStatus, setKeyStatus] = useState(null);   // null | "testing" | "ok" | "bad" | "err"
   const [importMsg, setImportMsg] = useState(null);   // null | "ok" | "bad"
   const fileRef = useRef(null);
   const saveKey = (v) => { setKeyLocal(v); setKeyStatus(null); setAi({ openaiKey: v.trim(), preferWhisper: prefer }); };
   const savePrefer = (v) => { setPrefer(v); setAi({ openaiKey: key.trim(), preferWhisper: v }); };
-  const chooseRate = (r) => { setRate(r); setTtsRate(r); if (window.speechSynthesis) { window.speechSynthesis.cancel(); } speak(t("voice.sample")); };
   const runTest = async () => { setKeyStatus("testing"); setKeyStatus(await testOpenAIKey(key.trim())); };
   const onPickFile = (e) => {
     const f = e.target.files && e.target.files[0];
@@ -5389,11 +5032,7 @@ function SettingsScreen({ back, ai, setAi, uiLang, setUiLang }) {
         <div style={{...s.card,marginTop:14}}>
           <VoiceSetupStep compact/>
           <div style={{...s.fieldLabel,marginTop:16,marginBottom:6}}>{t("set.speed")}</div>
-          <div style={NAV.langToggle}>
-            <button onClick={() => chooseRate(0.6)} style={{...NAV.langBtn,...(rate<=0.65?NAV.langBtnOn:{})}}>{t("speed.slow")}</button>
-            <button onClick={() => chooseRate(0.8)} style={{...NAV.langBtn,...(rate>0.65&&rate<0.95?NAV.langBtnOn:{})}}>{t("speed.normal")}</button>
-            <button onClick={() => chooseRate(1.0)} style={{...NAV.langBtn,...(rate>=0.95?NAV.langBtnOn:{})}}>{t("speed.fast")}</button>
-          </div>
+          <SpeedButtons all sample={t("voice.sample")}/>
           {!IN_APP && <button onClick={() => { const v = !autoEcho; setAutoEchoState(v); setAutoEcho(v); }} style={{...NAV.introToggle,borderTop:"1px solid #2a1e0c",marginTop:14,padding:"14px 2px 4px"}}>
             <span style={{...NAV.checkbox,...(autoEcho?NAV.checkboxOn:{})}}>{autoEcho ? "✓" : ""}</span>
             <span style={{flex:1,textAlign:"left"}}>
@@ -5428,7 +5067,7 @@ function SettingsScreen({ back, ai, setAi, uiLang, setUiLang }) {
           <div style={{fontSize:18,color:"#f5e6a0",fontStyle:"italic",marginBottom:6}}>{t("set.backup")}</div>
           <p style={{fontSize:14,color:"#b8a690",lineHeight:1.55,margin:"0 0 14px"}}>{t("set.backupBlurb")}</p>
           <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-            <button onClick={exportBackup} style={{...s.startBtn,flex:1}}>{t("set.export")}</button>
+            <button onClick={exportBackup} style={{...s.startBtn,flex:"1 1 auto"}}>{t("set.export")}</button>
             <button onClick={() => fileRef.current && fileRef.current.click()} style={{...s.secondaryBtn,flex:"1 1 auto"}}>{t("set.import")}</button>
           </div>
           <input ref={fileRef} type="file" accept="application/json,.json" onChange={onPickFile} style={{display:"none"}}/>
@@ -5521,7 +5160,7 @@ function playSequence(lines, { onLine, onDone }) {
     if (stopped || li >= lines.length) { if (!stopped) onDone && onDone(); return; }
     const line = lines[li];
     onLine && onLine(li);
-    say(clean(line.pl), "pl-PL", TTS_RATE, () => say(clean(line.en), "en-US", 0.95, () => say(clean(line.pl), "pl-PL", Math.max(0.4, TTS_RATE * 0.72), () => { li++; setTimeout(step, 260); })));
+    say(clean(line.pl), "pl-PL", TTS_RATE, () => say(clean(line.en), "en-US", 0.95, () => say(clean(line.pl), "pl-PL", Math.max(0.3, TTS_RATE * 0.72), () => { li++; setTimeout(step, 260); })));
   };
   synth.cancel();
   setTimeout(step, 60);
@@ -5557,7 +5196,7 @@ function ReviewCard({ card, revealed, onReveal, onGrade, left, reviewed }) {
         <span>{left} {t("review.left")}</span><span>{reviewed} {t("review.reviewed")}</span>
       </div>
       <div style={{...s.card,minHeight:160,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textAlign:"center",gap:10,padding:"28px 18px"}}>
-        <div style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780"}}>{card.srcType === "vocab" ? t("fc.vocab") : card.srcType === "idiom" ? t("sec.idioms") : t("fc.sayings")} · {card.source}</div>
+        <div style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780"}}>{card.srcType === "vocab" ? t("fc.vocab") : card.srcType === "idiom" ? t("sec.idioms") : t("fc.sayings")}{card.source ? " · " + card.source : ""}</div>
         <div style={{fontSize:"clamp(22px,6vw,30px)",color:"#f5c842",lineHeight:1.2}}>{card.pl}</div>
         <button onClick={() => speak(card.pl)} style={{...s.secondaryBtn,marginTop:2}} aria-label={tx("Listen")}>🔊</button>
         {revealed && <div style={{fontSize:18,color:"#e8dcc8",lineHeight:1.4,borderTop:"1px solid #3a2a14",paddingTop:12,width:"100%"}}>{card.en}</div>}
@@ -5602,7 +5241,7 @@ function ReviewScreen({ store, back }) {
   }
   return (
     <div style={NAV.screen}>
-      <NavBar title={t("review.title")} onBack={back}/>
+      <NavBar speed title={t("review.title")} onBack={back}/>
       <div style={NAV.body}>
         <p style={NAV.intro}>{t("review.intro")}</p>
         {body}
@@ -5616,7 +5255,7 @@ function FlashcardsScreen({ store, back }) {
   const { t } = React.useContext(LangContext);
   const pool = useMemo(() => buildCardPool(store.allSayings), [store.allSayings]);
   const [filter, setFilter] = useState("all");
-  const base = useMemo(() => filter === "all" ? pool : pool.filter(c => c.srcType === (filter === "vocab" ? "vocab" : "saying")), [pool, filter]);
+  const base = useMemo(() => filter === "all" ? pool : pool.filter(c => c.srcType === filter), [pool, filter]);
   const [seq, setSeq] = useState(base);
   const [idx, setIdx] = useState(0);
   const [flip, setFlip] = useState(false);
@@ -5627,15 +5266,15 @@ function FlashcardsScreen({ store, back }) {
   const Filt = ({ id, label }) => <button onClick={() => setFilter(id)} style={{...NAV.langBtn,...(filter===id?NAV.langBtnOn:{})}}>{label}</button>;
   return (
     <div style={NAV.screen}>
-      <NavBar title={t("fc.title")} onBack={back}/>
+      <NavBar speed title={t("fc.title")} onBack={back}/>
       <div style={NAV.body}>
-        <div style={{...NAV.langToggle,marginBottom:12}}>
-          <Filt id="all" label={t("fc.all")}/><Filt id="vocab" label={t("fc.vocab")}/><Filt id="sayings" label={t("fc.sayings")}/>
+        <div style={{...NAV.langToggle,marginBottom:12,flexWrap:"wrap"}}>
+          <Filt id="all" label={t("fc.all")}/><Filt id="vocab" label={t("fc.vocab")}/><Filt id="saying" label={t("fc.sayings")}/><Filt id="idiom" label={t("sec.idioms")}/>
         </div>
         {!card ? <p style={NAV.intro}>{t("fc.empty")}</p> : (
           <>
             <div onClick={() => setFlip(f => !f)} style={{...s.card,minHeight:190,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textAlign:"center",gap:12,cursor:"pointer",padding:"30px 18px"}}>
-              <div style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780"}}>{card.srcType === "vocab" ? t("fc.vocab") : card.srcType === "idiom" ? t("sec.idioms") : t("fc.sayings")} · {card.source}</div>
+              <div style={{fontSize:13,letterSpacing:"0.08em",textTransform:"uppercase",color:"#a29780"}}>{card.srcType === "vocab" ? t("fc.vocab") : card.srcType === "idiom" ? t("sec.idioms") : t("fc.sayings")}{card.source ? " · " + card.source : ""}</div>
               <div style={{fontSize:flip?"clamp(17px,4.6vw,22px)":"clamp(22px,6vw,30px)",color:flip?"#e8dcc8":"#f5c842",lineHeight:1.25}}>{flip ? card.en : card.pl}</div>
               <button onClick={(e) => { e.stopPropagation(); speak(card.pl); }} style={s.secondaryBtn} aria-label={tx("Listen")}>🔊</button>
               <button style={{...PLAIN_BTN,width:"auto",textAlign:"center",fontSize:14,color:"#a29780"}}>{t("fc.flip")}</button>
@@ -5661,7 +5300,7 @@ function ProgressScreen({ store, back, onReview }) {
   const streak = computeStreak(store.studyDays);
   const quizzes = (store.history || []).length;
   const avg = quizzes ? Math.round(store.history.reduce((a, h) => a + (h.total ? (h.score / h.total) * 100 : 0), 0) / quizzes) : null;
-  const saved = (store.bookmarks.rhymes || []).length + (store.bookmarks.sayings || []).length;
+  const saved = (store.bookmarks.rhymes || []).length + (store.bookmarks.sayings || []).length + (store.bookmarks.idioms || []).length;
   const Stat = ({ n, label, color }) => (
     <div style={{flex:1,minWidth:90,background:"rgba(255,240,200,0.03)",border:"1px solid #3a2a14",borderRadius:12,padding:"14px 10px",textAlign:"center"}}>
       <div style={{fontSize:26,fontWeight:"bold",color:color||"#f5c842"}}>{n}</div>
@@ -5757,7 +5396,7 @@ function MyStuffScreen({ store, back, navigate, onReview }) {
   const due = srsStats(store.srs, pool).due;
   const savedRhymes = rhymes.filter(r => (store.bookmarks.rhymes || []).includes(r.id));
   const all = store.allSayings || sayings;
-  const savedSayings = all.filter(syy => (store.bookmarks.sayings || []).includes(syy.id));
+  const savedSayings = all.filter(syy => !syy.custom && (store.bookmarks.sayings || []).includes(syy.id));
   const savedIdioms = idioms.filter(x => (store.bookmarks.idioms || []).includes(x.id));
   const custom = store.customSayings || [];
   const Row = ({ icon, title, sub, onClick, tag }) => (
@@ -5874,12 +5513,14 @@ function App() {
     setWrongLog(prev => { const u = {...prev, [qKey]:(prev[qKey]||0)+1}; LS.set("wrongLog", u); return u; });
   }, []);
 
+  const clearWrong = useCallback(() => { LS.set("wrongLog", {}); setWrongLog({}); }, []);
+
   const setWelcomePref = useCallback((val) => { setWelcomeEnabled(val); LS.set("showWelcome", val); }, []);
 
   const store = {
     bookmarks, history: historyLog, wrongLog,
     rhymeFilter, setRhymeFilter, sayingsSaved, setSayingsSaved,
-    toggleBookmark, addHistory, addWrong, isMobile,
+    toggleBookmark, addHistory, addWrong, clearWrong, isMobile,
     allSayings: [...customSayings, ...sayings], customSayings, deleteCustomSaying,
     srs, gradeCard, studyDays,
   };
@@ -5904,11 +5545,11 @@ function App() {
   else if (v === "idioms-quiz")    screen = <MixedQuizScreen store={store} back={back} initCats={{ sayings:false, idioms:true, jokes:false }}/>;
   else if (v === "quiz-pick")      screen = <QuizPickerScreen go={go} back={back}/>;
   else if (v === "mixed-quiz")     screen = <MixedQuizScreen store={store} back={back} initCats={current.cats}/>;
-  else if (v === "sayings-quiz")   screen = <SayingsQuizScreen back={back}/>;
+  else if (v === "sayings-quiz")   screen = <SayingsQuizScreen store={store} back={back}/>;
   else if (v === "jokes-cats")     screen = <JokesCategoriesScreen go={go} back={back}/>;
   else if (v === "jokes-list")     screen = <JokesListScreen category={current.category} jokeFilter={jokeFilter} setJokeFilter={setJokeFilter} go={go} back={back}/>;
   else if (v === "joke-detail")    screen = <JokeDetailScreen id={current.id} back={back}/>;
-  else if (v === "quiz")           screen = <QuizScreen isMobile={isMobile} onBack={back}/>;
+  else if (v === "quiz")           screen = <QuizScreen store={store} isMobile={isMobile} onBack={back}/>;
   else if (v === "settings")       screen = <SettingsScreen back={back} ai={ai} setAi={setAi} uiLang={uiLang} setUiLang={setUiLang}/>;
   else if (v === "saying-add")     screen = <AddSayingScreen back={back} ai={ai} onSave={addCustomSaying}/>;
   else if (v === "review")         screen = <ReviewScreen store={store} back={back}/>;
@@ -5958,7 +5599,9 @@ function App() {
 
 const NAV = {
   screen:{minHeight:"100vh",animation:"wzFade .22s ease both"},
-  bar:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,padding:"0 10px",height:52,boxSizing:"border-box",borderBottom:"1px solid #3a2a14",background:"rgba(26,18,8,0.96)",backdropFilter:"blur(8px)",position:"sticky",top:0,zIndex:20},
+  barWrap:{borderBottom:"1px solid #3a2a14",background:"rgba(26,18,8,0.96)",backdropFilter:"blur(8px)",position:"sticky",top:0,zIndex:20},
+  bar:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,padding:"0 10px",height:52,boxSizing:"border-box"},
+  speedRow:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,padding:"0 10px 6px",color:"#c8b890",fontSize:14},
   backBtn:{background:"transparent",border:"none",color:"#f5c842",fontFamily:"inherit",fontSize:18,cursor:"pointer",padding:"4px 6px",flexShrink:0,whiteSpace:"nowrap"},
   helpSmall:{width:30,height:30,borderRadius:30,border:"1px solid #5a4a20",background:"rgba(245,200,66,0.06)",color:"#f5c842",fontFamily:"inherit",fontSize:18,cursor:"pointer",flexShrink:0,padding:0},
   title:{flex:1,minWidth:0,margin:0,fontWeight:"normal",textAlign:"center",color:"#f5e6a0",fontStyle:"italic",fontSize:19,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"},
@@ -6061,6 +5704,7 @@ const s = {
   micBtn:{background:"rgba(245,200,66,0.08)",border:"1px solid #4a3520",borderRadius:6,fontSize:17,cursor:"pointer",padding:"4px 7px",lineHeight:1,flexShrink:0,marginTop:3,color:"#c0a040",transition:"all 0.15s"},
   micBtnLarge:{background:"rgba(245,200,66,0.12)",border:"1px solid #7a6020",borderRadius:10,fontSize:28,cursor:"pointer",padding:"14px 22px",lineHeight:1,color:"#f5c842",transition:"all 0.15s",minWidth:64,minHeight:54,display:"inline-flex",alignItems:"center",justifyContent:"center"},
   replayBtn:{background:"rgba(120,180,230,0.16)",border:"1px solid #5a7d96",borderRadius:16,fontSize:14,cursor:"pointer",padding:"6px 12px",lineHeight:1,flexShrink:0,color:"#bcd6ea",fontFamily:"inherit",transition:"all 0.15s",whiteSpace:"nowrap"},
+  listeningBar:{position:"fixed",left:"50%",bottom:14,transform:"translateX(-50%)",width:"max-content",maxWidth:"calc(100vw - 28px)",boxSizing:"border-box",zIndex:40,background:"#5a2424",border:"1px solid #cf6f6f",borderRadius:24,color:"#fff",fontFamily:"inherit",fontSize:16,lineHeight:1.3,padding:"10px 18px",cursor:"pointer"},
   micBtnActive:{background:"rgba(207,80,80,0.18)",borderColor:"#cf6f6f",color:"#e9a6a6",animation:"pulse 1.4s infinite"},
   micBtnError:{borderColor:"#cf6f6f",color:"#e9a6a6"},
   micError:{position:"absolute",top:"calc(100% + 4px)",left:"50%",transform:"translateX(-50%)",background:"rgba(80,30,30,0.95)",border:"1px solid #6a3a3a",borderRadius:6,padding:"5px 10px",fontSize:13,color:"#e0a0a0",whiteSpace:"nowrap",zIndex:50,pointerEvents:"none"},

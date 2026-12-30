@@ -22,6 +22,7 @@
       catch (e) { setTimeout(function () { window.__ttsEvent(id, 'error'); }, 10); }
     },
     cancel: function () { waiting = {}; try { AndroidTTS.stop(); } catch (e) {} },
+    get speaking() { return Object.keys(waiting).length > 0; },
     pause: function () {}, resume: function () {},
     getVoices: function () {
       try { return AndroidTTS.hasPolish() ? [{ lang: 'pl-PL', name: "The phone's Polish voice", voiceURI: 'phone-pl', localService: true }] : []; }
@@ -32,7 +33,7 @@
   };
   Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
 
-  // ── Listening: the phone's own speech screen opens and gives back what it heard ──
+  // ── Listening: the phone's speech service listens while the page stays in view, and gives back what it heard ──
   var listening = null;
   window.__heard = function (list) {
     var r = listening; listening = null; if (!r) return;
@@ -42,10 +43,16 @@
     }
     if (r.onend) r.onend();
   };
+  window.__notHeard = function (why) {
+    var r = listening; listening = null; if (!r) return;
+    if (r.onerror) r.onerror({ error: why });
+    if (r.onend) r.onend();
+  };
   window.SpeechRecognition = function () {};
   window.SpeechRecognition.prototype.start = function () {
+    if (listening) window.__heard([]);
     listening = this; if (this.onstart) this.onstart();
     AndroidSpeech.listen();
   };
-  window.SpeechRecognition.prototype.stop = function () {};
+  window.SpeechRecognition.prototype.stop = function () { if (listening === this) try { AndroidSpeech.stop(); } catch (e) {} };
 })();
