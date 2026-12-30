@@ -1,4 +1,1 @@
-# Keep JS interface methods if any are added later.
--keepclassmembers class * {
-    @android.webkit.JavascriptInterface <methods>;
-}
+# Nothing to keep: the app uses no reflection of its own.
