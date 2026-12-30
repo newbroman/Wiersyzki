@@ -123,7 +123,7 @@ private fun Meet(card: Card, left: Int, next: () -> Unit) {
         Quiet("$left " + app.t("review.left"))
         Text(app.t("say.new"), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         Asked(card, true)
-        Microphone(card.key, app.t(if (said == null) "say.it" else "say.again")) { heard -> answerTo(card, heard)?.let { said = it } }
+        Microphone(card.key, app.t(if (said == null) "say.it" else "say.again"), said?.right != true) { heard -> answerTo(card, heard)?.let { said = it } }
         said?.takeIf { app.ear.listening != card.key }?.let { Marked(it) }
         if (said?.right == true) BigButton(app.t("go.on"), next, Modifier.fillMaxWidth()) else SideButton(app.t("go.on"), next, Modifier.fillMaxWidth())
     }
@@ -150,7 +150,7 @@ private fun Recall(card: Card, left: Int, next: (Boolean, Boolean) -> Unit) {
         }
         val right = said?.right == true
         said?.takeIf { app.ear.listening != card.key }?.let { Marked(it) }
-        if (!right) Microphone(card.key, app.t(if (said == null) "say.it" else "say.again")) { heard ->
+        if (!right) Microphone(card.key, app.t(if (said == null) "say.it" else "say.again"), said?.right != true) { heard ->
             answerTo(card, heard)?.let {
                 if (said != null) helped = true // it has been shown and heard by now
                 said = it
