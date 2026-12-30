@@ -40,6 +40,8 @@ delete draft apps" once the app is public.
 - 30 Dec 2026, 07:54 UTC: the speaking practice "works well", but the first two exercises were the same as earlier that
   morning. They changed once a day; from 2.0.2 every round goes on to the next line and saying.
 - 30 Dec 2026, 08:12 UTC: yes to sending 2.0.2 to Internal testing.
+- 30 Dec 2026, 21:59 UTC: "lets take them through to production"; 22:03 UTC: declared the answers in `hq/PLAY.md` and said yes
+  to sending 2.0.2 to production, with the new store text.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
@@ -89,7 +91,8 @@ rating form is filled in, digital purchases are Yes. Store text and pictures: Ac
 Three repository secrets, set by Martin: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE_PASS`, `PLAY_SERVICE_ACCOUNT_JSON`.
 
 ## Not tested
-A real phone. 2.0 has been looked at in pictures of every screen at both phones' sizes, and updated from
+A payment, and TalkBack on a real phone. Martin tried 2.0.1 and 2.0.2 on a phone, 30 Dec 2026: both work well.
+2.0 was also looked at in pictures of every screen at both phones' sizes, and updated from
 1.14.1 on a virtual phone (branches `claude/kotlin-shots` and `claude/kotlin-phone`).
 
 ## Impeccable's audit of 2.0, 30 Dec 2026: 18 of 20
