@@ -1,0 +1,44 @@
+# Builds the app on its branch, runs its tests and puts pictures of the screens on the branch claude/kotlin-shots,
+# where they can be looked at. It publishes nothing.
+name: App tests and pictures
+on:
+  push:
+    branches: ['claude/kotlin-app']
+    paths: ['android/**', 'tools/**', '.github/workflows/kotlin-pictures.yml']
+permissions:
+  contents: write
+concurrency:
+  group: kotlin-pictures
+  cancel-in-progress: true
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/app-page/build.mjs
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: Build and test
+        working-directory: android
+        run: |
+          set -o pipefail
+          ./gradlew :app:testDebugUnitTest --continue --no-daemon 2>&1 | tee "$RUNNER_TEMP/log.txt"
+      - name: Keep the pictures
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/shots"
+          cp -r android/app/build/pictures/. "$RUNNER_TEMP/shots/" 2>/dev/null || true
+          grep -E "^e: |FAILED|error:|BUILD|tests completed|Error|at uk.newbroman" "$RUNNER_TEMP/log.txt" | head -200 > "$RUNNER_TEMP/shots/log.txt" || true
+          python3 - "$RUNNER_TEMP/shots" <<'PY'
+          import glob, sys, xml.etree.ElementTree as E
+          with open(sys.argv[1] + "/tests.txt", "w") as f:
+              for p in glob.glob("android/app/build/test-results/**/*.xml", recursive=True):
+                  for c in E.parse(p).getroot().iter("testcase"):
+                      for x in c.findall("failure"): f.write(c.get("name") + "\n" + "\n".join((x.text or "").split("\n")[:12]) + "\n\n")
+          PY
+          cd "$RUNNER_TEMP/shots" && git init -q -b claude/kotlin-shots && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Pictures of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/kotlin-shots

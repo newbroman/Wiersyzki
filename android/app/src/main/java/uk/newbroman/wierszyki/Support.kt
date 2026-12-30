@@ -3,6 +3,9 @@ package uk.newbroman.wierszyki
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClient.BillingResponseCode
 import com.android.billingclient.api.BillingClientStateListener
@@ -15,23 +18,31 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
-import org.json.JSONArray
-import org.json.JSONObject
+
+interface Supporter {
+    /** Whether this copy came from Google Play: only then can anything be paid. */
+    val fromPlay: Boolean
+    val levels: List<Level>
+    /** How the last payment went: empty, thanks, pending or failed, the end of a text's key. */
+    val said: String
+    fun refresh()
+    fun buy(id: String)
+}
+
+data class Level(val id: String, val name: String, val price: String)
 
 /**
  * The supporter payments, as in Polski (Martin, 29 Dec 2026). One-off, unlocking nothing, and consumed at once so
- * that they can be made again. Only a copy installed from Google Play ever contacts Play. [show] is given the levels and
- * how the last payment went, as JSON for the page. Call everything here on the main thread.
+ * that they can be made again. Only a copy installed from Google Play ever contacts Play. Call everything here on
+ * the main thread.
  */
-class Support(
-    private val activity: Activity,
-    private val fromPlay: Boolean,
-    private val show: (String) -> Unit
-) : PurchasesUpdatedListener {
+class Support(private val activity: Activity, override val fromPlay: Boolean) : Supporter, PurchasesUpdatedListener {
+
+    override var levels by mutableStateOf(emptyList<Level>()); private set
+    override var said by mutableStateOf(""); private set
 
     private val main = Handler(Looper.getMainLooper())
     private var products = emptyMap<String, ProductDetails>()
-    private var said = ""
     private var connecting = false
     private var started = false
     private val client by lazy {
@@ -43,7 +54,7 @@ class Support(
     }
 
     /** Fetches the levels, and finishes any payment that went through while the app was closed. */
-    fun refresh() {
+    override fun refresh() {
         if (!fromPlay || connecting) return
         if (client.isReady) { query(); return }
         connecting = true
@@ -55,7 +66,7 @@ class Support(
         })
     }
 
-    fun buy(id: String) {
+    override fun buy(id: String) {
         val product = products[id] ?: return
         said = ""
         val item = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(product).build()
@@ -64,7 +75,6 @@ class Support(
                 activity, BillingFlowParams.newBuilder().setProductDetailsParamsList(listOf(item)).build()
             )
         )
-        tell()
     }
 
     fun close() { if (started) client.endConnection() }
@@ -79,7 +89,10 @@ class Support(
         ) { result, found ->
             if (result.responseCode == BillingResponseCode.OK) main.post {
                 products = found.productDetailsList.associateBy { it.productId }
-                tell()
+                levels = IDS.mapNotNull { id ->
+                    val product = products[id] ?: return@mapNotNull null
+                    product.oneTimePurchaseOfferDetails?.let { Level(id, product.name, it.formattedPrice) }
+                }
             }
         }
         client.queryPurchasesAsync(
@@ -91,7 +104,7 @@ class Support(
 
     override fun onPurchasesUpdated(result: BillingResult, bought: MutableList<Purchase>?) {
         main.post {
-            if (result.responseCode == BillingResponseCode.OK) finish(bought.orEmpty()) else { told(result); tell() }
+            if (result.responseCode == BillingResponseCode.OK) finish(bought.orEmpty()) else told(result)
         }
     }
 
@@ -114,17 +127,6 @@ class Support(
             Purchase.PurchaseState.PENDING -> if (said != "thanks") said = "pending"
             else -> {}
         }
-        tell()
-    }
-
-    private fun tell() {
-        val levels = JSONArray()
-        for (id in IDS) {
-            val product = products[id] ?: continue
-            val price = product.oneTimePurchaseOfferDetails?.formattedPrice ?: continue
-            levels.put(JSONObject().put("id", id).put("name", product.name).put("price", price))
-        }
-        show(JSONObject().put("levels", levels).put("said", said).toString())
     }
 
     companion object {
