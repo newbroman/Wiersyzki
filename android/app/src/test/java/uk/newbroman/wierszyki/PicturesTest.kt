@@ -61,6 +61,7 @@ class PicturesTest(private val shot: Shot) {
         override fun play(name: String, items: List<Say>, voice: String?) {}
         override fun stop() {}
         override fun refresh() {}
+        override fun look() {}
     }
     private object Deaf : Listener {
         override val listening: String? = null

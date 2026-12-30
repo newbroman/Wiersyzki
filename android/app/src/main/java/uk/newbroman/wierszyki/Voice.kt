@@ -32,7 +32,10 @@ interface Speaker {
     /** Says the items one after another. Asked again for what it is saying, it stops. */
     fun play(name: String, items: List<Say>, voice: String? = null)
     fun stop()
+    /** Starts the engine again: a voice that was just installed is found only then. */
     fun refresh()
+    /** Asks the engine again which voices it has. Just after its first start it does not know them all. */
+    fun look()
 }
 
 fun Speaker.say(tag: String, text: String) = play(tag, listOf(Say(tag, text)))
@@ -62,7 +65,6 @@ class PhoneVoice(
 
     init { refresh() }
 
-    /** Starts the engine again: a voice that was just installed is found only then. */
     override fun refresh() {
         stop()
         engine?.shutdown()
@@ -80,6 +82,11 @@ class PhoneVoice(
             override fun onError(id: String, code: Int) { on(id) { failed(it) } }
         })
         hasPolish = try { tts.isLanguageAvailable(POLISH) >= TextToSpeech.LANG_AVAILABLE } catch (e: Exception) { false }
+        look()
+    }
+
+    override fun look() {
+        val tts = engine ?: return
         known = try { tts.voices.orEmpty().filter { isPolish(it) }.associateBy { it.name } } catch (e: Exception) { emptyMap() }
         voices = choose(known.values.map { Found(it.name, it.isNetworkConnectionRequired, it.quality) })
     }

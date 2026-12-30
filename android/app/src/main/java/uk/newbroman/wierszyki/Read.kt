@@ -32,6 +32,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.SecondaryScrollableTabRow
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Tab
 import androidx.compose.ui.text.font.FontStyle
 
@@ -59,6 +61,9 @@ fun RhymeEntry(r: Rhyme) {
         trail = if (r.id in app.store.rhymes) ({ Sign(R.drawable.ic_star_fill, app.t("mystuff.saved"), MaterialTheme.colorScheme.primary) }) else null)
 }
 
+/** The title, the tabs, the speed, the two buttons and the hint stand above the first line. */
+private const val ABOVE_LINES = 5
+
 private val TABS = listOf("Rhyme", "Vocab", "Grammar", "Practice", "Quiz")
 
 @Composable
@@ -68,21 +73,21 @@ fun RhymeScreen(r: Rhyme) {
     var translated by rememberSaveable { mutableStateOf(true) }
     var round by rememberSaveable { mutableIntStateOf(0) }
     val whole = "r${r.id}"
-    Page {
+    val place = rememberLazyListState()
+    // While the whole rhyme is read out, the page follows it
+    val lit = app.voice.spot?.tag?.takeIf { tab == 0 && app.voice.saying?.startsWith(whole) == true && app.voice.saying != it }
+    LaunchedEffect(lit) {
+        val i = r.lines.indexOfFirst { it.key == lit }
+        if (i >= 0) place.animateScrollToItem(ABOVE_LINES + i, -place.layoutInfo.viewportSize.height / 3)
+    }
+    Page(place) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Emoji(r.emoji)
                     Text(r.title, Modifier.semantics { heading() }, style = PolishBig)
                 }
-                Text(r.titleMeans, style = MaterialTheme.typography.bodyLarge)
-                Quiet(
-                    listOf(
-                        app.x(r.difficulty),
-                        if (r.verified) listOf(r.author, r.era).filter { it.isNotEmpty() }.joinToString(" · ") else "",
-                        if (r.origin.isNotEmpty()) app.t("rhyme.origin.${r.origin}") else ""
-                    ).filter { it.isNotEmpty() }.joinToString(" · ")
-                )
+                Text(r.titleMeans + " · " + app.x(r.difficulty), style = MaterialTheme.typography.bodyLarge)
             }
         }
         stickyHeader {
@@ -96,10 +101,9 @@ fun RhymeScreen(r: Rhyme) {
             0 -> {
                 item { SpeedRow() }
                 item {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ListenButton(whole, r.lines.map { Say(it.key, it.pl) }, Modifier.fillMaxWidth(), app.x("Listen to all"))
-                        ListenButton("$whole/slow", handsFree(r.lines), Modifier.fillMaxWidth(), app.t("auto.play"), R.drawable.ic_play)
-                        Quiet(app.t("auto.b"))
+                    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                        ListenButton(whole, r.lines.map { Say(it.key, it.pl) }, Modifier.weight(1f), app.x("Listen to all"))
+                        ListenButton("$whole/slow", handsFree(r.lines), Modifier.weight(1f), app.t("auto.play"), R.drawable.ic_play)
                     }
                 }
                 item {
@@ -117,7 +121,14 @@ fun RhymeScreen(r: Rhyme) {
                         ListenIcon(l.key, l.pl)
                     }
                 }
-                if (r.verified && r.culture.isNotEmpty()) item { Panel { Text(r.culture) } }
+                item { Quiet(app.t("auto.play") + ": " + app.t("auto.b")) }
+                if (r.verified) item {
+                    Panel {
+                        Text(listOf(r.author, r.era).filter { it.isNotEmpty() }.joinToString(" · "))
+                        if (r.culture.isNotEmpty()) Text(r.culture)
+                    }
+                }
+                if (r.origin.isNotEmpty()) item { Panel { Text(app.t("rhyme.origin.${r.origin}")) } }
                 if (r.source.isNotEmpty() && r.verified) item { SourceLink(r.source) }
             }
             1 -> items(r.words, { it.key }) { w -> WordRow(w, r.title) }
@@ -240,7 +251,14 @@ fun SayingScreen(s: Saying) {
             Drill("$tag/say", parts(s.pl).map { it to "" }, s.pl, app.x("Part"), app.x(if (idiom) "Whole idiom" else "Whole saying"))
         }
         if (s.source.isNotEmpty() && s.verified) item { SourceLink(s.source) }
-        if (s.own) item { QuietButton(app.t("common.delete"), { app.nav.back(); app.store.removeSaying(s.id) }, icon = R.drawable.ic_delete) }
+        if (s.own) item {
+            var sure by remember { mutableStateOf(false) }
+            QuietButton(app.t("common.delete"), { sure = true }, icon = R.drawable.ic_delete)
+            if (sure) AlertDialog(
+                { sure = false }, { QuietButton(app.t("common.delete"), { sure = false; app.nav.back(); app.store.removeSaying(s.id) }) },
+                dismissButton = { QuietButton(app.t("common.cancel"), { sure = false }) }, title = { Text(s.pl) }
+            )
+        }
     }
 }
 

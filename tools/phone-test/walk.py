@@ -8,8 +8,8 @@ OLD, NEW, OUT = sys.argv[1:4]
 APP = "uk.newbroman.wierszyki"
 bad = []
 
-def adb(*a, raw=False):
-    r = subprocess.run(["adb", *a], capture_output=True, timeout=120)
+def adb(*a, raw=False, wait=120):
+    r = subprocess.run(["adb", *a], capture_output=True, timeout=wait)
     return r.stdout if raw else (r.stdout + r.stderr).decode(errors="replace")
 
 def nodes():
@@ -39,7 +39,12 @@ def expect(what, *texts):
         print("ok  " if ok else "FAIL", what, "-", t)
         if not ok: bad.append(f"{what}: {t}; seen: {seen[:40]}")
 
-def start(): adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity"); time.sleep(6)
+def start():
+    try: print("start", re.findall(r"TotalTime: \d+", adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity", wait=40)))
+    except subprocess.TimeoutExpired:
+        shot("hang"); bad.append("the app did not start in 40 s")
+        open(f"{OUT}/hang.txt", "w").write(adb("shell", "dumpsys", "activity", "activities")[-8000:] + adb("logcat", "-d", "-t", "1500"))
+    time.sleep(6)
 
 print(adb("install", "-r", OLD)); start(); time.sleep(8); shot("0-old")
 adb("shell", "input", "keyevent", "HOME"); time.sleep(3); adb("shell", "am", "force-stop", APP)
@@ -57,7 +62,9 @@ tap("Deutsch"); tap("Cymraeg"); time.sleep(4); shot("7-welsh"); expect("the lang
 adb("shell", "am", "force-stop", APP); start(); shot("8-again"); expect("the language and items stay", "Hafan")
 tap("Fy mhethau"); expect("items stay", "Idzie rak")
 adb("shell", "settings", "put", "system", "accelerometer_rotation", "0"); adb("shell", "settings", "put", "system", "user_rotation", "1"); time.sleep(3); shot("9-turned")
-adb("shell", "settings", "put", "system", "user_rotation", "0")
+adb("shell", "settings", "put", "system", "user_rotation", "0"); time.sleep(4)
+for night in ("yes", "no"):
+    adb("shell", "cmd", "uimode", "night", night); time.sleep(3)
 adb("shell", "pm", "clear", APP); start(); shot("10-fresh"); expect("a new learner sees the welcome", "Get started")
 log = adb("logcat", "-d", "-v", "brief")
 open(f"{OUT}/log.txt", "w").write("\n".join(l for l in log.splitlines() if re.search(r"AndroidRuntime|wierszyki|TextToSpeech", l))[-20000:])

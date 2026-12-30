@@ -35,6 +35,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.RadioButton
 import androidx.compose.ui.semantics.Role
+import kotlinx.coroutines.delay
 
 /* Settings, help, the welcome and the supporter page. */
 
@@ -100,6 +101,7 @@ fun VoiceChoice() {
     val app = LocalApp.current
     val voices = app.voice.voices
     val sample = app.t("voice.sample")
+    LaunchedEffect(Unit) { repeat(4) { app.voice.look(); delay(1500) } }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         when {
             app.voice.hasPolish == false -> {
