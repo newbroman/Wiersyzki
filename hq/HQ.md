@@ -7,8 +7,7 @@ the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki
 | Where | Version |
 |---|---|
 | Web page, https://newbroman.github.io/Wiersyzki/ | 1.14.1 |
-| Android | 1.14.1 (code 3), on Internal testing since 30 Dec 2026, 00:21 UTC |
-| Android, native Kotlin | 2.0, branch `claude/kotlin-app` |
+| Android, native Kotlin | 2.0 (code 4), sent to Internal testing 30 Dec 2026; 1.14.1 (code 3) before it |
 
 Play id, now permanent: `uk.newbroman.wierszyki`. Join link for the internal tester:
 https://play.google.com/apps/internaltest/4700730593311969587 . Until Google has reviewed the app, Play shows it as
@@ -85,6 +84,14 @@ Three repository secrets, set by Martin: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE
 ## Not tested
 A real phone. 2.0 has been looked at in pictures of every screen at both phones' sizes, and updated from
 1.14.1 on a virtual phone (branches `claude/kotlin-shots` and `claude/kotlin-phone`).
+
+## Impeccable's audit of 2.0, 30 Dec 2026: 18 of 20
+Scored by Claude with Impeccable's audit, from pictures of every screen and the virtual phone; 1.14.1 had 13.
+- Accessibility 4: every main colour pair passes 4.5 to 1 in both themes; buttons 48 dp; screens read at letters twice the size.
+- Performance 4: native, no web view (one is opened once, to read the old saved items).
+- Adapting to the device 3: turns, and holds together on a tablet, but in one column.
+- Themes 4: light, dark or as the phone. Dynamic colour is left out on purpose, to keep the app's own look.
+- Patterns to avoid 3: many screens are still lists of similar cards.
 
 ## The two reviews, 1.14.1
 - Our score with Impeccable's audit: 9 of 20 before, 13 of 20 after. What holds it back is the missing light theme, with
