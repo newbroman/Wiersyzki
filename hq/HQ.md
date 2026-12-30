@@ -37,6 +37,8 @@ delete draft apps" once the app is public.
   a question of honesty. Built in 2.0.1: a new card is heard and repeated first; after that the meaning is shown, the
   learner says the Polish, and the app marks it. Without a microphone the learner looks at the answer and marks it.
 - 30 Dec 2026, 07:41 UTC: yes to sending 2.0.1 to Internal testing.
+- 30 Dec 2026, 07:54 UTC: the speaking practice "works well", but the first two exercises were the same as earlier that
+  morning. They changed once a day; from 2.0.2 every round goes on to the next line and saying.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is

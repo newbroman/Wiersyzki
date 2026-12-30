@@ -72,10 +72,15 @@ fun TodayScreen() {
     val app = LocalApp.current
     val day = LocalDate.now()
     var step by rememberSaveable { mutableIntStateOf(0) }
-    val (rhyme, line) = remember { app.content.rhymes.flatMap { r -> r.lines.distinctBy { it.pl }.map { r to it } }.ofDay(day) }
-    val saying = remember { app.content.sayings.ofDay(day) }
+    // Every round has a new line and saying, also on the same day. A round that was left goes on; a finished one starts anew
+    var lineAt by rememberSaveable { mutableIntStateOf(app.store.lessonLine) }
+    var sayingAt by rememberSaveable { mutableIntStateOf(app.store.lessonSaying) }
+    remember { if (step >= STEPS) { step = 0; lineAt = app.store.lessonLine; sayingAt = app.store.lessonSaying } }
+    val (rhyme, line) = remember { lessonLines(app.content.rhymes).turn(lineAt) }
+    val saying = remember { app.content.sayings.turn(sayingAt) }
     fun next() {
         app.voice.stop(); app.ear.cancel()
+        when (step) { 0 -> app.store.lessonReached(lineAt + 1, sayingAt); 1 -> app.store.lessonReached(lineAt + 1, sayingAt + 1) }
         step++
         if (step == STEPS) app.store.finishLesson()
     }

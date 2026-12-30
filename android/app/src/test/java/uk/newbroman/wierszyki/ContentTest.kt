@@ -59,6 +59,9 @@ class ContentTest {
             if (q.by == Ask.GAP) assertEquals(q.toString(), 2, q.polish.split(GAP).size)
         }
         assertEquals(10, gapQuestions(c.rhymes).size)
+        val lines = lessonLines(c.rhymes)
+        assertEquals("the first fourteen come from fourteen rhymes", 14, lines.take(14).map { it.first.id }.toSet().size)
+        assertEquals(c.rhymes.sumOf { r -> r.lines.map { it.pl }.toSet().size }, lines.size)
     }
 
     /** What 1.14.1 kept, in its own form, is all still there, and goes into a backup that the web page can open. */
@@ -77,10 +80,10 @@ class ContentTest {
             assertEquals(Box(2, 1767052800000), st.boxes["v:102:0"]); assertEquals(0.6f, st.speed); assertEquals(2, st.wrong["102-1"])
             assertTrue(st.welcomed)
         }
-        s.flipSaying("102"); s.gradeCard("s:102", true); s.addWord(OwnWord("kot", "d.kot", "cat", "")); s.chooseVoice("x"); s.chooseLook(Look.DARK)
+        s.flipSaying("102"); s.gradeCard("s:102", true); s.addWord(OwnWord("kot", "d.kot", "cat", "")); s.chooseVoice("x"); s.chooseLook(Look.DARK); s.lessonReached(3, 2)
         val copy = Store(MapShelf())
         assertEquals("de", copy.restore(s.backup("2.0", "de")))
-        assertEquals(s.sayings, copy.sayings); assertEquals(s.boxes, copy.boxes); assertEquals(s.ownWords, copy.ownWords); assertEquals(Look.DARK, copy.look)
+        assertEquals(s.sayings, copy.sayings); assertEquals(s.boxes, copy.boxes); assertEquals(s.ownWords, copy.ownWords); assertEquals(Look.DARK, copy.look); assertEquals(3 to 2, copy.lessonLine to copy.lessonSaying)
         assertTrue(shelf.map.getValue("bookmarks"), """[101,"c5",102]""" in shelf.map.getValue("bookmarks"))
         assertEquals(null, copy.restore("{}")); assertEquals(null, copy.restore("not json"))
     }

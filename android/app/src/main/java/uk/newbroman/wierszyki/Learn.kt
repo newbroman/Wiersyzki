@@ -247,8 +247,14 @@ fun gapQuestions(rhymes: List<Rhyme>, most: Int = 10): List<Question> =
     rhymes.flatMap { r -> r.lines.indices.map { r to it } }.shuffled().asSequence()
         .distinctBy { (r, i) -> r.lines[i].pl }.mapNotNull { (r, i) -> gapQuestion(r, i) }.take(most).toList()
 
-/** A line of the day and a saying of the day: the next one each day, starting again after the last. */
-fun <T> List<T>.ofDay(day: LocalDate): T = this[Math.floorMod(day.toEpochDay(), size.toLong()).toInt()]
+/** The lines in the order the daily lesson takes them: one from each rhyme in turn, each line once. */
+fun lessonLines(rhymes: List<Rhyme>): List<Pair<Rhyme, Line>> {
+    val lines = rhymes.map { r -> r.lines.distinctBy { it.pl }.map { r to it } }
+    return (0 until (lines.maxOfOrNull { it.size } ?: 0)).flatMap { i -> lines.mapNotNull { it.getOrNull(i) } }
+}
+
+/** The next one each time, starting again after the last. */
+fun <T> List<T>.turn(n: Int): T = this[Math.floorMod(n, size)]
 
 // ── Speech in pieces ─────────────────────────────────────────────────────
 

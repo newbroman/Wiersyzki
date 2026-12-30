@@ -56,7 +56,7 @@ class PicturesTest(private val shot: Shot) {
 
     @get:Rule val rule = createComposeRule()
 
-    private class Quietly(override val spot: Spot?) : Speaker {
+    class Quietly(override val spot: Spot?) : Speaker {
         override val saying: String? = spot?.tag
         override val hasPolish = true
         override val voices = listOf(PolishVoice("a", 1, false), PolishVoice("b", 2, false), PolishVoice("c", 3, true))
@@ -68,21 +68,21 @@ class PicturesTest(private val shot: Shot) {
     private class Hears(val said: String) : Listener by Deaf {
         override fun listen(name: String, heard: (List<String>) -> Unit) = heard(listOf(said))
     }
-    private object Deaf : Listener {
+    object Deaf : Listener {
         override val listening: String? = null
         override val trouble: Pair<String, String>? = null
         override fun listen(name: String, heard: (List<String>) -> Unit) {}
         override fun finish() {}
         override fun cancel() {}
     }
-    private object Shop : Supporter {
+    object Shop : Supporter {
         override val fromPlay = true
         override val levels = listOf(Level("a", "Supporter", "£1.99"), Level("b", "Good friend", "£4.99"), Level("c", "Patron", "£9.99"))
         override val said = "thanks"
         override fun refresh() {}
         override fun buy(id: String) {}
     }
-    private object Hand : Phone {
+    object Hand : Phone {
         override val version = "2.0 (4)"
         override fun open(url: String) {}
         override fun openStorePage() {}
