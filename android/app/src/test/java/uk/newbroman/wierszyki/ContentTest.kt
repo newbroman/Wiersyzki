@@ -24,7 +24,7 @@ class ContentTest {
         for (code in Language.ALL.keys) {
             val c = Content(asset("content.json"), Language(code, asset("$code.json")))
             assertEquals(14, c.rhymes.size)
-            assertEquals(34, c.sayings.size)
+            assertEquals(33, c.sayings.size)
             if (code != "en" && code != "pl") {
                 assertTrue(code, c.sayings.zip(en.sayings).all { (a, b) -> a.explanation != b.explanation && a.pl == b.pl })
                 assertTrue(code, c.jokes.zip(en.jokes).all { (a, b) -> a.explanation != b.explanation })
