@@ -239,10 +239,10 @@ fun ListenIcon(name: String, items: List<Say>, about: String = "") {
 fun ListenIcon(tag: String, text: String) = ListenIcon(tag, listOf(Say(tag, text)), text)
 
 @Composable
-fun ListenButton(name: String, items: List<Say>, modifier: Modifier = Modifier, text: String = LocalApp.current.x("Listen"), icon: Int = R.drawable.ic_listen) {
+fun ListenButton(name: String, items: List<Say>, modifier: Modifier = Modifier, text: String = LocalApp.current.x("Listen"), icon: Int = R.drawable.ic_listen, also: () -> Unit = {}) {
     val app = LocalApp.current
     val on = app.voice.saying == name
-    val go = { app.ear.cancel(); app.voice.play(name, items) }
+    val go = { also(); app.ear.cancel(); app.voice.play(name, items) }
     if (on) BigButton(app.t("auto.stop"), go, modifier, R.drawable.ic_stop) else SideButton(text, go, modifier, icon)
 }
 
@@ -289,12 +289,15 @@ fun SayIt(name: String, expected: String, attempt: Attempt?, onAttempt: (Attempt
 }
 
 @Composable
-fun Microphone(name: String, text: String, onHeard: (List<String>) -> Unit) {
+fun Microphone(name: String, text: String, main: Boolean = false, onHeard: (List<String>) -> Unit) {
     val app = LocalApp.current
     val on = app.ear.listening == name
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
         if (on) BigButton(app.x("Listening… Tap here when you have finished."), { app.ear.finish() }, icon = R.drawable.ic_stop)
-        else SideButton(text, { app.voice.stop(); app.ear.listen(name, onHeard) }, icon = R.drawable.ic_mic)
+        else {
+            val go = { app.voice.stop(); app.ear.listen(name, onHeard) }
+            if (main) BigButton(text, go, Modifier.fillMaxWidth(), R.drawable.ic_mic) else SideButton(text, go, icon = R.drawable.ic_mic)
+        }
         app.ear.trouble?.takeIf { it.first == name && !on }?.let {
             Text(app.x(it.second), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
         }

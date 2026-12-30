@@ -122,7 +122,7 @@ class Store(private val shelf: Shelf) {
         JSONObject().put("pl", w.pl).put("key", w.key).put("means", w.means).put("line", w.inLine)
     })
 
-    fun gradeCard(key: String, known: Boolean) { boxes = boxes + (key to grade(boxes[key], known, System.currentTimeMillis())); putBoxes(); studied() }
+    fun gradeCard(key: String, known: Boolean, helped: Boolean = false) { boxes = boxes + (key to grade(boxes[key], known, System.currentTimeMillis(), helped)); putBoxes(); studied() }
     private fun forget(key: String) { if (key in boxes) { boxes = boxes - key; putBoxes() } }
     private fun putBoxes() = put("srs", JSONObject().apply { boxes.forEach { (k, b) -> put(k, JSONObject().put("box", b.box).put("due", b.due)) } })
 

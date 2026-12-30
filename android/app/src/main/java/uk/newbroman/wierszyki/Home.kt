@@ -101,7 +101,13 @@ fun TodayScreen() {
                 }
             }
             1 -> item(key = "saying") { Quiz({ listOf(meaningQuestion(saying, app.content.sayings)) }, { _, _ -> next() }, null) }
-            2 -> item(key = "cards") { Review({ dueCards(app.cards, app.store.boxes, System.currentTimeMillis(), 5).take(8) }, { next() }, null) }
+            2 -> item(key = "cards") {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Quiet(app.t("say.why"))
+                    Review({ dueCards(app.cards, app.store.boxes, System.currentTimeMillis(), 3).take(6) }, { next() }, null)
+                    SpeedRow()
+                }
+            }
             3 -> item(key = "gap") { Quiz({ gapQuestions(app.content.rhymes, 1) }, { _, _ -> next() }, null) }
             else -> item {
                 Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {

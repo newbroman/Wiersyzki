@@ -23,7 +23,7 @@ import java.time.LocalDate
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35])
 class PicturesTest(private val shot: Shot) {
-    data class Shot(val name: String, val pages: List<String>, val size: String = SMALL, val lang: String = "en", val dark: Boolean = false, val fresh: Boolean = false, val font: Float = 1.15f, val press: String = "") {
+    data class Shot(val name: String, val pages: List<String>, val size: String = SMALL, val lang: String = "en", val dark: Boolean = false, val fresh: Boolean = false, val font: Float = 1.15f, val press: String = "", val said: String? = null) {
         override fun toString() = name
     }
 
@@ -49,6 +49,8 @@ class PicturesTest(private val shot: Shot) {
             listOf("home", "rhyme/102", "saying/101", "quiz/gap", "cards").mapIndexed { i, it -> Shot("store-${i + 1}", stack(it), STORE, font = 1f) } +
             listOf(Shot("store-6", stack("rhyme/102"), STORE, dark = true, font = 1f), Shot("store-7", stack("joke/100"), STORE, dark = true, font = 1f, press = "Show punchline")) +
             listOf(Shot("welcome", listOf("home"), fresh = true), Shot("welcome-dark-ja", listOf("home"), DOOGEE, "ja", true, true), Shot("card-open", stack("cards"), press = "Show answer"),
+                Shot("card-right", stack("cards"), press = "Say it in Polish", said = "rak"), Shot("card-wrong", stack("cards"), press = "Say it in Polish", said = "tak jest"),
+                Shot("card-wrong-dark-de", stack("cards"), DOOGEE, "de", true, press = "Auf Polnisch sagen", said = "tak jest"), Shot("card-new", stack("cards"), fresh = true, press = "new"),
                 Shot("joke-told", stack("joke/100"), press = "Show punchline"), Shot("word", emptyList()), Shot("word-dark", emptyList(), DOOGEE, "de", true), Shot("verdict", emptyList(), press = "verdict"))
     }
 
@@ -62,6 +64,9 @@ class PicturesTest(private val shot: Shot) {
         override fun stop() {}
         override fun refresh() {}
         override fun look() {}
+    }
+    private class Hears(val said: String) : Listener by Deaf {
+        override fun listen(name: String, heard: (List<String>) -> Unit) = heard(listOf(said))
     }
     private object Deaf : Listener {
         override val listening: String? = null
@@ -92,7 +97,9 @@ class PicturesTest(private val shot: Shot) {
         RuntimeEnvironment.setFontScale(shot.font)
         val language = Language(shot.lang, asset("${shot.lang}.json"))
         val content = Content(asset("content.json"), language)
-        val store = Store(MapShelf())
+        val new = shot.press == "new"
+        val store = Store(MapShelf(if (new) mutableMapOf() else mutableMapOf("srs" to """{"v:102:1":{"box":1,"due":0}}""")))
+        if (new) store.markWelcomed()
         store.chooseLook(if (shot.dark) Look.DARK else Look.LIGHT)
         if (!shot.fresh) {
             store.markWelcomed()
@@ -101,7 +108,7 @@ class PicturesTest(private val shot: Shot) {
         }
         val voice = Quietly(Spot("r102.l0", 6, 9))
         rule.setContent {
-            if (shot.pages.isNotEmpty()) Wierszyki(content, language, store, voice, Deaf, Shop, Hand, SnackbarHostState(), shot.pages)
+            if (shot.pages.isNotEmpty()) Wierszyki(content, language, store, voice, shot.said?.let { Hears(it) } ?: Deaf, Shop, Hand, SnackbarHostState(), shot.pages)
             else WierszykiTheme(shot.dark) {
                 CompositionLocalProvider(LocalApp provides App(content, language, store, voice, Deaf, Shop, Hand, Nav(listOf("home")) {}) {}) {
                     Surface {
@@ -111,7 +118,7 @@ class PicturesTest(private val shot: Shot) {
                 }
             }
         }
-        if (shot.press.isNotEmpty() && shot.press != "verdict") { rule.onAllNodesWithText(shot.press)[0].performScrollTo().performClick(); rule.waitForIdle() }
+        if (shot.press.isNotEmpty() && shot.press !in setOf("verdict", "new")) { rule.onAllNodesWithText(shot.press)[0].performScrollTo().performClick(); rule.waitForIdle() }
         rule.onRoot().captureRoboImage("build/pictures/${shot.name}.png")
     }
 }

@@ -38,6 +38,36 @@ class LearnTest {
         assertEquals(Box(0, 60_000), grade(box, false, 0))
     }
 
+    @Test fun cardsAreAskedByTheirMeaning() {
+        assertEquals("climbed/crept up", cueOf("climbed/crept up (past, masc. sing., perfective 'wleźć')"))
+        assertEquals("little fence", cueOf("little fence (diminutive of 'płot'); 'na płotek' = onto the fence (accusative of motion)"))
+        assertEquals("(old)", cueOf("(old)"))
+        assertEquals("Wlazł kotek na $GAP i mruga,", lineWithGap("płotek", listOf("x", "Wlazł kotek na płotek i mruga,")))
+        assertEquals("$GAP się", lineWithGap("ogród / śpi", listOf("Śpi się")))
+        assertEquals("", lineWithGap("rak", listOf("Raki")))
+    }
+
+    @Test fun theAppMarksWhatWasSaid() {
+        val garden = Card("a", "ogród / ogrodzie", "garden", "", CardKind.WORD)
+        assertTrue(answerTo(garden, listOf("w ogrodzie"))!!.right)
+        assertTrue(answerTo(garden, listOf("las", "ogrod"))!!.right)
+        assertFalse(answerTo(garden, listOf("las"))!!.right)
+        val saying = Card("s", "Gość w dom, Bóg w dom.", "", "", CardKind.SAYING)
+        assertTrue(answerTo(saying, listOf("gość w dom bóg w dom"))!!.right)
+        assertFalse(answerTo(saying, listOf("gość w dom"))!!.right)
+    }
+
+    @Test fun aNewCardIsHeardFirstAndAMissedOneComesBackOnce() {
+        val (a, b) = listOf("a", "b").map { Card(it, it, it, "", CardKind.WORD) }
+        var t = turns(listOf(a, b), mapOf("b" to Box(2, 0)))
+        assertEquals(listOf(Turn(a, true), Turn(b, false)), t)
+        t = afterTurn(t, true); assertEquals(listOf(Turn(b, false), Turn(a, false)), t)
+        t = afterTurn(t, false); assertEquals(listOf(Turn(a, false), Turn(b, false, true)), t)
+        t = afterTurn(t, true); assertEquals(listOf(Turn(b, false, true)), t)
+        assertTrue(afterTurn(t, false).isEmpty())
+        assertEquals(Box(1, 86_400_000L), grade(Box(4, 0), true, 0, helped = true))
+    }
+
     @Test fun streakWaitsForToday() {
         val t = LocalDate.of(2026, 12, 30)
         assertEquals(2, streak(listOf("2026-12-28", "2026-12-29"), t))

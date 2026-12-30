@@ -31,7 +31,9 @@ class ContentTest {
             }
             val cards = cardPool(c, c.sayings, emptyList())
             assertEquals(cards.size, cards.map { it.key }.toSet().size)
-            assertTrue(cards.all { it.pl.isNotBlank() && it.means.isNotBlank() })
+            assertTrue(cards.all { it.pl.isNotBlank() && it.means.isNotBlank() && it.cue.isNotBlank() })
+            val given = cards.filter { c -> c.kind == CardKind.WORD && forms(c.pl).any { it.length > 2 && Regex("(?<!\\p{L})" + Regex.escape(fold(it)) + "(?!\\p{L})").containsMatchIn(fold(c.cue)) } }
+            assertEquals("$code: the question gives the answer away", emptyList<String>(), given.map { it.pl + ": " + it.cue })
         }
     }
 

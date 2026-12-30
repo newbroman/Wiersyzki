@@ -33,6 +33,9 @@ delete draft apps" once the app is public.
 - 30 Dec 2026, 00:21 UTC: "Let's apply all your ideas ... When ready, convert to Kotlin and then push to play." Working
   reading: Internal testing, not public; the web page stays as it is.
 - 30 Dec 2026, 00:24 UTC: leave the Polish speaker's recordings out for now. Offer a choice of Polish voices.
+- 30 Dec 2026, 01:54 UTC: the flashcards in the five minutes should be word practice where the app checks what you say, not
+  a question of honesty. Built in 2.0.1: a new card is heard and repeated first; after that the meaning is shown, the
+  learner says the Polish, and the app marks it. Without a microphone the learner looks at the answer and marks it.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is

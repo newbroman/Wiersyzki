@@ -3,7 +3,7 @@
 name: App tests and pictures
 on:
   push:
-    branches: ['claude/kotlin-app']
+    branches: ['claude/**', '!claude/kotlin-shots', '!claude/kotlin-phone']
     paths: ['android/**', 'tools/**', '.github/workflows/kotlin-pictures.yml']
 permissions:
   contents: write
