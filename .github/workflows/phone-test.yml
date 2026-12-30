@@ -3,7 +3,7 @@
 name: Update on a virtual phone
 on:
   push:
-    branches: ['claude/kotlin-app']
+    branches: ['claude/**', '!claude/kotlin-shots', '!claude/kotlin-phone']
     paths: ['android/app/src/main/**', 'tools/phone-test/**', '.github/workflows/phone-test.yml']
 permissions:
   contents: write

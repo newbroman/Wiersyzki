@@ -239,10 +239,10 @@ fun ListenIcon(name: String, items: List<Say>, about: String = "") {
 fun ListenIcon(tag: String, text: String) = ListenIcon(tag, listOf(Say(tag, text)), text)
 
 @Composable
-fun ListenButton(name: String, items: List<Say>, modifier: Modifier = Modifier, text: String = LocalApp.current.x("Listen"), icon: Int = R.drawable.ic_listen) {
+fun ListenButton(name: String, items: List<Say>, modifier: Modifier = Modifier, text: String = LocalApp.current.x("Listen"), icon: Int = R.drawable.ic_listen, also: () -> Unit = {}) {
     val app = LocalApp.current
     val on = app.voice.saying == name
-    val go = { app.ear.cancel(); app.voice.play(name, items) }
+    val go = { also(); app.ear.cancel(); app.voice.play(name, items) }
     if (on) BigButton(app.t("auto.stop"), go, modifier, R.drawable.ic_stop) else SideButton(text, go, modifier, icon)
 }
 

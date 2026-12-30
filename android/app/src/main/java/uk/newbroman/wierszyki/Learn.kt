@@ -16,6 +16,8 @@ data class Attempt(val words: List<SpokenWord>, val heard: String) {
     val exact = words.count { it.heard == Heard.EXACT }
     val close = words.count { it.heard == Heard.CLOSE }
     val missed = words.size - exact - close
+    /** Near enough for a card: phones often mishear an ending, above all in a word said alone. */
+    val right get() = score >= 80 || (words.size == 1 && missed == 0)
     val score = ((exact + close * 0.5) * 100 / words.size.coerceAtLeast(1)).roundToInt()
 }
 
@@ -105,26 +107,64 @@ fun lookUp(tapped: String, words: List<Word>, dictionary: Map<String, Word>): Wo
 // ── The cards ────────────────────────────────────────────────────────────
 
 enum class CardKind { WORD, SAYING, IDIOM, OWN }
-data class Card(val key: String, val pl: String, val means: String, val from: String, val kind: CardKind)
+/** [cue] is what the learner is asked with: the meaning in short. [line] helps: the line it comes from with a gap, or an idiom's literal words. */
+data class Card(val key: String, val pl: String, val means: String, val from: String, val kind: CardKind, val cue: String = means, val line: String = "")
 data class Box(val box: Int, val due: Long)
 data class OwnWord(val pl: String, val key: String, val means: String, val inLine: String)
 data class CardCount(val total: Int, val seen: Int, val learning: Int, val mastered: Int, val due: Int)
 
 fun wordKey(pl: String) = "w:" + pl.lowercase()
 
+/** The forms that a card such as "ogród / ogrodzie" takes. */
+fun forms(pl: String): List<String> = pl.split(" / ").map { it.trim() }.filter { it.isNotEmpty() }
+
+/** The meaning of a word without its notes on grammar, which quote the Polish and would give the answer away. */
+fun cueOf(means: String): String {
+    var s = means
+    while (true) { val t = s.replace(Regex("\\s*[(（][^()（）]*[)）]"), ""); if (t == s) break; s = t }
+    return s.split(Regex("[;；。]"))[0].trim(' ', ',', '.').ifEmpty { means }
+}
+
+/** The first of [lines] that has the word in it, with a gap in its place; "" when none has. */
+fun lineWithGap(pl: String, lines: List<String>): String {
+    for (form in forms(pl)) {
+        val word = Regex("(?<![\\p{L}])" + Regex.escape(form) + "(?![\\p{L}])", setOf(RegexOption.IGNORE_CASE, RegexOption.UNICODE_CASE))
+        lines.firstOrNull { word.containsMatchIn(it) }?.let { return word.replace(it, GAP) }
+    }
+    return ""
+}
+
+/** What the learner said for a card, at its best form and guess. */
+fun answerTo(card: Card, guesses: List<String>): Attempt? = forms(card.pl).mapNotNull { bestAttempt(it, guesses) }.maxByOrNull { it.score }
+
+/** One turn in a review. A [fresh] card is heard and repeated first, and asked from memory later; a missed one comes [back] once. */
+data class Turn(val card: Card, val fresh: Boolean, val back: Boolean = false)
+
+fun turns(cards: List<Card>, boxes: Map<String, Box>): List<Turn> = cards.map { Turn(it, it.key !in boxes) }
+
+/** What is left once the first turn is over. */
+fun afterTurn(turns: List<Turn>, known: Boolean): List<Turn> {
+    val t = turns.first()
+    return turns.drop(1) + if (t.fresh) listOf(Turn(t.card, false)) else if (!known && !t.back) listOf(t.copy(back = true)) else emptyList()
+}
+
 /** The learner's own words come first, so that they are the first new ones in a review. */
 fun cardPool(content: Content, sayings: List<Saying>, words: List<OwnWord>): List<Card> =
-    words.map { Card(wordKey(it.pl), it.pl, content.meaningOf(it.key) ?: it.means, it.inLine, CardKind.OWN) } +
-        content.rhymes.flatMap { r -> r.words.mapIndexed { i, v -> Card("v:${r.id}:$i", v.pl, v.means, r.title, CardKind.WORD) } } +
+    words.map { Card(wordKey(it.pl), it.pl, content.meaningOf(it.key) ?: it.means, it.inLine, CardKind.OWN) }.map { it.copy(cue = cueOf(it.means), line = lineWithGap(it.pl, listOf(it.from))) } +
+        content.rhymes.flatMap { r -> r.words.mapIndexed { i, v -> Card("v:${r.id}:$i", v.pl, v.means, r.title, CardKind.WORD, cueOf(v.means), lineWithGap(v.pl, r.lines.map { it.pl })) } } +
         sayings.map { Card("s:${it.id}", it.pl, it.literal.ifEmpty { it.meaning }, "", CardKind.SAYING) } +
-        content.idioms.map { Card("i:${it.id}", it.pl, it.meaning.ifEmpty { it.literal }, "", CardKind.IDIOM) }
+        content.idioms.map { Card("i:${it.id}", it.pl, it.meaning.ifEmpty { it.literal }, "", CardKind.IDIOM, line = if (it.meaning.isEmpty()) "" else it.literal) }
 
 private val DAYS = listOf(0, 1, 3, 7, 21, 60)
 private const val DAY = 86_400_000L
 
-/** A card that was known moves up a box and comes back later; one that was missed starts again and comes back in a minute. */
-fun grade(old: Box?, known: Boolean, now: Long): Box {
+/**
+ * A card that was known moves up a box and comes back later; one that was missed starts again and comes back in a minute.
+ * One said right only after hearing it ([helped]) comes back tomorrow, however well it was known before.
+ */
+fun grade(old: Box?, known: Boolean, now: Long, helped: Boolean = false): Box {
     if (!known) return Box(0, now + 60_000)
+    if (helped) return Box(1, now + DAY)
     val box = min((old?.box ?: 0) + 1, DAYS.size - 1)
     return Box(box, now + DAYS[box] * DAY)
 }

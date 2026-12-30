@@ -93,7 +93,7 @@ cd android && ./gradlew testDebugUnitTest assembleDebug   # tests, and pictures 
 | `Voice.kt`, `Ear.kt`, `Support.kt`, `Migrate.kt` | Speaking, listening, supporter payments, taking over what versions up to 1.14.1 had saved |
 | `Shell.kt`, `Ui.kt`, `Theme.kt`, `Home.kt`, `Read.kt`, `Quiz.kt`, `Cards.kt`, `Mine.kt`, `Settings.kt` | The screens |
 
-The app's own interface texts are in `android/texts/app.json`, the translated explanations in `android/texts/content-<language>.json`; the build stops if one is missing. After changing an English explanation in `index.html`, change its translations too: `node tools/app-page/build.mjs master` lists them by key. Every push to `claude/kotlin-app` runs the tests, and updates the app on a virtual phone from 1.14.1 to see that saved items are kept (`tools/phone-test/`). Releases run from Actions > Release.
+The app's own interface texts are in `android/texts/app.json`, the translated explanations in `android/texts/content-<language>.json`; the build stops if one is missing. After changing an English explanation in `index.html`, change its translations too: `node tools/app-page/build.mjs master` lists them by key. Every push to a `claude/` branch runs the tests, and updates the app on a virtual phone from 1.14.1 to see that saved items are kept (`tools/phone-test/`). Releases run from Actions > Release.
 
 ## Notes
 
