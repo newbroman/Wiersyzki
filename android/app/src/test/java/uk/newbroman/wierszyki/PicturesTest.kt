@@ -30,6 +30,7 @@ class PicturesTest(private val shot: Shot) {
     companion object {
         const val SMALL = "w360dp-h800dp-xhdpi"
         const val DOOGEE = "w424dp-h944dp-xhdpi"
+        const val STORE = "w360dp-h640dp-xxhdpi" // for the store page, which takes nothing longer than two to one
         const val LAND = "w800dp-h360dp-land-xhdpi"
         const val TABLET = "w900dp-h1200dp-mdpi"
         private val ALL = listOf(
@@ -45,6 +46,8 @@ class PicturesTest(private val shot: Shot) {
             listOf("home", "rhyme/102", "cards", "settings").flatMap { listOf(Shot("land-" + it.replace('/', '-'), stack(it), LAND), Shot("tablet-" + it.replace('/', '-'), stack(it), TABLET, font = 1f)) } +
             listOf("home", "rhyme/102", "quiz/gap", "cards").map { Shot("big-" + it.replace('/', '-'), stack(it), font = 2f) } +
             listOf("Vocab", "Grammar", "Practice", "Quiz").map { Shot("tab-$it", stack("rhyme/102"), press = it) } +
+            listOf("home", "rhyme/102", "saying/101", "quiz/gap", "cards").mapIndexed { i, it -> Shot("store-${i + 1}", stack(it), STORE, font = 1f) } +
+            listOf(Shot("store-6", stack("rhyme/102"), STORE, dark = true, font = 1f), Shot("store-7", stack("joke/100"), STORE, dark = true, font = 1f, press = "Show punchline")) +
             listOf(Shot("welcome", listOf("home"), fresh = true), Shot("welcome-dark-ja", listOf("home"), DOOGEE, "ja", true, true), Shot("card-open", stack("cards"), press = "Show answer"),
                 Shot("joke-told", stack("joke/100"), press = "Show punchline"), Shot("word", emptyList()), Shot("word-dark", emptyList(), DOOGEE, "de", true), Shot("verdict", emptyList(), press = "verdict"))
     }

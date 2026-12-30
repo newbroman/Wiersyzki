@@ -60,8 +60,8 @@ The first load needs a network connection: React, ReactDOM and Babel standalone 
 | `manifest.json` | PWA manifest (name, icons, theme, shortcuts) |
 | `favicon.ico`, `icons/` | Icons |
 | `privacy.html` | Privacy policy, for the web page and the Android app |
-| `android/` | The Android app, which shows the same page |
-| `tools/app-page/` | Builds the page that goes inside the Android app |
+| `android/` | The Android app, native Kotlin |
+| `tools/app-page/` | Takes the texts for the Android app out of the web page |
 | `store/` | Google Play text and pictures |
 | `hq/` | The project's record |
 
@@ -80,14 +80,20 @@ Release workflow: bump `CACHE_VERSION` in `sw.js` (currently `wierszyki-v16`) on
 
 ### Android app
 
-The app shows the same page, with a few differences: only the rhymes listed in `tools/app-page/build.mjs`, no OpenAI features, and React and the font included, so it loads nothing from the internet. Listening uses the phone's own speech service while the page stays in view (microphone permission); without the permission the phone's speech window opens instead.
+From version 2.0 the Android app is native: Kotlin with Jetpack Compose. It has the same texts as the web page, taken out of `index.html` and `languages/` when it is built, with only the rhymes listed in `tools/app-page/build.mjs` and no OpenAI features. It also has things of its own: explanations in 12 more languages, words that light up as they are read, a five-minute lesson each day, a fill-the-gap quiz by ear, any word on a flashcard, a choice of the phone's Polish voices, and light and dark colours. Listening uses the phone's speech service while the words stay in view (microphone permission).
 
 ```bash
-npm ci --prefix tools/app-page && node tools/app-page/build.mjs   # writes android/app/src/main/assets/
-cd android && ./gradlew assembleDebug
+node tools/app-page/build.mjs                 # writes android/app/src/main/assets/
+cd android && ./gradlew testDebugUnitTest assembleDebug   # tests, and pictures of the screens in app/build/pictures/
 ```
 
-`APP_VERSION` in `index.html` and `versionName` in `android/app/build.gradle.kts` must match. Releases run from Actions > Release.
+| In `android/app/src/main/java/uk/newbroman/wierszyki/` | |
+| --- | --- |
+| `Content.kt`, `Learn.kt`, `Store.kt` | The texts, the learning (matching speech, cards, quizzes), what the learner saved |
+| `Voice.kt`, `Ear.kt`, `Support.kt`, `Migrate.kt` | Speaking, listening, supporter payments, taking over what versions up to 1.14.1 had saved |
+| `Shell.kt`, `Ui.kt`, `Theme.kt`, `Home.kt`, `Read.kt`, `Quiz.kt`, `Cards.kt`, `Mine.kt`, `Settings.kt` | The screens |
+
+The app's own interface texts are in `android/texts/app.json`, the translated explanations in `android/texts/content-<language>.json`; the build stops if one is missing. After changing an English explanation in `index.html`, change its translations too: `node tools/app-page/build.mjs master` lists them by key. Every push to `claude/kotlin-app` runs the tests, and updates the app on a virtual phone from 1.14.1 to see that saved items are kept (`tools/phone-test/`). Releases run from Actions > Release.
 
 ## Notes
 

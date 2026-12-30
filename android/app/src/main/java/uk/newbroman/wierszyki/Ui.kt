@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -155,7 +156,7 @@ fun Entry(
 }
 
 @Composable
-fun Emoji(e: String) = Text(e, Modifier.semantics { contentDescription = "" }, style = MaterialTheme.typography.headlineSmall)
+fun Emoji(e: String) = Text(e, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineSmall)
 
 @Composable
 fun BigButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null, enabled: Boolean = true) =

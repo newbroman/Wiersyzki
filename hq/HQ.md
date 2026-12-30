@@ -3,11 +3,12 @@
 The record of the app "Wierszyki" (Polish through rhymes, sayings, idioms and jokes). Started 29 Dec 2026 by its lead,
 the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki`.
 
-## State, 29 Dec 2026
+## State, 30 Dec 2026
 | Where | Version |
 |---|---|
-| Web page, https://newbroman.github.io/Wiersyzki/ | 1.14.0 |
-| Android | 1.14.0 (code 2), on Internal testing since 29 Dec 2026, 23:45 UTC |
+| Web page, https://newbroman.github.io/Wiersyzki/ | 1.14.1 |
+| Android | 1.14.1 (code 3), on Internal testing since 30 Dec 2026, 00:21 UTC |
+| Android, native Kotlin | 2.0, branch `claude/kotlin-app` |
 
 Play id, now permanent: `uk.newbroman.wierszyki`. Join link for the internal tester:
 https://play.google.com/apps/internaltest/4700730593311969587 . Until Google has reviewed the app, Play shows it as
@@ -29,6 +30,10 @@ delete draft apps" once the app is public.
 - 29 and 30 Dec 2026: have the app reviewed by Impeccable, and again after the changes. Martin also got a review from Google Gemini.
 - 30 Dec 2026, 00:10 UTC: the learner must be able to slow the speech down.
 - 30 Dec 2026, 00:11 UTC: listening must not depend on Google's pop-up window, and asking for the microphone permission is fine.
+- 30 Dec 2026, 00:20 UTC: yes to merging 1.14.1, updating the web page and sending it to Internal testing.
+- 30 Dec 2026, 00:21 UTC: "Let's apply all your ideas ... When ready, convert to Kotlin and then push to play." Working
+  reading: Internal testing, not public; the web page stays as it is.
+- 30 Dec 2026, 00:24 UTC: leave the Polish speaker's recordings out for now. Offer a choice of Polish voices.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
@@ -47,23 +52,30 @@ our reading, not legal advice.
 | Proverbs and idioms | yes | traditional |
 | Jokes | yes | folk jokes; their sources are humour websites, and the wording was not compared with them |
 
-## How the Android app differs from the web page
-- No OpenAI: no key, no Whisper, no "Generate with AI". From 1.14.0 Google's payment library adds the internet permission;
-  the app itself still loads nothing from the internet.
-- The supporter page (☰ menu) shows only in a copy from Google Play.
-- The microphone starts the phone's speech service while the page stays in view (from 1.14.1; it needs the microphone
-  permission). Without the permission, or where the service cannot listen for apps or has no Polish, the phone's own speech
-  window opens as before. "Hear your attempt" is not there, because the app gets words, not sound.
-- Help has an About part with the privacy policy, a feedback button (Play copies only) and the version.
+## The Android app from 2.0
+Native Kotlin (Jetpack Compose), one activity, no web view. Its texts come out of the web page when it is built; see the
+README for the files. What it has beyond the web page:
+- the explanations of every rhyme, saying, idiom, joke and dictionary word in 12 more languages (Sonnet subagents
+  translated them, 30 Dec 2026; no native speaker has checked them). With the app in Polish the translations are English;
+- words that light up as they are said, where the phone's speech engine tells the app which word it is at;
+- today's five minutes, fill the gap by ear, any tapped word on a flashcard, light and dark colours, tablets and landscape;
+- a choice among the phone's Polish voices, numbered because the phone gives only codes. Those that need the internet say so.
+  The choice shows only where the phone has more than one.
+
+Not in the app: OpenAI, "Hear your attempt" (the app gets words, not sound), the rhymes that are not in the table above.
+The microphone uses the phone's speech service while the words stay in view. Without the permission, or where the service will
+not listen for apps or has no Polish, the phone's own speech window opens instead.
+
+At its first start 2.0 reads what the web version of the app had saved (`Migrate.kt`) and leaves that storage as it is. Backup
+files work both ways, except that the web page ignores the learner's own words.
 
 ## Against the Hollingham Apps baseline
-Done: feedback button, bars, Help and About, privacy page, target 36, release from GitHub, no tracking.
-Since 1.14.0 also supporter payments and menus and help in 14 languages. Missing: a light theme, a label on every icon button.
+Done: feedback button, bars, Help and About with the version last, privacy page, target 36, release from GitHub, no
+tracking, supporter payments, 14 languages with Android's own language setting per app, light theme, labels on every button.
 
 ## Releasing
-1. Raise `versionCode` and `versionName`, `APP_VERSION` in `index.html`, and update `store/whatsnew/whatsnew-en-GB`.
-2. With Martin's yes: Actions > Release > Run workflow, `track` internal. The first upload went as `status` draft with
-   "Save and publish" in the Play Console; from now on `status` completed should work on Internal testing.
+1. Raise `versionCode` and `versionName` (`APP_VERSION` in `index.html` is the web page's own), and update `store/whatsnew/whatsnew-en-GB`.
+2. With Martin's yes: Actions > Release > Run workflow, `track` internal. `status` completed.
 
 The supporter payments £1.99, £4.99 and £9.99 are active in Google Play since 29 Dec 2026 (174 countries). When the content
 rating form is filled in, digital purchases are Yes. Store text and pictures: Actions > Store listing.
@@ -71,9 +83,10 @@ rating form is filled in, digital purchases are Yes. Store text and pictures: Ac
 Three repository secrets, set by Martin: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE_PASS`, `PLAY_SERVICE_ACCOUNT_JSON`.
 
 ## Not tested
-A real phone. The page was walked through in a desktop browser at both phones' sizes, with the phone's speech imitated.
+A real phone. 2.0 has been looked at in pictures of every screen at both phones' sizes, and updated from
+1.14.1 on a virtual phone (branches `claude/kotlin-shots` and `claude/kotlin-phone`).
 
-## The two reviews, 1.14.1 (branch `claude/explanations-in-languages`, PR 5; not merged or sent without Martin's yes)
+## The two reviews, 1.14.1
 - Our score with Impeccable's audit: 9 of 20 before, 13 of 20 after. What holds it back is the missing light theme, with
   colours written into the code one by one. Left as they are: cards inside cards on three rhyme tabs, the soft glow behind the page.
 - From Gemini, true and mended: the last quiz answer counted twice; answers always in the same order; the sayings quiz gave
@@ -91,5 +104,4 @@ A real phone. The page was walked through in a desktop browser at both phones' s
   Grzybobranie show for the first time, and the six removed rhymes are gone. The Tuwim poems stay on the web page.
 - The eight rhymes written by Claude have not been checked by a native speaker.
 - 10 sayings are marked Unverified in the app. The Polish explanations have not been checked by a native speaker.
-- The menus and help in the 12 new languages were translated by Claude and checked by nobody else. The rhymes, sayings,
-  idioms, jokes and grammar notes are still explained in English only (some also in Polish).
+- The menus and help in the 12 new languages were translated by Claude and checked by nobody else.
