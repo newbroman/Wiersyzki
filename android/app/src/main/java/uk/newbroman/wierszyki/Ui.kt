@@ -164,7 +164,7 @@ fun BigButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, 
 
 @Composable
 fun SideButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null, enabled: Boolean = true) =
-    OutlinedButton(onClick, modifier.heightIn(min = 48.dp), enabled) { Inside(text, icon) }
+    OutlinedButton(onClick, modifier.heightIn(min = 48.dp), enabled, contentPadding = PaddingValues(16.dp, 8.dp)) { Inside(text, icon) }
 
 @Composable
 fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null) =
@@ -188,6 +188,13 @@ fun ChipLine(content: @Composable () -> Unit) =
 @Composable
 fun Buttons(content: @Composable () -> Unit) =
     FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) { content() }
+
+/** Two things side by side, or one above the other where very large letters would squeeze them. */
+@Composable
+fun Beside(first: @Composable (Modifier) -> Unit, second: @Composable (Modifier) -> Unit) =
+    if (LocalDensity.current.fontScale > 1.5f) Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+        first(Modifier.fillMaxWidth()); second(Modifier.fillMaxWidth())
+    } else Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { first(Modifier.weight(1f)); second(Modifier.weight(1f)) }
 
 @Composable
 fun Chip(text: String, on: Boolean, onClick: () -> Unit) =

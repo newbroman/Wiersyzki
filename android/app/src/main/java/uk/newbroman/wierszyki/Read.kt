@@ -101,16 +101,16 @@ fun RhymeScreen(r: Rhyme) {
             0 -> {
                 item { SpeedRow() }
                 item {
-                    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                        ListenButton(whole, r.lines.map { Say(it.key, it.pl) }, Modifier.weight(1f), app.x("Listen to all"))
-                        ListenButton("$whole/slow", handsFree(r.lines), Modifier.weight(1f), app.t("auto.play"), R.drawable.ic_play)
-                    }
+                    Beside(
+                        { ListenButton(whole, r.lines.map { l -> Say(l.key, l.pl) }, it, app.x("Listen to all")) },
+                        { ListenButton("$whole/slow", handsFree(r.lines), it, app.t("auto.play"), R.drawable.ic_play) }
+                    )
                 }
                 item {
-                    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        Quiet(app.t("word.tap"), Modifier.weight(1f))
-                        QuietButton(app.x(if (translated) "Hide translation" else "Show translation"), { translated = !translated })
-                    }
+                    Beside(
+                        { Quiet(app.t("word.tap"), it) },
+                        { QuietButton(app.x(if (translated) "Hide translation" else "Show translation"), { translated = !translated }, it) }
+                    )
                 }
                 items(r.lines, { it.key }) { l ->
                     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {

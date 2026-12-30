@@ -65,7 +65,8 @@ adb("shell", "settings", "put", "system", "accelerometer_rotation", "0"); adb("s
 adb("shell", "settings", "put", "system", "user_rotation", "0"); time.sleep(4)
 for night in ("yes", "no"):
     adb("shell", "cmd", "uimode", "night", night); time.sleep(3)
-adb("shell", "pm", "clear", APP); start(); shot("10-fresh"); expect("a new learner sees the welcome", "Get started")
+adb("shell", "input", "keyevent", "HOME"); time.sleep(3)
+adb("shell", "pm", "clear", APP); time.sleep(12); start(); shot("10-fresh"); expect("a new learner sees the welcome", "Get started")
 log = adb("logcat", "-d", "-v", "brief")
 open(f"{OUT}/log.txt", "w").write("\n".join(l for l in log.splitlines() if re.search(r"AndroidRuntime|wierszyki|TextToSpeech", l))[-20000:])
 if "FATAL EXCEPTION" in log and APP in log[log.index("FATAL EXCEPTION"):][:600]: bad.append("the app crashed, see log.txt")
