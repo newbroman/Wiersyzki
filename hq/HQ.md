@@ -7,7 +7,7 @@ the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki
 | Where | Version |
 |---|---|
 | Web page, https://newbroman.github.io/Wiersyzki/ | 1.14.1 |
-| Android, native Kotlin | 2.0 (code 4), sent to Internal testing 30 Dec 2026; 1.14.1 (code 3) before it |
+| Android, native Kotlin | 2.0.1 (code 5), sent to Internal testing 30 Dec 2026; 2.0 (code 4) before it |
 
 Play id, now permanent: `uk.newbroman.wierszyki`. Join link for the internal tester:
 https://play.google.com/apps/internaltest/4700730593311969587 . Until Google has reviewed the app, Play shows it as
@@ -36,6 +36,7 @@ delete draft apps" once the app is public.
 - 30 Dec 2026, 01:54 UTC: the flashcards in the five minutes should be word practice where the app checks what you say, not
   a question of honesty. Built in 2.0.1: a new card is heard and repeated first; after that the meaning is shown, the
   learner says the Polish, and the app marks it. Without a microphone the learner looks at the answer and marks it.
+- 30 Dec 2026, 07:41 UTC: yes to sending 2.0.1 to Internal testing.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
