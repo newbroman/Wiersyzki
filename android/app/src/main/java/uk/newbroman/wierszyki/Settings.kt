@@ -78,7 +78,7 @@ fun SettingsScreen() {
         item { Heading(app.t("set.backup")) }
         item { Quiet(app.t("set.backupBlurb")) }
         item {
-            Chips {
+            Buttons {
                 SideButton(app.t("set.export"), { app.phone.saveBackup() }, icon = R.drawable.ic_save)
                 SideButton(app.t("set.import"), { app.phone.pickBackup() }, icon = R.drawable.ic_review)
             }
@@ -104,7 +104,7 @@ fun VoiceChoice() {
         when {
             app.voice.hasPolish == false -> {
                 Text(app.t("voice.none"))
-                Chips {
+                Buttons {
                     SideButton(app.t("menu.settings"), { app.phone.openVoiceSettings() }, icon = R.drawable.ic_open)
                     SideButton(app.t("voice.refresh"), { app.voice.refresh() }, icon = R.drawable.ic_review)
                 }

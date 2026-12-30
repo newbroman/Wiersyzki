@@ -192,8 +192,9 @@ fun gapQuestion(r: Rhyme, line: Int): Question? {
     val text = r.lines[line].pl
     val target = WORD.findAll(text).filter { it.value.length >= 4 }.toList().ifEmpty { return null }.random()
     val word = target.value
+    val here = WORD.findAll(text).map { fold(it.value) }.toSet()
     val others = r.lines.flatMap { l -> WORD.findAll(l.pl).map { it.value.lowercase() } }
-        .filter { it.length >= 3 && fold(it) != fold(word) }.distinctBy { fold(it) }
+        .filter { it.length >= 3 && fold(it) !in here }.distinctBy { fold(it) }
         .shuffled().sortedBy { abs(it.length - word.length) }.take(3)
     if (others.size < 3 || WORD.findAll(text).count() < 3) return null
     return Question(

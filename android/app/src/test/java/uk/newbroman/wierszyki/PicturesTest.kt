@@ -4,7 +4,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -107,7 +107,7 @@ class PicturesTest(private val shot: Shot) {
                 }
             }
         }
-        if (shot.press.isNotEmpty() && shot.press != "verdict") { rule.onNodeWithText(shot.press).performScrollTo().performClick(); rule.waitForIdle() }
+        if (shot.press.isNotEmpty() && shot.press != "verdict") { rule.onAllNodesWithText(shot.press)[0].performScrollTo().performClick(); rule.waitForIdle() }
         rule.onRoot().captureRoboImage("build/pictures/${shot.name}.png")
     }
 }

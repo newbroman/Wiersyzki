@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Build the page that goes inside the app
-        run: npm ci --prefix tools/app-page && node tools/app-page/build.mjs
+        run: node tools/app-page/build.mjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

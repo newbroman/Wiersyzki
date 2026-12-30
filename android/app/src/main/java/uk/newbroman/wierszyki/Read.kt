@@ -176,7 +176,7 @@ fun SayingsScreen() {
     Page {
         item { Quiet(app.t("sec.sayings.blurb")) }
         item {
-            Chips {
+            Buttons {
                 SideButton(app.x("Sayings quiz"), { app.nav.go("quiz/sayings") }, icon = R.drawable.ic_quiz)
                 SideButton(app.t("add.title"), { app.nav.go("add") }, icon = R.drawable.ic_add)
             }
@@ -204,7 +204,7 @@ fun IdiomsScreen() {
     Page {
         item { Quiet(app.t("sec.idioms.blurb")) }
         item {
-            Chips {
+            ChipLine {
                 Chip(app.x("All"), theme.isEmpty()) { theme = "" }
                 app.content.idiomThemes.forEach { th -> Chip(app.x(th.en), theme == th.key) { theme = th.key } }
             }
@@ -273,7 +273,7 @@ fun JokesScreen() {
     Page {
         item { Quiet(app.t("sec.jokes.blurb")) }
         item {
-            Chips {
+            ChipLine {
                 Chip(app.x("All"), kind.isEmpty()) { kind = "" }
                 app.content.jokeKinds.forEach { (k, name) -> Chip(name, kind == k) { kind = k } }
             }

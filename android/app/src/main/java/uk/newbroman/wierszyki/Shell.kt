@@ -54,12 +54,18 @@ import androidx.compose.ui.unit.dp
 
 private class Place(val page: String, val name: String, val icon: Int, val iconOn: Int)
 
+/** Pages with the search at the top. The others leave the room to their titles. */
+private val SEARCHED = setOf(Nav.HOME, "rhymes", "sayings", "idioms", "jokes", "cards", "quiz", "mine")
+
 private val PLACES = listOf(
     Place(Nav.HOME, "menu.home", R.drawable.ic_home, R.drawable.ic_home_fill),
     Place("cards", "menu.flashcards", R.drawable.ic_cards, R.drawable.ic_cards_fill),
     Place("quiz", "sec.quiz", R.drawable.ic_quiz, R.drawable.ic_quiz_fill),
     Place("mine", "menu.mystuff", R.drawable.ic_mine, R.drawable.ic_mine_fill)
 )
+
+/** The place in the bar that the open page belongs to. */
+private fun placeOf(nav: Nav) = nav.stack.getOrNull(1)?.takeIf { page -> PLACES.any { it.page == page } } ?: Nav.HOME
 
 /** The whole app: the bars around the page, and the sheet for a word that was touched. */
 @Composable
@@ -90,7 +96,7 @@ private fun Narrow(messages: SnackbarHostState) {
     Frame(messages) {
         NavigationBar {
             PLACES.forEach { p ->
-                val on = app.nav.stack.getOrElse(1) { Nav.HOME } == p.page
+                val on = p.page == placeOf(app.nav)
                 NavigationBarItem(on, { app.nav.top(p.page) }, { Sign(if (on) p.iconOn else p.icon) }, label = {
                     Text(app.t(p.name), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 })
@@ -107,7 +113,7 @@ private fun Wide(messages: SnackbarHostState) {
         NavigationRail(windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical), containerColor = MaterialTheme.colorScheme.surfaceContainer) {
             Column(Modifier.widthIn(max = 104.dp).weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
                 PLACES.forEach { p ->
-                    val on = app.nav.stack.getOrElse(1) { Nav.HOME } == p.page
+                    val on = p.page == placeOf(app.nav)
                     NavigationRailItem(on, { app.nav.top(p.page) }, { Sign(if (on) p.iconOn else p.icon) }, label = {
                         Text(app.t(p.name), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     })
@@ -141,12 +147,12 @@ private fun Top() {
     val saved = star(nav.here)
     TopAppBar(
         title = { Text(titleOf(nav.here), Modifier.semantics { heading() }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        navigationIcon = { if (nav.stack.size > 1) IconButton({ nav.back() }) { Sign(R.drawable.ic_back, app.x("Back")) } },
+        navigationIcon = { if (PLACES.none { it.page == nav.here }) IconButton({ nav.back() }) { Sign(R.drawable.ic_back, app.x("Back")) } },
         actions = {
             if (saved != null) IconButton(saved.second) {
                 if (saved.first) Sign(R.drawable.ic_star_fill, app.x("Remove from saved"), MaterialTheme.colorScheme.primary) else Sign(R.drawable.ic_star, app.x("Save"))
             }
-            if (nav.here != "search") IconButton({ nav.go("search") }) { Sign(R.drawable.ic_search, app.t("menu.search")) }
+            if (nav.here in SEARCHED) IconButton({ nav.go("search") }) { Sign(R.drawable.ic_search, app.t("menu.search")) }
             Box {
                 IconButton({ menu = true }) { Sign(R.drawable.ic_more, app.t("more")) }
                 DropdownMenu(menu, { menu = false }) {

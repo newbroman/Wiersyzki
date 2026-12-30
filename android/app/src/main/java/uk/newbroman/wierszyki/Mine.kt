@@ -49,7 +49,7 @@ fun MineScreen() {
     val said = app.content.sayings.filter { it.id in st.sayings } + app.content.idioms.filter { it.id in st.idioms }
     Page {
         item {
-            Chips {
+            Buttons {
                 SideButton(app.t("menu.progress"), { app.nav.go("progress") }, icon = R.drawable.ic_progress)
                 SideButton(app.t("add.title"), { app.nav.go("add") }, icon = R.drawable.ic_add)
             }
@@ -140,7 +140,6 @@ fun SearchScreen() {
     val app = LocalApp.current
     var asked by rememberSaveable { mutableStateOf("") }
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { if (asked.isEmpty()) focus.requestFocus() }
     val q = fold(asked.trim())
     fun hit(vararg texts: String) = texts.any { q in fold(it) }
     val on = q.length >= 2
@@ -149,6 +148,7 @@ fun SearchScreen() {
     val jokes = if (!on) emptyList() else app.content.jokes.filter { hit(it.setup, it.punchline, it.setupMeans, it.punchlineMeans) }
     Page {
         item {
+            LaunchedEffect(Unit) { if (asked.isEmpty()) focus.requestFocus() }
             OutlinedTextField(
                 asked, { asked = it }, Modifier.fillMaxWidth().focusRequester(focus), label = { Text(app.t("search.ph")) }, singleLine = true,
                 leadingIcon = { Sign(R.drawable.ic_search) }, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search)

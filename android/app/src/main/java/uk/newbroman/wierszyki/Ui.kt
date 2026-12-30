@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -50,6 +52,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -176,14 +179,24 @@ private fun RowScope.Inside(text: String, @DrawableRes icon: Int?) {
 fun Chips(content: @Composable () -> Unit) =
     FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(0.dp)) { content() }
 
+/** Choices in one line that moves sideways, where there are many. */
+@Composable
+fun ChipLine(content: @Composable () -> Unit) =
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { content() }
+
+@Composable
+fun Buttons(content: @Composable () -> Unit) =
+    FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) { content() }
+
 @Composable
 fun Chip(text: String, on: Boolean, onClick: () -> Unit) =
     FilterChip(on, onClick, { Text(text) }, leadingIcon = if (on) ({ Sign(R.drawable.ic_check, modifier = Modifier.size(18.dp)) }) else null)
 
-/** One of two or three ways, side by side. */
+/** One of a few ways, side by side; as separate chips where very large letters would not fit. */
 @Composable
 fun <T> OneOf(options: List<Pair<T, String>>, chosen: T, modifier: Modifier = Modifier, choose: (T) -> Unit) =
-    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
+    if (LocalDensity.current.fontScale > 1.5f) Chips { options.forEach { (value, name) -> Chip(name, value == chosen) { choose(value) } } }
+    else SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
         options.forEachIndexed { i, (value, name) ->
             SegmentedButton(value == chosen, { choose(value) }, SegmentedButtonDefaults.itemShape(i, options.size), icon = {}, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(name, textAlign = TextAlign.Center)
