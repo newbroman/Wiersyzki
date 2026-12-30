@@ -59,9 +59,9 @@ private val SEARCHED = setOf(Nav.HOME, "rhymes", "sayings", "idioms", "jokes", "
 
 private val PLACES = listOf(
     Place(Nav.HOME, "menu.home", R.drawable.ic_home, R.drawable.ic_home_fill),
-    Place("cards", "menu.flashcards", R.drawable.ic_cards, R.drawable.ic_cards_fill),
+    Place("cards", "nav.cards", R.drawable.ic_cards, R.drawable.ic_cards_fill),
     Place("quiz", "sec.quiz", R.drawable.ic_quiz, R.drawable.ic_quiz_fill),
-    Place("mine", "menu.mystuff", R.drawable.ic_mine, R.drawable.ic_mine_fill)
+    Place("mine", "nav.mine", R.drawable.ic_mine, R.drawable.ic_mine_fill)
 )
 
 /** The place in the bar that the open page belongs to. */

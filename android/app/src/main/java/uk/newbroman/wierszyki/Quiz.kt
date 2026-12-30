@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 
@@ -69,10 +70,10 @@ fun Quiz(ask: () -> List<Question>, finished: (Int, Int) -> Unit, again: (() -> 
         )
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
-                if (q.before.isNotEmpty()) Text(q.before, style = PolishWord, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (q.before.isNotEmpty()) Text(q.before, style = PolishWord.copy(fontWeight = FontWeight.Normal), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (q.by == Ask.GAP && !answered) Text(q.polish, style = PolishBig)
                 else Polish(if (q.by == Ask.GAP) q.polish.replace(GAP, q.answer) else q.polish, name, style = if (q.polish.length > 90) PolishLine else PolishBig)
-                if (q.after.isNotEmpty()) Text(q.after, style = PolishWord, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (q.after.isNotEmpty()) Text(q.after, style = PolishWord.copy(fontWeight = FontWeight.Normal), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             // Before the answer a rhyme question reads out the whole rhyme, and nothing lights up
             val shown = if (q.by == Ask.GAP) q.polish.replace(GAP, q.answer) else q.polish

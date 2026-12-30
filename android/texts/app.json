@@ -478,5 +478,37 @@
   "pt-BR": "Este celular não tem com que abrir.",
   "vi": "Điện thoại này không có ứng dụng để mở.",
   "zh-Hans": "此手机没有可以打开它的应用。"
+ },
+ "nav.cards": {
+  "en": "Flashcards",
+  "pl": "Fiszki",
+  "bg": "Карти",
+  "cy": "Cardiau",
+  "de": "Karten",
+  "es": "Tarjetas",
+  "fr": "Cartes",
+  "it": "Flashcard",
+  "ja": "カード",
+  "nb": "Glosekort",
+  "nn": "Glosekort",
+  "pt-BR": "Flashcards",
+  "vi": "Thẻ từ",
+  "zh-Hans": "单词卡"
+ },
+ "nav.mine": {
+  "en": "My stuff",
+  "pl": "Moje",
+  "bg": "Моите",
+  "cy": "Fy mhethau",
+  "de": "Meins",
+  "es": "Lo mío",
+  "fr": "À moi",
+  "it": "Le mie",
+  "ja": "マイページ",
+  "nb": "Mitt",
+  "nn": "Mitt",
+  "pt-BR": "Meus itens",
+  "vi": "Của tôi",
+  "zh-Hans": "我的"
  }
 }

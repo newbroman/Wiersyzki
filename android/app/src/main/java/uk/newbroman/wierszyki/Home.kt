@@ -48,7 +48,7 @@ fun HomeScreen() {
                 Text(app.t(if (done) "today.done" else "today.b"), color = MaterialTheme.colorScheme.onPrimaryContainer)
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     BigButton(app.t(if (done) "today.again" else "today.start"), { app.nav.go("today") }, icon = if (done) R.drawable.ic_review else R.drawable.ic_play)
-                    if (days > 0) Text("$days ${app.t("prog.streak")}", Modifier.weight(1f), color = MaterialTheme.colorScheme.onPrimaryContainer)
+                    if (days > 1) Text("$days ${app.t("prog.streak")}", Modifier.weight(1f), color = MaterialTheme.colorScheme.onPrimaryContainer)
                 }
             }
         }
@@ -106,7 +106,7 @@ fun TodayScreen() {
             else -> item {
                 Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
                     Text(app.t("today.done"), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-                    Text("${streak(app.store.days, day)} ${app.t("prog.streak")}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    if (streak(app.store.days, day) > 1) Text("${streak(app.store.days, day)} ${app.t("prog.streak")}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                     BigButton(app.t("menu.home"), { app.nav.top(Nav.HOME) }, Modifier.widthIn(min = 200.dp))
                 }
             }

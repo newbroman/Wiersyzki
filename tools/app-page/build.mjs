@@ -73,7 +73,7 @@ for (const l of LANGS) {
   for (const k in web) if (!k.startsWith('app:')) ui[k] = web[k];
   for (const k in web) if (k.startsWith('app:')) ui[k.slice(4)] = web[k];
   for (const k in own) ui[k] = own[k][l];
-  const NAMES = { home: 'menu.home', cards: 'menu.flashcards', quiz: 'sec.quiz', mine: 'menu.mystuff', progress: 'menu.progress', settings: 'menu.settings' };
+  const NAMES = { home: 'menu.home', cards: 'nav.cards', quiz: 'sec.quiz', mine: 'nav.mine', progress: 'menu.progress', settings: 'menu.settings' };
   ui['help.nav'] = ui['help.nav'].replace(/\{(\w+)\}/g, (_, n) => ui[NAMES[n]] || STRINGS.en[NAMES[n]] || fail(`help.nav names ${n}`));
   for (const k in STRINGS.en) if (!ui[k]) ui[k] = STRINGS.en[k]; // only what the web page alone shows
   const file = path.join(root, `android/texts/content-${l}.json`);
