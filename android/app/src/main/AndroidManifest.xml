@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- None of its own: everything the app shows is inside it, and the phone's own speech service does the listening.
-         Google Play's payment library adds the internet, network state and billing permissions, for the supporter payments. -->
+    <!-- The microphone, for the phone's speech service to listen while the page stays in view. Asked for at the first tap
+         of a microphone button; without it the phone's own speech window opens instead. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
-    <!-- Lets the app find the phone's text-to-speech engine (Android 11 and later) -->
+    <!-- Everything the app shows is inside it. Google Play's payment library adds the internet, network state and billing permissions, for the supporter payments. -->
+
+    <!-- Lets the app find the phone's text-to-speech and speech recognition services (Android 11 and later) -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
         </intent>
     </queries>
 

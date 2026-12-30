@@ -80,7 +80,7 @@ Release workflow: bump `CACHE_VERSION` in `sw.js` (currently `wierszyki-v16`) on
 
 ### Android app
 
-The app shows the same page, with a few differences: only the rhymes listed in `tools/app-page/build.mjs`, no OpenAI features, and React and the font included, so it needs no internet permission. Listening uses the phone's own speech service.
+The app shows the same page, with a few differences: only the rhymes listed in `tools/app-page/build.mjs`, no OpenAI features, and React and the font included, so it loads nothing from the internet. Listening uses the phone's own speech service while the page stays in view (microphone permission); without the permission the phone's speech window opens instead.
 
 ```bash
 npm ci --prefix tools/app-page && node tools/app-page/build.mjs   # writes android/app/src/main/assets/

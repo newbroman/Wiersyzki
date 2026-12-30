@@ -25,6 +25,10 @@ delete draft apps" once the app is public.
 - 29 Dec 2026, 23:43 UTC: yes to merging 1.14.0, sending it to Internal testing and creating the three supporter payments.
 - 29 Dec 2026, 23:04 UTC: Wierszyki needs supporter pages, version numbers and, if possible, more languages. Working
   reading: in 1.14.0, after 1.13.0 is on Internal testing; levels and prices as in Polski, unlocking nothing.
+- 29 Dec 2026, 23:55 UTC: the app should become native Kotlin in time, but hold that until Martin says so.
+- 29 and 30 Dec 2026: have the app reviewed by Impeccable, and again after the changes. Martin also got a review from Google Gemini.
+- 30 Dec 2026, 00:10 UTC: the learner must be able to slow the speech down.
+- 30 Dec 2026, 00:11 UTC: listening must not depend on Google's pop-up window, and asking for the microphone permission is fine.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
@@ -47,7 +51,9 @@ our reading, not legal advice.
 - No OpenAI: no key, no Whisper, no "Generate with AI". From 1.14.0 Google's payment library adds the internet permission;
   the app itself still loads nothing from the internet.
 - The supporter page (☰ menu) shows only in a copy from Google Play.
-- The microphone opens the phone's own speech screen. "Hear your attempt" is not there, because the app gets words, not sound.
+- The microphone starts the phone's speech service while the page stays in view (from 1.14.1; it needs the microphone
+  permission). Without the permission, or where the service cannot listen for apps or has no Polish, the phone's own speech
+  window opens as before. "Hear your attempt" is not there, because the app gets words, not sound.
 - Help has an About part with the privacy policy, a feedback button (Play copies only) and the version.
 
 ## Against the Hollingham Apps baseline
@@ -67,10 +73,23 @@ Three repository secrets, set by Martin: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE
 ## Not tested
 A real phone. The page was walked through in a desktop browser at both phones' sizes, with the phone's speech imitated.
 
+## The two reviews, 1.14.1 (branch `claude/explanations-in-languages`, PR 5; not merged or sent without Martin's yes)
+- Our score with Impeccable's audit: 9 of 20 before, 13 of 20 after. What holds it back is the missing light theme, with
+  colours written into the code one by one. Left as they are: cards inside cards on three rhyme tabs, the soft glow behind the page.
+- From Gemini, true and mended: the last quiz answer counted twice; answers always in the same order; the sayings quiz gave
+  the right answer away by its length; 12 jokes that no menu showed; idioms missing from the flashcard filter and the
+  saved count; quiz results not kept; two repeated rhymes on the web page, five repeated sayings, eight repeated dictionary
+  words; a grammar mistake in "Mieć węża w kieszeni"; saying themes only in English.
+- Removed: rhymes 1 and 4 (web page only), sayings 1, 4, 5, 9 and 10, jokes 1 to 12. Each was an unverified repeat, or a
+  joke that no menu showed and that mostly did not work in Polish. They are in the history at 679cf8c.
+- Not faults: the repository's spelling in the web address; Tuwim not named in the app, which has none of the poems.
+- Data safety, before any track other than Internal testing: Google counts on-device transfer to another app as sharing,
+  except when the learner starts it and expects it. The speech service's sound has to be considered in that form.
+
 ## Open
 - PR 1 also changed the web page: the list after Pszczółka is mended, so Kurka wodna, Słoneczko, Zima and
   Grzybobranie show for the first time, and the six removed rhymes are gone. The Tuwim poems stay on the web page.
 - The eight rhymes written by Claude have not been checked by a native speaker.
-- 15 sayings are marked Unverified in the app. The Polish explanations have not been checked by a native speaker.
+- 10 sayings are marked Unverified in the app. The Polish explanations have not been checked by a native speaker.
 - The menus and help in the 12 new languages were translated by Claude and checked by nobody else. The rhymes, sayings,
   idioms, jokes and grammar notes are still explained in English only (some also in Polish).

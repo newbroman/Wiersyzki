@@ -20,6 +20,8 @@ for (const k in app.en) master['app:' + k] = app.en[k];
 for (const m of html.matchAll(/\btx\(("(?:[^"\\]|\\.)*")/g)) { const t = JSON.parse(m[1]); master['x:' + t] = t; }
 for (const t of ['All', 'Puns', 'Stories', 'Easy', 'Medium', 'Hard', 'Rhyme', 'Vocab', 'Grammar', 'Practice', 'Quiz']) master['x:' + t] = t;
 for (const m of html.slice(html.indexOf('const IDIOM_THEMES')).slice(0, 700).matchAll(/en:"([^"]+)"/g)) master['x:' + m[1]] = m[1];
+const SAY = html.indexOf('const sayings = [');
+for (const m of html.slice(SAY, html.indexOf('\n];', SAY)).matchAll(/\btheme:"([^"]+)"/g)) master['x:' + m[1]] = m[1];
 if (process.argv[2] === 'master') { console.log(JSON.stringify(master, null, 1)); process.exit(0); }
 
 const LANGS = ['bg', 'cy', 'de', 'es', 'fr', 'it', 'ja', 'nb', 'nn', 'pt-BR', 'vi', 'zh-Hans'];

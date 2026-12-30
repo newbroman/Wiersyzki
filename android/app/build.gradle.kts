@@ -11,8 +11,8 @@ android {
         applicationId = "uk.newbroman.wierszyki"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.14.0"
+        versionCode = 3
+        versionName = "1.14.1"
     }
 
     buildFeatures { buildConfig = true }

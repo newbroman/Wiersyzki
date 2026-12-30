@@ -1,12 +1,16 @@
 package uk.newbroman.wierszyki
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.webkit.JavascriptInterface
@@ -52,7 +56,17 @@ class MainActivity : AppCompatActivity() {
             fileChooser = null
         }
 
-    // The phone's own speech screen listens, so the app needs no microphone permission
+    // The phone's speech service listens while the page stays in view. That needs the microphone permission.
+    private var recognizer: SpeechRecognizer? = null
+    private var learnerStopped = false
+
+    private val askMicrophone =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) listenInPage() else listenInWindow()
+        }
+
+    // Without the permission, or without a service that can listen for apps, the phone's own speech window
+    // opens instead. It covers part of the page.
     private val hearAnswer =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val heard = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
@@ -205,6 +219,70 @@ class MainActivity : AppCompatActivity() {
         webView.evaluateJavascript("window.__heard && window.__heard($list)", null)
     }
 
+    private fun sendNotHeard(why: String) {
+        webView.evaluateJavascript("window.__notHeard && window.__notHeard('$why')", null)
+    }
+
+    private fun speechRequest() = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pl-PL")
+        .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+
+    private fun listenInWindow() {
+        try {
+            hearAnswer.launch(speechRequest())
+        } catch (e: Exception) {
+            toast("This phone has no speech service. You can still read, listen and do the quizzes.")
+            sendHeard(emptyList())
+        }
+    }
+
+    private fun listenInPage() {
+        stopListening()
+        val ear = try {
+            SpeechRecognizer.createSpeechRecognizer(this)
+        } catch (e: Exception) { listenInWindow(); return }
+        recognizer = ear
+        learnerStopped = false
+        ear.setRecognitionListener(object : RecognitionListener {
+            override fun onResults(results: Bundle?) {
+                if (recognizer !== ear) return
+                stopListening()
+                sendHeard(results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION) ?: emptyList())
+            }
+
+            override fun onError(error: Int) {
+                if (recognizer !== ear) return
+                stopListening()
+                if (learnerStopped) { sendNotHeard("no-speech"); return }
+                when (error) {
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> sendNotHeard("no-speech")
+                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT,
+                    SpeechRecognizer.ERROR_SERVER -> sendNotHeard("network")
+                    SpeechRecognizer.ERROR_AUDIO -> sendNotHeard("audio-capture")
+                    else -> listenInWindow() // no Polish in this service, or it will not listen for the app
+                }
+            }
+
+            override fun onReadyForSpeech(params: Bundle?) {}
+            override fun onBeginningOfSpeech() {}
+            override fun onRmsChanged(rmsdB: Float) {}
+            override fun onBufferReceived(buffer: ByteArray?) {}
+            override fun onEndOfSpeech() {}
+            override fun onPartialResults(partialResults: Bundle?) {}
+            override fun onEvent(eventType: Int, params: Bundle?) {}
+        })
+        try {
+            ear.startListening(speechRequest())
+        } catch (e: Exception) { stopListening(); listenInWindow() }
+    }
+
+    private fun stopListening() {
+        val ear = recognizer ?: return
+        recognizer = null
+        try { ear.destroy() } catch (e: Exception) { /* the service has already gone */ }
+    }
+
     private fun localeFor(lang: String): Locale = when {
         lang.startsWith("en") -> Locale.UK
         else -> Locale("pl", "PL")
@@ -267,20 +345,20 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun listen() {
             runOnUiThread {
-                try {
-                    hearAnswer.launch(
-                        Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                            .putExtra(
-                                RecognizerIntent.EXTRA_LANGUAGE_MODEL,
-                                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
-                            )
-                            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pl-PL")
-                            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
-                    )
-                } catch (e: Exception) {
-                    toast("This phone has no speech service. You can still read, listen and do the quizzes.")
-                    sendHeard(emptyList())
+                when {
+                    !SpeechRecognizer.isRecognitionAvailable(this@MainActivity) -> listenInWindow()
+                    checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED -> listenInPage()
+                    else -> askMicrophone.launch(Manifest.permission.RECORD_AUDIO)
                 }
+            }
+        }
+
+        /** The learner has finished: the service works out what it heard so far. */
+        @JavascriptInterface
+        fun stop() {
+            runOnUiThread {
+                learnerStopped = true
+                try { recognizer?.stopListening() } catch (e: Exception) { stopListening(); sendNotHeard("no-speech") }
             }
         }
     }
@@ -307,7 +385,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
 
+    override fun onStop() {
+        if (recognizer != null) { stopListening(); sendNotHeard("no-speech") }
+        super.onStop()
+    }
+
     override fun onDestroy() {
+        stopListening()
         tts?.stop(); tts?.shutdown(); tts = null
         support.close()
         super.onDestroy()
