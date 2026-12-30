@@ -1,0 +1,109 @@
+ion #16 createdAt=12-30 08:12:16.707 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=uk.newbroman.wierszyki/.MainActivity } baseActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} topActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} origActivity=null realActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} numActivities=1 lastActiveTime=192181 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ad2f04e Task{119ccb4 #11 type=standard A=10192:uk.newbroman.wierszyki}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{b5c456f uk.newbroman.wierszyki.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ad2f04e Task{119ccb4 #11 type=standard A=10192:uk.newbroman.wierszyki}}} m=OPEN f=NONE leash=Surface(name=Task=11)/@0xadf7602 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{7546a53 Task{5dbcc90 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x9ebefd2 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+W/ziparchive( 6838): Unable to open '/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.dm': No such file or directory
+W/ziparchive( 6838): Unable to open '/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.dm': No such file or directory
+D/nativeloader( 6838): Configuring clns-6 for other apk /data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/lib/x86_64:/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/uk.newbroman.wierszyki
+V/GraphicsEnvironment( 6838): ANGLE GameManagerService for uk.newbroman.wierszyki: false
+V/GraphicsEnvironment( 6838): uk.newbroman.wierszyki is not listed in per-application setting
+W/PackageConfigPersister(  521): App-specific configuration not found for packageName: uk.newbroman.wierszyki and userId: 0
+I/TextToSpeech( 6838): Sucessfully bound to com.google.android.tts
+D/TextToSpeechManagerPerUserService(  521): Trying to start connection to TTS engine: com.google.android.tts
+D/TextToSpeechManagerPerUserService(  521): Connected successfully to TTS engine: com.google.android.tts
+I/TextToSpeech( 6838): Connected to TTS engine
+I/TextToSpeech( 6838): Setting up the connection to TTS engine...
+D/CoreBackPreview(  521): Window{28823f u0 uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@77bf4c2, mPriority=0, mIsAnimationCallback=false}
+W/ziparchive(  521): Unable to open '/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.dm': No such file or directory
+I/ActivityTaskManager(  521): Displayed uk.newbroman.wierszyki/.MainActivity for user 0: +1s36ms
+W/InputManager-JNI(  521): Input channel object '47a1323 Splash Screen uk.newbroman.wierszyki (client)' was disposed without first being removed with the input manager!
+I/ImeTracker(  521): uk.newbroman.wierszyki:11b4a6e3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  521): uk.newbroman.wierszyki:11b4a6e3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1542): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=uk.newbroman.wierszyki fieldId=0 fieldName=null extras=null}, false)
+D/ProfileInstaller( 6838): Installing profile for uk.newbroman.wierszyki
+D/AndroidRuntime( 6891): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 6891): Using default boot image
+I/AndroidRuntime( 6891): Leaving lock profiling enabled
+D/AndroidRuntime( 6891): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6891): Shutting down VM
+D/AndroidRuntime( 6912): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 6912): Using default boot image
+I/AndroidRuntime( 6912): Leaving lock profiling enabled
+D/AndroidRuntime( 6912): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6912): Shutting down VM
+D/AndroidRuntime( 6938): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 6938): Using default boot image
+I/AndroidRuntime( 6938): Leaving lock profiling enabled
+D/AndroidRuntime( 6938): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6938): Shutting down VM
+D/AndroidRuntime( 6958): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 6958): Using default boot image
+I/AndroidRuntime( 6958): Leaving lock profiling enabled
+D/AndroidRuntime( 6958): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6958): Shutting down VM
+D/AndroidRuntime( 6991): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 6991): Using default boot image
+I/AndroidRuntime( 6991): Leaving lock profiling enabled
+D/AndroidRuntime( 6991): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6991): Shutting down VM
+D/AndroidRuntime( 7010): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7010): Using default boot image
+I/AndroidRuntime( 7010): Leaving lock profiling enabled
+D/AndroidRuntime( 7010): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7010): Shutting down VM
+I/ActivityManager(  521): Force stopping uk.newbroman.wierszyki appid=10192 user=0: from pid 7048
+I/ActivityManager(  521): Killing 6838:uk.newbroman.wierszyki/u0a192 (adj 0): stop uk.newbroman.wierszyki due to from pid 7048
+W/ActivityTaskManager(  521): Force removing ActivityRecord{a2a587 u0 uk.newbroman.wierszyki/.MainActivity t11 f}}: app died, no saved state
+V/WindowManagerShell(  828): Transition requested: android.os.BinderProxy@dc6398d TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=uk.newbroman.wierszyki/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} numActivities=0 lastActiveTime=192388 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2fda742} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+D/TextToSpeechManagerPerUserService(  521): Unbinding TTS engine: com.google.android.tts. Reason: client process death is reported
+I/ImeTracker(  521): uk.newbroman.wierszyki:c8a1df4c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+I/ImeTracker(  521): uk.newbroman.wierszyki:c8a1df4c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/WindowManager(  521): WIN DEATH: Window{28823f u0 uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity}
+W/InputManager-JNI(  521): Input channel object '28823f uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity (client)' was disposed without first being removed with the input manager!
+W/TextToSpeechManagerPerUserService(  521): Disconnected from TTS engine
+D/CarrierSvcBindHelper( 1036): onHandleForceStop: [uk.newbroman.wierszyki]
+I/TextToSpeechManagerPerUserService(  521): Failed running callback method: android.os.DeadObjectException
+V/ActivityManager(  521): Got obituary of 6838:uk.newbroman.wierszyki
+W/WindowManager(  521): Failed to deliver inset control state change to w=Window{28823f u0 uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity EXITING}
+V/WindowManager(  521): Sent Transition #17 createdAt=12-30 08:12:40.818 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=uk.newbroman.wierszyki/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} numActivities=0 lastActiveTime=192388 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ad2f04e Task{119ccb4 #11 type=standard A=10192:uk.newbroman.wierszyki}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=17 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ad2f04e Task{119ccb4 #11 type=standard A=10192:uk.newbroman.wierszyki}}} m=CLOSE f=NONE leash=Surface(name=Task=11)/@0xadf7602 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{7546a53 Task{5dbcc90 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x9ebefd2 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{5563028 token=android.os.Binder@2955e4b})/@0xd5fa7df sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+I/ActivityTaskManager(  521): Add Task{119ccb4 #11 type=standard A=10192:uk.newbroman.wierszyki} to hidden list because adding Task{538697e #12 type=standard A=10192:uk.newbroman.wierszyki}
+I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=uk.newbroman.wierszyki/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+W/WindowManager(  521): Exception thrown during dispatchAppVisibility Window{28823f u0 uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity EXITING}
+I/roman.wierszyki( 7057): Using CollectorTypeCC GC.
+W/roman.wierszyki( 7057): Unexpected CPU variant for x86: x86_64.
+W/roman.wierszyki( 7057): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/roman.wierszyki( 7057): Not starting debugger since process cannot load the jdwp agent.
+I/ActivityManager(  521): Start proc 7057:uk.newbroman.wierszyki/u0a192 for next-top-activity {uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity}
+V/WindowManagerShell(  828): Transition requested: android.os.BinderProxy@3913ef9 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=uk.newbroman.wierszyki/.MainActivity } baseActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} topActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} origActivity=null realActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} numActivities=1 lastActiveTime=216419 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@39dde3e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{5e2b49f uk.newbroman.wierszyki.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+D/CoreBackPreview(  521): Window{15a95e2 u0 Splash Screen uk.newbroman.wierszyki}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@62b35c, mPriority=0, mIsAnimationCallback=false}
+W/ziparchive( 7057): Unable to open '/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.dm': No such file or directory
+W/ziparchive( 7057): Unable to open '/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.dm': No such file or directory
+V/WindowManager(  521): Sent Transition #18 createdAt=12-30 08:12:40.937 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=uk.newbroman.wierszyki/.MainActivity } baseActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} topActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} origActivity=null realActivity=ComponentInfo{uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity} numActivities=1 lastActiveTime=216419 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6cdb7c7 Task{538697e #12 type=standard A=10192:uk.newbroman.wierszyki}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{e8011f4 uk.newbroman.wierszyki.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=18 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6cdb7c7 Task{538697e #12 type=standard A=10192:uk.newbroman.wierszyki}}} m=OPEN f=NONE leash=Surface(name=Task=12)/@0x87d33e1 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{7546a53 Task{5dbcc90 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x9ebefd2 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+D/nativeloader( 7057): Configuring clns-6 for other apk /data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/lib/x86_64:/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/uk.newbroman.wierszyki
+V/GraphicsEnvironment( 7057): ANGLE GameManagerService for uk.newbroman.wierszyki: false
+V/GraphicsEnvironment( 7057): uk.newbroman.wierszyki is not listed in per-application setting
+W/PackageConfigPersister(  521): App-specific configuration not found for packageName: uk.newbroman.wierszyki and userId: 0
+I/TextToSpeech( 7057): Sucessfully bound to com.google.android.tts
+D/TextToSpeechManagerPerUserService(  521): Trying to start connection to TTS engine: com.google.android.tts
+D/TextToSpeechManagerPerUserService(  521): Connected successfully to TTS engine: com.google.android.tts
+I/TextToSpeech( 7057): Connected to TTS engine
+I/TextToSpeech( 7057): Setting up the connection to TTS engine...
+D/CoreBackPreview(  521): Window{33f6ba8 u0 uk.newbroman.wierszyki/uk.newbroman.wierszyki.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6b67dfd, mPriority=0, mIsAnimationCallback=false}
+W/ziparchive(  521): Unable to open '/data/app/~~IiB_J-UmfVP8T0IY0N8Aaw==/uk.newbroman.wierszyki-zXC9vDnHpl57B0Wxunbi7w==/base.dm': No such file or directory
+I/ActivityTaskManager(  521): Displayed uk.newbroman.wierszyki/.MainActivity for user 0: +1s681ms
+W/InputManager-JNI(  521): Input channel object '15a95e2 Splash Screen uk.newbroman.wierszyki (client)' was disposed without first being removed with the input manager!
+D/CoreBackPreview(  521): Window{15a95e2 u0 Splash Screen uk.newbroman.wierszyki EXITING}: Setting back callback null
+I/ImeTracker(  521): uk.newbroman.wierszyki:83e05d91: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  521): uk.newbroman.wierszyki:83e05d91: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1542): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=uk.newbroman.wierszyki fieldId=0 fieldName=null extras=null}, false)
+D/ProfileInstaller( 7057): Skipping profile installation for uk.newbroman.wierszyki
+D/AndroidRuntime( 7090): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7090): Using default boot image
+I/AndroidRuntime( 7090): Leaving lock profiling enabled
+D/AndroidRuntime( 7090): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7090): Shutting down VM
+D/AndroidRuntime( 7129): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7129): Using default boot image
+I/AndroidRuntime( 7129): Leaving lock profiling enabled
+D/AndroidRuntime( 7129): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7129): Shutting down VM
