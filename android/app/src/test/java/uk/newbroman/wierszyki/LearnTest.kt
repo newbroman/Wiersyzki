@@ -68,6 +68,10 @@ class LearnTest {
         assertEquals(Box(1, 86_400_000L), grade(Box(4, 0), true, 0, helped = true))
     }
 
+    @Test fun everyRoundHasTheNextOne() {
+        assertEquals(listOf("a", "b", "c", "a"), (0..3).map { listOf("a", "b", "c").turn(it) })
+    }
+
     @Test fun streakWaitsForToday() {
         val t = LocalDate.of(2026, 12, 30)
         assertEquals(2, streak(listOf("2026-12-28", "2026-12-29"), t))

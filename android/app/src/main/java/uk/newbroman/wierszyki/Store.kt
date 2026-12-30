@@ -40,6 +40,10 @@ class Store(private val shelf: Shelf) {
     var lessonDone by mutableStateOf(""); private set
     var welcomed by mutableStateOf(false); private set
 
+    /** Which line and which saying the next daily lesson takes. */
+    var lessonLine = 0; private set
+    var lessonSaying = 0; private set
+
     init { load() }
 
     fun load() {
@@ -67,6 +71,9 @@ class Store(private val shelf: Shelf) {
         look = Look.entries.firstOrNull { it.name.lowercase() == json("theme") } ?: Look.SYSTEM
         lessonDone = json("lessonDone") as? String ?: ""
         welcomed = json("welcomed") == true
+        val next = json("lessonNext") as? JSONObject ?: JSONObject()
+        lessonLine = next.optInt("line")
+        lessonSaying = next.optInt("saying")
     }
 
     private fun json(key: String): Any? = try { shelf.get(key)?.let { JSONTokener(it).nextValue() } } catch (e: JSONException) { null }
@@ -130,6 +137,10 @@ class Store(private val shelf: Shelf) {
         val today = LocalDate.now().toString()
         if (today !in days) { days = (days + today).takeLast(400); put("studyDays", array(days)) }
     }
+    fun lessonReached(line: Int, saying: Int) {
+        lessonLine = line; lessonSaying = saying
+        put("lessonNext", JSONObject().put("line", line).put("saying", saying))
+    }
     fun finishLesson() { lessonDone = LocalDate.now().toString(); put("lessonDone", lessonDone); studied() }
 
     fun chooseSpeed(rate: Float) { speed = rate; put("ttsRate", rate.toString().toDouble()) }
@@ -168,7 +179,7 @@ class Store(private val shelf: Shelf) {
         /** Slowest first, and what each is called: 0.8 of the engine's speed is the app's usual one. */
         val SPEEDS = listOf(0.4f to "0.5×", 0.6f to "0.75×", 0.8f to "1×", 1.0f to "1.25×")
         private val BACKUP = listOf(
-            "bookmarks", "history", "wrongLog", "customSayings", "words", "srs", "studyDays", "ttsRate", "voice", "theme", "lessonDone"
+            "bookmarks", "history", "wrongLog", "customSayings", "words", "srs", "studyDays", "ttsRate", "voice", "theme", "lessonDone", "lessonNext"
         )
     }
 }
