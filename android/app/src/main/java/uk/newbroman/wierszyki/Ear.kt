@@ -4,6 +4,8 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -36,6 +38,10 @@ class PhoneEar(private val activity: ComponentActivity) : Listener {
 
     private var recognizer: SpeechRecognizer? = null
     private var finished = false
+
+    /** A speech service that never answers must not leave the button listening for ever. */
+    private val main = Handler(Looper.getMainLooper())
+    private val noReply = Runnable { if (recognizer != null) { release(); hearInWindow() } }
     private var tell: (List<String>) -> Unit = {}
 
     private val askMicrophone = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -73,9 +79,10 @@ class PhoneEar(private val activity: ComponentActivity) : Listener {
     }
 
     private fun release() {
+        main.removeCallbacks(noReply)
         val ear = recognizer ?: return
         recognizer = null
-        try { ear.destroy() } catch (e: Exception) { /* the service has already gone */ }
+        try { ear.cancel(); ear.destroy() } catch (e: Exception) { /* the service has already gone */ }
     }
 
     private fun request() = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
@@ -107,7 +114,7 @@ class PhoneEar(private val activity: ComponentActivity) : Listener {
                 }
             }
 
-            override fun onReadyForSpeech(params: Bundle?) {}
+            override fun onReadyForSpeech(params: Bundle?) { if (recognizer === ear) main.removeCallbacks(noReply) }
             override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(rmsdB: Float) {}
             override fun onBufferReceived(buffer: ByteArray?) {}
@@ -115,7 +122,7 @@ class PhoneEar(private val activity: ComponentActivity) : Listener {
             override fun onPartialResults(partialResults: Bundle?) {}
             override fun onEvent(eventType: Int, params: Bundle?) {}
         })
-        try { ear.startListening(request()) } catch (e: Exception) { release(); hearInWindow() }
+        try { ear.startListening(request()); main.postDelayed(noReply, 8000) } catch (e: Exception) { release(); hearInWindow() }
     }
 
     /** Leaving the app closes the microphone. The phone's own window and the permission question also pause the app: those go on. */

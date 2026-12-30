@@ -1,12 +1,15 @@
 package uk.newbroman.wierszyki
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.HorizontalDivider
@@ -147,25 +150,28 @@ private fun VoiceSample(v: PolishVoice, sample: String, name: String) {
 fun GuideScreen(first: Boolean) {
     val app = LocalApp.current
     var languages by rememberSaveable { mutableStateOf(false) }
-    Page(gap = 16.dp) {
-        item { Text(app.t("welcome.intro"), style = MaterialTheme.typography.bodyLarge) }
-        if (first) {
-            if (languages) item { LanguageList { languages = false } }
-            else item { Entry(Language.ALL.getValue(app.language.code), { languages = true }, below = app.t("lang.label"), lead = { Sign(R.drawable.ic_language) }) }
-        }
-        items(listOf("1" to R.drawable.ic_book, "2" to R.drawable.ic_listen, "3" to R.drawable.ic_mic, "4" to R.drawable.ic_quiz)) { (n, icon) ->
-            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp)) {
-                Sign(icon, tint = MaterialTheme.colorScheme.primary)
-                Column {
-                    Text(app.t("welcome.p${n}t"), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-                    Text(app.t("welcome.p${n}b"))
+    // The way on stays in view: the list of voices above it can be long
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.weight(1f)) { Page(gap = 16.dp) {
+            item { Text(app.t("welcome.intro"), style = MaterialTheme.typography.bodyLarge) }
+            if (first) {
+                if (languages) item { LanguageList { languages = false } }
+                else item { Entry(Language.ALL.getValue(app.language.code), { languages = true }, below = app.t("lang.label"), lead = { Sign(R.drawable.ic_language) }) }
+            }
+            items(listOf("1" to R.drawable.ic_book, "2" to R.drawable.ic_listen, "3" to R.drawable.ic_mic, "4" to R.drawable.ic_quiz)) { (n, icon) ->
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp)) {
+                    Sign(icon, tint = MaterialTheme.colorScheme.primary)
+                    Column {
+                        Text(app.t("welcome.p${n}t"), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                        Text(app.t("welcome.p${n}b"))
+                    }
                 }
             }
-        }
-        item { Heading(app.t("voice.title")); VoiceChoice() }
-        item { Text(app.t("help.nav")) }
-        item { Quiet(app.t("guide.end")) }
-        item { BigButton(app.t("welcome.start"), { if (first) app.store.markWelcomed() else app.nav.top(Nav.HOME) }, Modifier.fillMaxWidth()) }
+            item { Heading(app.t("voice.title")); VoiceChoice() }
+            item { Text(app.t("help.nav")) }
+            item { Quiet(app.t("guide.end")) }
+        } }
+        BigButton(app.t("welcome.start"), { if (first) app.store.markWelcomed() else app.nav.top(Nav.HOME) }, Modifier.padding(16.dp, 8.dp).widthIn(max = 640.dp).fillMaxWidth())
     }
 }
 
