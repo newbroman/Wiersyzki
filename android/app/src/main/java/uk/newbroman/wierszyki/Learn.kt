@@ -128,7 +128,7 @@ fun cueOf(means: String): String {
 /** The first of [lines] that has the word in it, with a gap in its place; "" when none has. */
 fun lineWithGap(pl: String, lines: List<String>): String {
     for (form in forms(pl)) {
-        val word = Regex("(?<![\\p{L}])" + Regex.escape(form) + "(?![\\p{L}])", setOf(RegexOption.IGNORE_CASE, RegexOption.UNICODE_CASE))
+        val word = Regex("(?<![\\p{L}])" + Regex.escape(form) + "(?![\\p{L}])", RegexOption.IGNORE_CASE)
         lines.firstOrNull { word.containsMatchIn(it) }?.let { return word.replace(it, GAP) }
     }
     return ""
