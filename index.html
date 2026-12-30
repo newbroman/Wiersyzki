@@ -2842,6 +2842,7 @@ function MicButton({ expected, onResult, size = "small" }) {
   const [error, setError] = useState(null);
   const [audioUrl, setAudioUrl] = useState(null);
   const ctrlRef = useRef(null);
+  const btnRef = useRef(null);
   const audioRef = useRef(null);
   const rec = useRecognition();
   const { t } = React.useContext(LangContext);
@@ -2883,6 +2884,9 @@ function MicButton({ expected, onResult, size = "small" }) {
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     setAudioUrl(prev => { if (prev) URL.revokeObjectURL(prev); return null; });
     setListening(true);
+    // The listening sign is at the bottom of the screen: keep the words to read above it
+    const box = btnRef.current && btnRef.current.getBoundingClientRect();
+    if (box && box.bottom > window.innerHeight - 110) btnRef.current.scrollIntoView({ block:"center" });
     if (rec.whisper) {
       setSecs(0);
       ctrlRef.current = await recognizeWhisper({
@@ -2909,7 +2913,7 @@ function MicButton({ expected, onResult, size = "small" }) {
   const mmss = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
   return (
     <span style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 6 }}>
-      <button
+      <button ref={btnRef}
         onClick={processing ? undefined : (listening ? stop : start)}
         style={{
           ...baseStyle,
@@ -3115,7 +3119,7 @@ function resolveVoice() {
 let speakTurn = 0;   // a newer speak() ends the one before it, even between its chunks
 let nowSaying = "";  // what speak() is reading, so that a change of speed can start it again
 // 0.8 is the normal speed for a learner: the buttons show the others as parts of it
-const SPEEDS = [[0.4, "½×", 50], [0.6, "¾×", 75], [0.8, "1×", 100], [1.0, "1¼×", 125]];
+const SPEEDS = [[0.4, "0.5×", 50], [0.6, "0.75×", 75], [0.8, "1×", 100], [1.0, "1.25×", 125]];
 function SpeedButtons({ all, sample }) {
   const { t } = React.useContext(LangContext);
   const [rate, setRate] = useState(TTS_RATE);
