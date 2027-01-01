@@ -29,7 +29,7 @@ production. Martin accepts any terms in person. In the Console that day: all 11 
 Nynorsk. It says "traditional rhymes" and "teenagers and adults", so that the app is not taken for a children's app.
 
 ## For the next version (code 7)
-Sources for the sayings marked "Unverified", found by search (the WSJP pages themselves could not be opened that day):
+In the pull request from `claude/saying-sources`, not merged: sources for the sayings marked "Unverified", found by search (the WSJP pages themselves could not be opened that day):
 - 2 https://wsjp.pl/haslo/podglad/1641/co-nagle-to-po-diable
 - 3 https://wsjp.pl/haslo/podglad/7170/nie-ma-tego-zlego-co-by-na-dobre-nie-wyszlo
 - 6 https://sjp.pwn.pl/ciekawostki/haslo/nie-wszystko-zloto-co-sie-swieci;5542121.html
