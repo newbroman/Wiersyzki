@@ -26,7 +26,7 @@ Content is drawn from attested sources (the manifest cites Wolne Lektury and Wik
 - Hands-free autoplay: each line Polish, then English, then Polish slowly.
 - Pronunciation practice with speech recognition and a closeness score per line.
 - "Hear your attempt": play back your own recording next to the model audio.
-- Two recognition engines: the browser Web Speech API where available, or OpenAI Whisper (`whisper-1`) with your own API key, used as the fallback for browsers without the Web Speech API (such as Firefox).
+- Two recognition engines: the browser Web Speech API where available, or OpenAI (`gpt-transcribe`) with your own API key, used as the fallback for browsers without the Web Speech API (such as Firefox).
 
 ### Learning tools
 
@@ -35,7 +35,7 @@ Content is drawn from attested sources (the manifest cites Wolne Lektury and Wik
 - Progress: day streak, due and mastered counts, memory-strength bars and quiz history.
 - Search across all rhymes, sayings, idioms and jokes.
 - My stuff: bookmarked items and your own sayings.
-- Add your own saying: describe one and it is drafted into structured form via OpenAI (`gpt-4o-mini`) for you to review and save.
+- Add your own saying: describe one and it is drafted into structured form via OpenAI (`gpt-6-luna`) for you to review and save.
 - Interface language toggle, English or Polski (the content is always Polish with English).
 - Backup and restore of bookmarks, history, custom sayings and settings as a JSON file. The API key is not included.
 
@@ -49,7 +49,7 @@ The first load needs a network connection: React, ReactDOM and Babel standalone 
 
 - Progress, bookmarks, custom content and settings are kept in `localStorage` on your device. There is no account and no backend.
 - Your OpenAI key (optional, entered in Settings) is stored only in your browser and sent only to OpenAI. It is excluded from backups.
-- The Web Speech API may use the browser vendor's cloud service; the Whisper engine sends audio to OpenAI for transcription.
+- The Web Speech API may use the browser vendor's cloud service; the OpenAI engine sends audio to OpenAI for transcription.
 
 ## Project structure
 
