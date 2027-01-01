@@ -7,11 +7,10 @@ the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki
 | Where | Version |
 |---|---|
 | Web page, https://newbroman.github.io/Wiersyzki/ | 1.14.1 |
-| Android, native Kotlin | 2.0.2 (code 6), sent to Internal testing 30 Dec 2026; 2.0.1 (code 5) before it |
+| Android, native Kotlin | 2.0.2 (code 6), PUBLIC since 30 Dec 2026 (submitted 22:36 UTC, seen public 22:55 UTC, 178 countries/regions), https://play.google.com/store/apps/details?id=uk.newbroman.wierszyki ; on Internal testing since that morning; 2.0.1 (code 5) before it |
 
 Play id, now permanent: `uk.newbroman.wierszyki`. Join link for the internal tester:
-https://play.google.com/apps/internaltest/4700730593311969587 . Until Google has reviewed the app, Play shows it as
-"uk.newbroman.wierszyki (unreviewed)".
+https://play.google.com/apps/internaltest/4700730593311969587 .
 
 The shared release account has three rights for this app, saved by Martin on 29 Dec 2026: edit and delete draft apps,
 release to testing tracks, manage store presence. Going public needs "release to production" as well. Take away "edit and
@@ -41,7 +40,7 @@ delete draft apps" once the app is public.
   morning. They changed once a day; from 2.0.2 every round goes on to the next line and saying.
 - 30 Dec 2026, 08:12 UTC: yes to sending 2.0.2 to Internal testing.
 - 30 Dec 2026, 21:59 UTC: "lets take them through to production"; 22:03 UTC: declared the answers in `hq/PLAY.md` and said yes
-  to sending 2.0.2 to production, with the new store text.
+  to sending 2.0.2 to production, with the new store text. 22:36 UTC: declared also that jokes refer to violence, and said yes to sending.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
