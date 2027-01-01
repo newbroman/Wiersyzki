@@ -12,9 +12,9 @@ the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki
 Play id, now permanent: `uk.newbroman.wierszyki`. Join link for the internal tester:
 https://play.google.com/apps/internaltest/4700730593311969587 .
 
-The shared release account has three rights for this app, saved by Martin on 29 Dec 2026: edit and delete draft apps,
-release to testing tracks, manage store presence. Going public needs "release to production" as well. Take away "edit and
-delete draft apps" once the app is public.
+The shared release account has two rights for this app: release to testing tracks, and manage store presence. Martin took
+"edit and delete draft apps" away on 1 Jan 2027. It has no "release to production", so a public release is made by hand in
+the Console, or Martin adds that right.
 
 ## Martin's decisions
 - 29 Dec 2026: add Wierszyki to Google Play, starting on Internal testing.
