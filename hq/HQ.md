@@ -6,7 +6,7 @@ the project thread "Lead Wierszyki". The repository's name is spelled `Wiersyzki
 ## State, 30 Dec 2026
 | Where | Version |
 |---|---|
-| Web page, https://newbroman.github.io/Wiersyzki/ | 1.14.1 |
+| Web page, https://newbroman.github.io/Wiersyzki/ | 1.14.2 |
 | Android, native Kotlin | 2.0.2 (code 6), PUBLIC since 30 Dec 2026 (submitted 22:36 UTC, seen public 22:55 UTC, 178 countries/regions), https://play.google.com/store/apps/details?id=uk.newbroman.wierszyki ; on Internal testing since that morning; 2.0.1 (code 5) before it |
 
 Play id, now permanent: `uk.newbroman.wierszyki`. Join link for the internal tester:
@@ -41,6 +41,8 @@ delete draft apps" once the app is public.
 - 30 Dec 2026, 08:12 UTC: yes to sending 2.0.2 to Internal testing.
 - 30 Dec 2026, 21:59 UTC: "lets take them through to production"; 22:03 UTC: declared the answers in `hq/PLAY.md` and said yes
   to sending 2.0.2 to production, with the new store text. 22:36 UTC: declared also that jokes refer to violence, and said yes to sending.
+- 1 Jan 2027, 01:52 UTC: yes to putting the new OpenAI models on the web page (1.14.2): `gpt-6-luna` for `gpt-4o-mini`, which
+  ends 14 January 2027, and `gpt-transcribe` for `whisper-1`, which ends 26 February 2027. Not tried with a real key.
 
 ## Which texts go into the Android app
 Google Play reaches many countries, so the app takes only texts that are free everywhere, as far as we can tell. This is
