@@ -2738,7 +2738,7 @@ function startRecognition({ onResult, onError, onStart, onAudio }) {
   };
 }
 
-// Record audio and transcribe it via OpenAI Whisper. Works in any browser with
+// Record audio and transcribe it via OpenAI. Works in any browser with
 // a microphone + fetch (Firefox included). Records until stop() is called.
 async function recognizeWhisper({ openaiKey, onResult, onError, onStart, onProcessing, onTick, onAudio }) {
   if (!openaiKey) { onError && onError("No OpenAI key set — add one in Settings (☰ menu)."); return { stop: () => {} }; }
@@ -2778,8 +2778,8 @@ async function recognizeWhisper({ openaiKey, onResult, onError, onStart, onProce
       const ext = (mime || "audio/webm").indexOf("mp4") >= 0 ? "mp4" : "webm";
       const fd = new FormData();
       fd.append("file", blob, "speech." + ext);
-      fd.append("model", "whisper-1");
-      fd.append("language", "pl");
+      fd.append("model", "gpt-transcribe");
+      fd.append("languages[]", "pl");   // this model takes "languages", not "language"
       const resp = await fetch("https://api.openai.com/v1/audio/transcriptions", {
         method: "POST", headers: { Authorization: "Bearer " + openaiKey }, body: fd,
       });
@@ -4898,7 +4898,7 @@ if (IN_APP) {
 }
 
 // Ask OpenAI to turn a Polish proverb (or topic) into a structured saying object.
-const APP_VERSION = "1.14.1";
+const APP_VERSION = "1.14.2";
 // Keys included in a backup file (deliberately excludes the OpenAI key).
 const BACKUP_KEYS = ["bookmarks", "history", "wrongLog", "customSayings", "uiLang", "preferWhisper", "ttsVoiceURI", "ttsRate", "showWelcome", "srs", "studyDays", "autoEcho"];
 
@@ -4994,10 +4994,10 @@ async function generateSaying(openaiKey, input) {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + openaiKey },
     body: JSON.stringify({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
+      reasoning_effort: "low",   // a reasoning model: it takes no temperature
       messages: [{ role: "system", content: sys }, { role: "user", content: input }],
       response_format: { type: "json_object" },
-      temperature: 0.4,
     }),
   });
   if (!resp.ok) {
